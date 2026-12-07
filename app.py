@@ -118,8 +118,9 @@ else:
     with tab2:
         st.subheader("左右协调性与特征分布")
         sym_summary = data.get("symmetry_summary")
+        sym_src = data.get("symmetry_source_col")
         if sym_summary is not None and not sym_summary.empty:
-            st.write("**左右脚时间对称性指数 (SI)**（>10% 通常提示步态不对称，基于 `foot` 左右脚自动配对计算）")
+            st.write(f"**左右脚时间对称性指数 (SI)**（>10% 通常提示步态不对称，基于左右脚 `{sym_src}` 自动配对计算）")
             st.bar_chart(sym_summary[["对称性指数(%)"]].head(50))
             with st.expander("查看左右脚配对对称性明细"):
                 st.dataframe(sym_summary, use_container_width=True, hide_index=True)
