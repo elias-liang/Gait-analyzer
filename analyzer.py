@@ -38,10 +38,12 @@ def _compute_symmetry_index(df_trial, target_col):
     """
     计算左右脚时间对称性指数 SI(%) = |L - R| / (0.5 * (L + R)) * 100。
     同时兼容两种表结构：
-    1. 长表结构：通过 foot / side / leg 列的值（left / right）区分左右脚（适配你的 trial_metrics.csv）。
-    2. 宽表结构：列名中直接包含 left_*_time 和 right_*_time。
+    1. 宽表结构：列名中直接包含 left_*_time 和 right_*_time。
+    2. 长表结构：通过 foot / side / leg 列的值（left / right）区分左右脚。
     """
     df = df_trial.copy()
+    if "对称性指数(%)" in df.columns:
+        df = df.drop(columns=["对称性指数(%)"])
     sym_summary = pd.DataFrame()
 
     # 方式 A：优先检查宽表左右分列
@@ -81,6 +83,7 @@ def _compute_symmetry_index(df_trial, target_col):
                 .unstack("_side_norm")
                 .reset_index()
             )
+            pivoted.columns.name = None
             if "left" in pivoted.columns and "right" in pivoted.columns:
                 denom = (0.5 * (pivoted["left"] + pivoted["right"])).replace(0, np.nan)
                 pivoted["对称性指数(%)"] = ((np.abs(pivoted["left"] - pivoted["right"]) / denom) * 100).round(2)
@@ -115,17 +118,19 @@ def get_dashboard_data(
             df_subject = _read_csv_flexible("subject_metrics.csv")
             df_compare = pd.DataFrame()
 
-        # ================= 2. 精确识别 subject_id（避免误抓 trial_id） =================
-        sub_cols = [
-            c for c in df_trial.columns
-            if any(k in c.lower() for k in ("subject", "participant", "sub_id", "patient", "受试者"))
-            and not any(ex in c.lower() for ex in ("trial", "recording", "session"))
-        ]
-        if sub_cols:
-            if sub_cols[0] != "subject_id":
+        # ================= 2. 精确识别 subject_id（优先保留已有 subject_id，避免重名或误抓 trial_id） =================
+        if "subject_id" not in df_trial.columns:
+            sub_cols = [
+                c for c in df_trial.columns
+                if any(k in c.lower() for k in ("subject", "participant", "sub_id", "patient", "受试者"))
+                and not any(ex in c.lower() for ex in ("trial", "recording", "session"))
+            ]
+            if sub_cols:
                 df_trial = df_trial.rename(columns={sub_cols[0]: "subject_id"})
-        else:
-            df_trial["subject_id"] = "Subject_01"
+            else:
+                df_trial["subject_id"] = "Subject_01"
+
+        df_trial["subject_id"] = df_trial["subject_id"].fillna("Unknown").astype(str)
 
         # ================= 3. 步态参数、按受试者分组异常检测与对称性 =================
         step_time_cols = [col for col in df_trial.columns if "step" in col.lower() and "time" in col.lower()]
@@ -133,23 +138,21 @@ def get_dashboard_data(
         symmetry_summary = pd.DataFrame()
 
         if target_col:
-            # 修复原第 44 行 UnboundLocalError：先取出数值序列，再安全填充缺失值
             df_trial[target_col] = pd.to_numeric(df_trial[target_col], errors="coerce")
 
-            def _apply_subject_mad(group):
-                step_data = group[target_col]
-                med_fill = step_data.median() if not step_data.dropna().empty else 0.0
-                filled = step_data.fillna(med_fill)
+            # 使用 groupby().transform() 替代 groupby().apply()，彻底兼容 pandas 2.x / 3.x，不会丢失 subject_id 列
+            raw_med = df_trial.groupby("subject_id")[target_col].transform("median")
+            filled = df_trial[target_col].fillna(raw_med).fillna(0.0)
 
-                median_val = float(np.median(filled))
-                mad_val = float(np.median(np.abs(filled - median_val)))
-                threshold = mad_threshold * mad_val if mad_val > 1e-9 else 0.1
+            df_trial["_tmp_filled"] = filled
+            group_med = df_trial.groupby("subject_id")["_tmp_filled"].transform("median")
+            df_trial["_tmp_abs_dev"] = (filled - group_med).abs()
+            group_mad = df_trial.groupby("subject_id")["_tmp_abs_dev"].transform("median")
 
-                group["受试者基线中位数"] = round(median_val, 4)
-                group["是否异常"] = np.abs(filled - median_val) > threshold
-                return group
-
-            df_trial = df_trial.groupby("subject_id", group_keys=False).apply(_apply_subject_mad)
+            threshold = np.where(group_mad > 1e-9, mad_threshold * group_mad, 0.1)
+            df_trial["受试者基线中位数"] = group_med.round(4)
+            df_trial["是否异常"] = (filled - group_med).abs() > threshold
+            df_trial = df_trial.drop(columns=["_tmp_filled", "_tmp_abs_dev"])
 
             # 左右对称性计算（兼容 foot 列长表与 left/right 宽表）
             df_trial, symmetry_summary = _compute_symmetry_index(df_trial, target_col)
@@ -157,11 +160,11 @@ def get_dashboard_data(
             df_trial["是否异常"] = False
 
         # ================= 4. 按受试者整组划分训练/测试集 =================
-        unique_subjects = list(df_trial["subject_id"].dropna().unique())
+        unique_subjects = [str(s) for s in df_trial["subject_id"].dropna().unique()]
         if len(unique_subjects) > 1:
             num_test = max(1, min(len(unique_subjects) - 1, int(round(len(unique_subjects) * test_split))))
             rng = np.random.default_rng(42)
-            test_subjects = list(rng.choice(unique_subjects, size=num_test, replace=False))
+            test_subjects = [str(s) for s in rng.choice(unique_subjects, size=num_test, replace=False)]
             train_subjects = [s for s in unique_subjects if s not in test_subjects]
         else:
             test_subjects = []
