@@ -1,3 +1,4 @@
+import pandas as pd
 import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
@@ -52,7 +53,10 @@ else:
     # 顶部核心指标（已修正训练集/测试集人数口径）
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("总 Trial 样本数", len(df_trial))
-    col2.metric("检测出异常数", int(df_trial["是否异常"].sum()) if "是否异常" in df_trial else 0)
+    col2.metric(
+        "检测出异常数",
+        int(df_trial["是否异常"].fillna(False).sum()) if "是否异常" in df_trial.columns else 0,
+    )
     col3.metric(
         "训练集受试者 (人)",
         len(data["train_subjects"]),
@@ -142,8 +146,14 @@ else:
         st.subheader("转身过程与特殊片段分析")
         turn_cols = [c for c in df_trial.columns if "turn" in c.lower() or "转身" in c]
         if turn_cols:
-            st.write(f"**{turn_cols[0]} 变化趋势**")
-            st.line_chart(df_trial[turn_cols[0]])
+            turn_col = turn_cols[0]
+            num_turn = pd.to_numeric(df_trial[turn_col], errors="coerce").dropna()
+            if not num_turn.empty:
+                st.write(f"**{turn_col} 变化趋势**")
+                st.line_chart(num_turn)
+            else:
+                st.write(f"**{turn_col} 类别分布统计**")
+                st.bar_chart(df_trial[turn_col].astype(str).value_counts())
         else:
             st.warning("⚠️ 当前数据缺乏转身 (Turn) 相关特征。")
             st.info("提示：进阶要求中，接入腰部 L5 传感器后，此处将展示躯干角速度在转身时的突变特征。")
