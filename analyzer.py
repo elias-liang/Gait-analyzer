@@ -1,82 +1,188 @@
-import pandas as pd
+import io
+import os
 import numpy as np
+import pandas as pd
 
-def get_dashboard_data(mad_threshold=2.5, test_split=0.2, 
-                       file_trial=None, file_events=None, file_raw=None, file_compare=None):
+
+def _read_csv_flexible(source):
+    """兼容本地文件路径与 Streamlit 上传对象，自动适配 UTF-8 / GBK 等编码。"""
+    if source is None:
+        return pd.DataFrame()
+
+    if isinstance(source, (str, os.PathLike)):
+        if not os.path.exists(source):
+            return pd.DataFrame()
+        for enc in ("utf-8-sig", "utf-8", "gbk", "latin1"):
+            try:
+                df = pd.read_csv(source, encoding=enc)
+                df.columns = df.columns.astype(str).str.strip()
+                return df
+            except UnicodeDecodeError:
+                continue
+        raise ValueError(f"无法识别文件编码：{source}")
+
+    raw_bytes = source.getvalue() if hasattr(source, "getvalue") else source.read()
+    if not raw_bytes:
+        return pd.DataFrame()
+    for enc in ("utf-8-sig", "utf-8", "gbk", "latin1"):
+        try:
+            df = pd.read_csv(io.BytesIO(raw_bytes), encoding=enc)
+            df.columns = df.columns.astype(str).str.strip()
+            return df
+        except UnicodeDecodeError:
+            continue
+    raise ValueError(f"无法识别上传文件编码：{getattr(source, 'name', 'uploaded.csv')}")
+
+
+def _compute_symmetry_index(df_trial, target_col):
+    """
+    计算左右脚时间对称性指数 SI(%) = |L - R| / (0.5 * (L + R)) * 100。
+    同时兼容两种表结构：
+    1. 长表结构：通过 foot / side / leg 列的值（left / right）区分左右脚（适配你的 trial_metrics.csv）。
+    2. 宽表结构：列名中直接包含 left_*_time 和 right_*_time。
+    """
+    df = df_trial.copy()
+    sym_summary = pd.DataFrame()
+
+    # 方式 A：优先检查宽表左右分列
+    left_cols = [c for c in df.columns if "left" in c.lower() and "time" in c.lower()]
+    right_cols = [c for c in df.columns if "right" in c.lower() and "time" in c.lower()]
+    if left_cols and right_cols:
+        l_num = pd.to_numeric(df[left_cols[0]], errors="coerce")
+        r_num = pd.to_numeric(df[right_cols[0]], errors="coerce")
+        denom = (0.5 * (l_num + r_num)).replace(0, np.nan)
+        df["对称性指数(%)"] = ((np.abs(l_num - r_num) / denom) * 100).round(2)
+        return df, sym_summary
+
+    # 方式 B：长表结构（通过 foot / side / leg 列区分 left / right）
+    foot_cols = [c for c in df.columns if any(k in c.lower() for k in ("foot", "side", "leg", "左右"))]
+    if foot_cols and target_col:
+        foot_col = foot_cols[0]
+        foot_norm = df[foot_col].astype(str).str.strip().str.lower()
+        side_series = np.where(
+            foot_norm.str.contains("left|^l$|左", regex=True),
+            "left",
+            np.where(foot_norm.str.contains("right|^r$|右", regex=True), "right", None),
+        )
+        tmp = df.copy()
+        tmp["_side_norm"] = side_series
+        tmp[target_col] = pd.to_numeric(tmp[target_col], errors="coerce")
+        valid = tmp.dropna(subset=["_side_norm", target_col])
+
+        if not valid.empty and {"left", "right"}.issubset(set(valid["_side_norm"].unique())):
+            trial_cols = [
+                c for c in df.columns
+                if any(k in c.lower() for k in ("trial", "recording", "session")) and c != "subject_id"
+            ]
+            group_keys = ["subject_id", trial_cols[0]] if trial_cols else ["subject_id"]
+            pivoted = (
+                valid.groupby(group_keys + ["_side_norm"])[target_col]
+                .mean()
+                .unstack("_side_norm")
+                .reset_index()
+            )
+            if "left" in pivoted.columns and "right" in pivoted.columns:
+                denom = (0.5 * (pivoted["left"] + pivoted["right"])).replace(0, np.nan)
+                pivoted["对称性指数(%)"] = ((np.abs(pivoted["left"] - pivoted["right"]) / denom) * 100).round(2)
+                sym_summary = pivoted.dropna(subset=["对称性指数(%)"]).copy()
+                df = df.merge(sym_summary[group_keys + ["对称性指数(%)"]], on=group_keys, how="left")
+
+    return df, sym_summary
+
+
+def get_dashboard_data(
+    mad_threshold=2.5,
+    test_split=0.2,
+    file_trial=None,
+    file_events=None,
+    file_raw=None,
+    file_compare=None,
+):
     try:
         # ================= 1. 数据加载模块 =================
         if file_trial is not None:
-            # 外部导入模式：根据前端特定的上传框读取
-            df_trial = pd.read_csv(file_trial)
-            df_events = pd.read_csv(file_events) if file_events else pd.DataFrame()
-            df_raw = pd.read_csv(file_raw) if file_raw else pd.DataFrame()
-            df_compare = pd.read_csv(file_compare) if file_compare else pd.DataFrame()
+            df_trial = _read_csv_flexible(file_trial)
+            df_events = _read_csv_flexible(file_events)
+            df_raw = _read_csv_flexible(file_raw)
+            df_compare = _read_csv_flexible(file_compare)
+            df_subject = pd.DataFrame()
         else:
-            # 本地默认模式：读取仓库自带文件
-            df_trial = pd.read_csv("trial_metrics.csv")
-            try:
-                df_events = pd.read_csv("gait_events.csv")
-            except:
-                df_events = pd.DataFrame()
-            try:
-                df_raw = pd.read_csv("subject_metrics.csv")
-            except:
-                df_raw = pd.DataFrame()
-            df_compare = pd.DataFrame() # 默认没有对比表
+            df_trial = _read_csv_flexible("trial_metrics.csv")
+            if df_trial.empty:
+                return {"status": "error", "message": "未找到有效的 trial_metrics.csv，请确认文件存在或切换为外部导入模式。"}
+            df_events = _read_csv_flexible("gait_events.csv")
+            df_raw = _read_csv_flexible("raw_imu_signals.csv")
+            df_subject = _read_csv_flexible("subject_metrics.csv")
+            df_compare = pd.DataFrame()
 
-        # 清理列名空格
-        df_trial.columns = df_trial.columns.str.strip()
-
-        # ================= 2. 智能补全 subject_id (核心排错点) =================
-        # 寻找是否有类似 subject 或 id 的列名
-        sub_cols = [c for c in df_trial.columns if 'subject' in c.lower() or 'id' in c.lower()]
+        # ================= 2. 精确识别 subject_id（避免误抓 trial_id） =================
+        sub_cols = [
+            c for c in df_trial.columns
+            if any(k in c.lower() for k in ("subject", "participant", "sub_id", "patient", "受试者"))
+            and not any(ex in c.lower() for ex in ("trial", "recording", "session"))
+        ]
         if sub_cols:
-            df_trial = df_trial.rename(columns={sub_cols[0]: 'subject_id'})
+            if sub_cols[0] != "subject_id":
+                df_trial = df_trial.rename(columns={sub_cols[0]: "subject_id"})
         else:
-            # 如果完全没有，自动生成伪 ID，保证代码不崩
-            df_trial['subject_id'] = 'Subject_01'
+            df_trial["subject_id"] = "Subject_01"
 
-        # ================= 3. 步态参数与异常检测 =================
-        step_time_cols = [col for col in df_trial.columns if 'step' in col.lower() and 'time' in col.lower()]
+        # ================= 3. 步态参数、按受试者分组异常检测与对称性 =================
+        step_time_cols = [col for col in df_trial.columns if "step" in col.lower() and "time" in col.lower()]
         target_col = step_time_cols[0] if step_time_cols else None
-        
-        if target_col:
-            step_data = df_trial[target_col].fillna(step_data.median() if not step_data.empty else 0)
-            median_val = np.median(step_data)
-            mad_val = np.median(np.abs(step_data - median_val))
-            threshold = mad_threshold * mad_val if mad_val > 0 else 0.1
-            
-            df_trial['是否异常'] = np.abs(df_trial[target_col] - median_val) > threshold
-            
-            # 进阶：左右对称性计算
-            left_cols = [c for c in df_trial.columns if 'left' in c.lower() and 'time' in c.lower()]
-            right_cols = [c for c in df_trial.columns if 'right' in c.lower() and 'time' in c.lower()]
-            if left_cols and right_cols:
-                df_trial['对称性指数(%)'] = (np.abs(df_trial[left_cols[0]] - df_trial[right_cols[0]]) / 
-                                           (0.5 * (df_trial[left_cols[0]] + df_trial[right_cols[0]]))) * 100
-        else:
-            df_trial['是否异常'] = False
+        symmetry_summary = pd.DataFrame()
 
-        # ================= 4. 按受试者划分测试集 =================
-        unique_subjects = df_trial['subject_id'].unique()
-        # 根据滑动条比例随机划分
-        num_test = max(1, int(len(unique_subjects) * test_split)) if len(unique_subjects) > 1 else 1
-        np.random.seed(42) # 固定随机种子，保证每次刷新划分结果一致
-        test_subjects = np.random.choice(unique_subjects, size=num_test, replace=False)
-        
-        df_test = df_trial[df_trial['subject_id'].isin(test_subjects)]
-        df_train = df_trial[~df_trial['subject_id'].isin(test_subjects)]
+        if target_col:
+            # 修复原第 44 行 UnboundLocalError：先取出数值序列，再安全填充缺失值
+            df_trial[target_col] = pd.to_numeric(df_trial[target_col], errors="coerce")
+
+            def _apply_subject_mad(group):
+                step_data = group[target_col]
+                med_fill = step_data.median() if not step_data.dropna().empty else 0.0
+                filled = step_data.fillna(med_fill)
+
+                median_val = float(np.median(filled))
+                mad_val = float(np.median(np.abs(filled - median_val)))
+                threshold = mad_threshold * mad_val if mad_val > 1e-9 else 0.1
+
+                group["受试者基线中位数"] = round(median_val, 4)
+                group["是否异常"] = np.abs(filled - median_val) > threshold
+                return group
+
+            df_trial = df_trial.groupby("subject_id", group_keys=False).apply(_apply_subject_mad)
+
+            # 左右对称性计算（兼容 foot 列长表与 left/right 宽表）
+            df_trial, symmetry_summary = _compute_symmetry_index(df_trial, target_col)
+        else:
+            df_trial["是否异常"] = False
+
+        # ================= 4. 按受试者整组划分训练/测试集 =================
+        unique_subjects = list(df_trial["subject_id"].dropna().unique())
+        if len(unique_subjects) > 1:
+            num_test = max(1, min(len(unique_subjects) - 1, int(round(len(unique_subjects) * test_split))))
+            rng = np.random.default_rng(42)
+            test_subjects = list(rng.choice(unique_subjects, size=num_test, replace=False))
+            train_subjects = [s for s in unique_subjects if s not in test_subjects]
+        else:
+            test_subjects = []
+            train_subjects = unique_subjects
+
+        df_test = df_trial[df_trial["subject_id"].isin(test_subjects)]
+        df_train = df_trial[df_trial["subject_id"].isin(train_subjects)]
 
         return {
             "status": "success",
             "events": df_events,
             "trial": df_trial,
             "raw": df_raw,
+            "subject": df_subject,
             "compare": df_compare,
+            "symmetry_summary": symmetry_summary,
             "target_col": target_col,
+            "train_subjects": train_subjects,
+            "test_subjects": test_subjects,
             "train_count": len(df_train),
             "test_count": len(df_test),
-            "test_subjects": list(test_subjects)
         }
 
     except Exception as e:
