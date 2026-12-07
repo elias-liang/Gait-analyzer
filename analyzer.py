@@ -39,12 +39,14 @@ def _compute_symmetry_index(df_trial, target_col):
     计算左右脚时间对称性指数 SI(%) = |L - R| / (0.5 * (L + R)) * 100。
     同时兼容两种表结构：
     1. 宽表结构：列名中直接包含 left_*_time 和 right_*_time。
-    2. 长表结构：通过 foot / side / leg 列的值（left / right）区分左右脚。
+    2. 长表结构：通过 foot / side / leg 列的值（left / right）区分左右脚，
+       自动优先选用真正分左右脚计算的跨步时间（stride_time），避免双脚合并步时相减全为 0。
     """
     df = df_trial.copy()
     if "对称性指数(%)" in df.columns:
         df = df.drop(columns=["对称性指数(%)"])
     sym_summary = pd.DataFrame()
+    sym_col_used = None
 
     # 方式 A：优先检查宽表左右分列
     left_cols = [c for c in df.columns if "left" in c.lower() and "time" in c.lower()]
@@ -54,11 +56,12 @@ def _compute_symmetry_index(df_trial, target_col):
         r_num = pd.to_numeric(df[right_cols[0]], errors="coerce")
         denom = (0.5 * (l_num + r_num)).replace(0, np.nan)
         df["对称性指数(%)"] = ((np.abs(l_num - r_num) / denom) * 100).round(2)
-        return df, sym_summary
+        sym_col_used = f"{left_cols[0]} vs {right_cols[0]}"
+        return df, sym_summary, sym_col_used
 
     # 方式 B：长表结构（通过 foot / side / leg 列区分 left / right）
     foot_cols = [c for c in df.columns if any(k in c.lower() for k in ("foot", "side", "leg", "左右"))]
-    if foot_cols and target_col:
+    if foot_cols:
         foot_col = foot_cols[0]
         foot_norm = df[foot_col].astype(str).str.strip().str.lower()
         side_series = np.where(
@@ -66,19 +69,34 @@ def _compute_symmetry_index(df_trial, target_col):
             "left",
             np.where(foot_norm.str.contains("right|^r$|右", regex=True), "right", None),
         )
-        tmp = df.copy()
-        tmp["_side_norm"] = side_series
-        tmp[target_col] = pd.to_numeric(tmp[target_col], errors="coerce")
-        valid = tmp.dropna(subset=["_side_norm", target_col])
 
-        if not valid.empty and {"left", "right"}.issubset(set(valid["_side_norm"].unique())):
-            trial_cols = [
-                c for c in df.columns
-                if any(k in c.lower() for k in ("trial", "recording", "session")) and c != "subject_id"
-            ]
-            group_keys = ["subject_id", trial_cols[0]] if trial_cols else ["subject_id"]
+        # 候选指标列：优先分脚独立的 stride_time / stance_time / swing_time，其次 step_time
+        stride_cols = [c for c in df.columns if "stride" in c.lower() and "time" in c.lower() and "cv" not in c.lower()]
+        stance_cols = [c for c in df.columns if ("stance" in c.lower() or "swing" in c.lower()) and "time" in c.lower()]
+        candidates = []
+        for col in stride_cols + stance_cols + ([target_col] if target_col else []):
+            if col and col in df.columns and col not in candidates:
+                candidates.append(col)
+
+        trial_cols = [
+            c for c in df.columns
+            if any(k in c.lower() for k in ("trial", "recording", "session")) and c != "subject_id"
+        ]
+        group_keys = ["subject_id", trial_cols[0]] if trial_cols else ["subject_id"]
+
+        fallback_pivoted = None
+        fallback_col = None
+
+        for cand_col in candidates:
+            tmp = df[group_keys + [cand_col]].copy()
+            tmp["_side_norm"] = side_series
+            tmp[cand_col] = pd.to_numeric(tmp[cand_col], errors="coerce")
+            valid = tmp.dropna(subset=["_side_norm", cand_col])
+            if valid.empty or not {"left", "right"}.issubset(set(valid["_side_norm"].unique())):
+                continue
+
             pivoted = (
-                valid.groupby(group_keys + ["_side_norm"])[target_col]
+                valid.groupby(group_keys + ["_side_norm"])[cand_col]
                 .mean()
                 .unstack("_side_norm")
                 .reset_index()
@@ -87,10 +105,25 @@ def _compute_symmetry_index(df_trial, target_col):
             if "left" in pivoted.columns and "right" in pivoted.columns:
                 denom = (0.5 * (pivoted["left"] + pivoted["right"])).replace(0, np.nan)
                 pivoted["对称性指数(%)"] = ((np.abs(pivoted["left"] - pivoted["right"]) / denom) * 100).round(2)
-                sym_summary = pivoted.dropna(subset=["对称性指数(%)"]).copy()
-                df = df.merge(sym_summary[group_keys + ["对称性指数(%)"]], on=group_keys, how="left")
+                valid_si = pivoted.dropna(subset=["对称性指数(%)"])
+                if not valid_si.empty:
+                    # 优先选择左右脚确实存在差异的列（不全为 0）
+                    if (valid_si["对称性指数(%)"] > 0).any():
+                        sym_summary = valid_si.copy()
+                        sym_col_used = cand_col
+                        break
+                    elif fallback_pivoted is None:
+                        fallback_pivoted = valid_si.copy()
+                        fallback_col = cand_col
 
-    return df, sym_summary
+        if sym_summary.empty and fallback_pivoted is not None:
+            sym_summary = fallback_pivoted
+            sym_col_used = fallback_col
+
+        if not sym_summary.empty:
+            df = df.merge(sym_summary[group_keys + ["对称性指数(%)"]], on=group_keys, how="left")
+
+    return df, sym_summary, sym_col_used
 
 
 def get_dashboard_data(
@@ -136,6 +169,7 @@ def get_dashboard_data(
         step_time_cols = [col for col in df_trial.columns if "step" in col.lower() and "time" in col.lower()]
         target_col = step_time_cols[0] if step_time_cols else None
         symmetry_summary = pd.DataFrame()
+        symmetry_source_col = None
 
         if target_col:
             df_trial[target_col] = pd.to_numeric(df_trial[target_col], errors="coerce")
@@ -154,8 +188,8 @@ def get_dashboard_data(
             df_trial["是否异常"] = (filled - group_med).abs() > threshold
             df_trial = df_trial.drop(columns=["_tmp_filled", "_tmp_abs_dev"])
 
-            # 左右对称性计算（兼容 foot 列长表与 left/right 宽表）
-            df_trial, symmetry_summary = _compute_symmetry_index(df_trial, target_col)
+            # 左右对称性计算（自动优先使用分脚独立的 stride_time_mean_s）
+            df_trial, symmetry_summary, symmetry_source_col = _compute_symmetry_index(df_trial, target_col)
         else:
             df_trial["是否异常"] = False
 
@@ -181,6 +215,7 @@ def get_dashboard_data(
             "subject": df_subject,
             "compare": df_compare,
             "symmetry_summary": symmetry_summary,
+            "symmetry_source_col": symmetry_source_col,
             "target_col": target_col,
             "train_subjects": train_subjects,
             "test_subjects": test_subjects,
