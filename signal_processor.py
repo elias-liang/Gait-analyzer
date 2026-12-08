@@ -314,11 +314,13 @@ def detect_foot_events_gyro(
     t_sec: np.ndarray,
     gyr_sagittal: np.ndarray,
     fs: float = 100.0,
+    force_positive_swing: bool = False,
 ) -> dict[str, np.ndarray]:
     """Transparent rule-based sagittal-plane foot gyro gait event detector (IC & TC).
 
-    Works on either rad/s or deg/s by automatically checking signal magnitude and
-    polarity so mid-swing peaks are positive.
+    Works on either rad/s or deg/s. Uses a 2 Hz low-pass swing-dome polarity check
+    (or fixed positive swing when `force_positive_swing=True` for standardized frames)
+    so sharp negative IC/TC troughs never invert the signal.
     """
     arr = np.asarray(gyr_sagittal, dtype=float)
     if arr.size < int(1.5 * fs) or not np.isfinite(arr).any():
@@ -329,18 +331,23 @@ def detect_foot_events_gyro(
     arr_rad = np.deg2rad(arr) if p95 > 35.0 else arr
     filt = _safe_butter_lowpass(arr_rad, fs, cutoff_hz=10.0, order=4)
 
-    # Determine dominant mid-swing polarity (the side with higher 99th percentile magnitude)
-    pos_peak = float(np.nanpercentile(filt, 99))
-    neg_peak = float(abs(np.nanpercentile(filt, 1)))
-    sig = filt if pos_peak >= neg_peak else -filt
+    if force_positive_swing:
+        sig = filt
+    else:
+        # 2 Hz low-pass isolates the broad mid-swing dome while attenuating sharp IC/TC troughs
+        lp2 = _safe_butter_lowpass(arr_rad, fs, cutoff_hz=2.0, order=3)
+        pos_dome = float(np.nanpercentile(lp2, 97))
+        neg_dome = float(abs(np.nanpercentile(lp2, 3)))
+        sig = filt if pos_dome >= neg_dome else -filt
 
-    # Adaptive height & prominence based on walking swing angular rate
-    peak_height = max(1.2, 0.30 * float(np.nanpercentile(sig, 99)))
+    active = np.abs(sig) > 0.4
+    ref_scale = float(np.nanpercentile(sig[active], 95)) if active.any() else float(np.nanpercentile(sig, 99))
+    peak_height = max(0.8, 0.25 * ref_scale)
     peaks, _ = find_peaks(
         sig,
         height=peak_height,
-        prominence=max(0.8, 0.25 * peak_height),
-        distance=max(1, int(0.55 * fs)),
+        prominence=max(0.6, 0.20 * peak_height),
+        distance=max(1, int(0.50 * fs)),
     )
 
     ic_idx: list[int] = []
@@ -349,19 +356,21 @@ def detect_foot_events_gyro(
     w_max = max(w_min + 2, int(0.45 * fs))
 
     for p in peaks:
-        # Initial contact (heel-strike): first local minimum after mid-swing peak
+        # Initial contact (heel-strike): first prominent local minimum after mid-swing peak
         r_lo = min(len(sig) - 1, p + w_min)
         r_hi = min(len(sig), p + w_max)
         if r_hi > r_lo + 2:
             sub = sig[r_lo:r_hi]
-            ic_idx.append(int(r_lo + np.argmin(sub)))
+            r_mins, _ = find_peaks(-sub, prominence=0.2)
+            ic_idx.append(int(r_lo + (r_mins[0] if len(r_mins) else np.argmin(sub))))
 
-        # Terminal contact (toe-off): local minimum before mid-swing peak
+        # Terminal contact (toe-off): last prominent local minimum before mid-swing peak
         l_lo = max(0, p - w_max)
         l_hi = max(0, p - w_min)
         if l_hi > l_lo + 2:
             sub = sig[l_lo:l_hi]
-            tc_idx.append(int(l_lo + np.argmin(sub)))
+            l_mins, _ = find_peaks(-sub, prominence=0.2)
+            tc_idx.append(int(l_lo + (l_mins[-1] if len(l_mins) else np.argmin(sub))))
 
     ic_arr = np.unique(np.asarray(ic_idx, dtype=int))
     tc_arr = np.unique(np.asarray(tc_idx, dtype=int))
@@ -766,7 +775,7 @@ def analyze_prototype_trial(
             stds = [float(np.nanstd(pd.to_numeric(df[c], errors="coerce"))) for c in gcols]
             sag_col = gcols[int(np.argmax(stds))]
         sig = pd.to_numeric(df[sag_col], errors="coerce").to_numpy(dtype=float)
-        ev = detect_foot_events_gyro(t_sec, sig, fs=fs)
+        ev = detect_foot_events_gyro(t_sec, sig, fs=fs, force_positive_swing=insp["is_official_processed"])
         ev["channel"] = sag_col
         foot_events[foot] = ev
 

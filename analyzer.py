@@ -680,6 +680,8 @@ def run_subject_split_classification(
     task: str = "healthy_vs_pathological",
     model_type: str = "rf",
     n_splits: int = 5,
+    include_ablation: bool = True,
+    include_holdout: bool = True,
 ) -> dict[str, Any]:
     """Run strictly subject-grouped holdout + GroupKFold classification & sensor ablation.
 
@@ -759,7 +761,7 @@ def run_subject_split_classification(
         if model_type == "logreg":
             return make_pipeline(StandardScaler(), LogisticRegression(max_iter=800, class_weight="balanced", random_state=42))
         return RandomForestClassifier(
-            n_estimators=120,
+            n_estimators=80,
             max_depth=6,
             min_samples_leaf=3,
             class_weight="balanced",
@@ -774,41 +776,42 @@ def run_subject_split_classification(
     # 1. Nested 5-Fold GroupKFold Sensor Ablation
     ablation_rows: list[dict[str, Any]] = []
     best_cfg_name, best_cols = sensor_configs[-1]
-    for cfg_name, cols in sensor_configs:
-        X_df = df[cols].apply(pd.to_numeric, errors="coerce")
-        X = X_df.fillna(X_df.median()).fillna(0.0).to_numpy(dtype=float)
+    if include_ablation:
+        for cfg_name, cols in sensor_configs:
+            X_df = df[cols].apply(pd.to_numeric, errors="coerce")
+            X = X_df.fillna(X_df.median()).fillna(0.0).to_numpy(dtype=float)
 
-        accs, f1s, precs, recs, aucs = [], [], [], [], []
-        for tr, te in gkf.split(X, y, groups):
-            if len(np.unique(y[tr])) < 2 or len(np.unique(y[te])) < 2:
-                continue
-            clf = _make_clf()
-            clf.fit(X[tr], y[tr])
-            pred = clf.predict(X[te])
-            accs.append(accuracy_score(y[te], pred))
-            avg_mode = "binary" if is_binary else "macro"
-            f1s.append(f1_score(y[te], pred, average=avg_mode, zero_division=0))
-            precs.append(precision_score(y[te], pred, average=avg_mode, zero_division=0))
-            recs.append(recall_score(y[te], pred, average=avg_mode, zero_division=0))
-            if is_binary:
-                prob = clf.predict_proba(X[te])[:, 1]
-                aucs.append(roc_auc_score(y[te], prob))
-            else:
-                prob = clf.predict_proba(X[te])
-                aucs.append(roc_auc_score(y[te], prob, multi_class="ovr", average="macro"))
+            accs, f1s, precs, recs, aucs = [], [], [], [], []
+            for tr, te in gkf.split(X, y, groups):
+                if len(np.unique(y[tr])) < 2 or len(np.unique(y[te])) < 2:
+                    continue
+                clf = _make_clf()
+                clf.fit(X[tr], y[tr])
+                pred = clf.predict(X[te])
+                accs.append(accuracy_score(y[te], pred))
+                avg_mode = "binary" if is_binary else "macro"
+                f1s.append(f1_score(y[te], pred, average=avg_mode, zero_division=0))
+                precs.append(precision_score(y[te], pred, average=avg_mode, zero_division=0))
+                recs.append(recall_score(y[te], pred, average=avg_mode, zero_division=0))
+                if is_binary:
+                    prob = clf.predict_proba(X[te])[:, 1]
+                    aucs.append(roc_auc_score(y[te], prob))
+                else:
+                    prob = clf.predict_proba(X[te])
+                    aucs.append(roc_auc_score(y[te], prob, multi_class="ovr", average="macro"))
 
-        ablation_rows.append(
-            {
-                "传感器配置": cfg_name,
-                "特征数": len(cols),
-                "ROC-AUC (均值)": round(float(np.mean(aucs)), 4) if aucs else np.nan,
-                "ROC-AUC (标准差)": round(float(np.std(aucs)), 4) if aucs else np.nan,
-                "F1-Score": round(float(np.mean(f1s)), 4) if f1s else np.nan,
-                "Precision": round(float(np.mean(precs)), 4) if precs else np.nan,
-                "Recall": round(float(np.mean(recs)), 4) if recs else np.nan,
-                "Accuracy": round(float(np.mean(accs)), 4) if accs else np.nan,
-            }
-        )
+            ablation_rows.append(
+                {
+                    "传感器配置": cfg_name,
+                    "特征数": len(cols),
+                    "ROC-AUC (均值)": round(float(np.mean(aucs)), 4) if aucs else np.nan,
+                    "ROC-AUC (标准差)": round(float(np.std(aucs)), 4) if aucs else np.nan,
+                    "F1-Score": round(float(np.mean(f1s)), 4) if f1s else np.nan,
+                    "Precision": round(float(np.mean(precs)), 4) if precs else np.nan,
+                    "Recall": round(float(np.mean(recs)), 4) if recs else np.nan,
+                    "Accuracy": round(float(np.mean(accs)), 4) if accs else np.nan,
+                }
+            )
 
     ablation_df = pd.DataFrame(ablation_rows)
     if not ablation_df.empty and len(ablation_df) >= 2:
@@ -822,7 +825,7 @@ def run_subject_split_classification(
     holdout: dict[str, Any] = {"available": False}
     tr_mask = (df["split"] == "train").to_numpy()
     te_mask = (df["split"] == "test").to_numpy()
-    if tr_mask.any() and te_mask.any() and len(np.unique(y[tr_mask])) >= 2 and len(np.unique(y[te_mask])) >= 2:
+    if include_holdout and tr_mask.any() and te_mask.any() and len(np.unique(y[tr_mask])) >= 2 and len(np.unique(y[te_mask])) >= 2:
         X_full_df = df[best_cols].apply(pd.to_numeric, errors="coerce")
         meds = X_full_df.iloc[tr_mask].median()
         X_tr = X_full_df.iloc[tr_mask].fillna(meds).fillna(0.0).to_numpy(dtype=float)
