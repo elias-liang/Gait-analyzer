@@ -1,0 +1,127 @@
+Clinical Gait Signals - quality label summary
+==================================================
+trials: 1356
+label rows: 26521
+
+event counts
+event_type
+packet_loss          22632
+stationary            2109
+uturn                 1356
+processed_partial      419
+sensor_zero              5
+
+by cohort / device (trials, missing samples, stationary duration)
+cohort           device  trials  packet_loss_intervals  missing_samples  zero_sensor_trials  stationary_trials  stationary_duration_s  partial_trials
+   ACL MTw Awinda XSens      60                    468              516                   0                 60                 336.81              32
+  CIPN MTw Awinda XSens       5                    483              691                   0                  5                   9.29               4
+  CIPN    TechnoConcept      93                      0                0                   0                 93                 452.29               0
+   CVA    TechnoConcept     128                      0                0                   0                125                 376.30               0
+   HOA MTw Awinda XSens      74                    921             1154                   0                 74                 447.10              46
+    HS MTw Awinda XSens     261                   8565            11975                   0                253                1153.40             207
+    HS    TechnoConcept      99                      0                0                   0                 81                 260.95               0
+   KOA MTw Awinda XSens      78                   1345             3029                   0                 76                 445.45              50
+    PD MTw Awinda XSens      25                   3455             7185                   0                 20                  49.30              23
+    PD    TechnoConcept     135                      0                0                   0                133                 555.23               0
+   RIL MTw Awinda XSens      66                   7395            16169                   0                 61                 234.46              57
+   RIL    TechnoConcept     332                      0                0                   5                316                1388.47               0
+
+top 15 trials by missing samples
+ trial_id cohort           device  missing_samples_total  n_packet_loss_intervals  processed_rows
+ KOA_17_3    KOA MTw Awinda XSens                   1195                      348            2711
+ KOA_17_4    KOA MTw Awinda XSens                    936                      233            2606
+ RIL_24_8    RIL MTw Awinda XSens                    755                      268            3794
+ RIL_49_2    RIL MTw Awinda XSens                    751                      285            3467
+ RIL_24_7    RIL MTw Awinda XSens                    737                      238            3747
+ RIL_24_6    RIL MTw Awinda XSens                    722                      247            3878
+   PD_6_1     PD MTw Awinda XSens                    673                      274            4571
+RIL_50_11    RIL MTw Awinda XSens                    658                      211            2956
+RIL_24_10    RIL MTw Awinda XSens                    640                      259            3478
+   PD_6_5     PD MTw Awinda XSens                    607                      225            3807
+ RIL_24_9    RIL MTw Awinda XSens                    603                      261            3538
+RIL_50_12    RIL MTw Awinda XSens                    594                      228            2817
+  PD_23_4     PD MTw Awinda XSens                    555                      212            2890
+  PD_23_5     PD MTw Awinda XSens                    540                      222            2314
+  PD_23_3     PD MTw Awinda XSens                    536                      177            2013
+
+trials with zero stationary intervals
+count: 59
+ trial_id cohort           device  processed_rows
+  HS_10_2     HS MTw Awinda XSens            1451
+  HS_19_2     HS    TechnoConcept            2232
+  HS_19_4     HS    TechnoConcept            2258
+   HS_2_2     HS MTw Awinda XSens            2553
+  HS_24_4     HS MTw Awinda XSens            1670
+  HS_28_3     HS MTw Awinda XSens            1725
+  HS_28_4     HS MTw Awinda XSens            1811
+  HS_29_3     HS    TechnoConcept            2055
+  HS_33_3     HS    TechnoConcept            1971
+  HS_37_5     HS MTw Awinda XSens            1479
+  HS_46_4     HS    TechnoConcept            1579
+  HS_47_5     HS    TechnoConcept            1909
+  HS_48_2     HS    TechnoConcept            1822
+  HS_48_4     HS    TechnoConcept            1811
+  HS_48_5     HS    TechnoConcept            1789
+   HS_5_3     HS    TechnoConcept            1685
+   HS_5_4     HS    TechnoConcept            1645
+  HS_50_4     HS    TechnoConcept            2380
+  HS_50_5     HS    TechnoConcept            2246
+  HS_54_3     HS MTw Awinda XSens            1431
+  HS_59_4     HS    TechnoConcept            2044
+  HS_62_3     HS MTw Awinda XSens            2229
+  HS_68_3     HS    TechnoConcept            1861
+  HS_73_2     HS    TechnoConcept            1680
+  HS_73_3     HS    TechnoConcept            1752
+  HS_73_4     HS    TechnoConcept            1631
+ KOA_16_6    KOA MTw Awinda XSens            2054
+  KOA_6_2    KOA MTw Awinda XSens            4182
+ CVA_19_2    CVA    TechnoConcept            3816
+ CVA_24_1    CVA    TechnoConcept            3488
+ CVA_29_2    CVA    TechnoConcept            3086
+  PD_11_5     PD    TechnoConcept            1740
+ PD_15_11     PD MTw Awinda XSens            1735
+ PD_15_14     PD MTw Awinda XSens            1673
+ PD_15_15     PD MTw Awinda XSens            1627
+  PD_20_6     PD MTw Awinda XSens            2374
+  PD_23_1     PD MTw Awinda XSens            2312
+   PD_9_5     PD    TechnoConcept            3524
+  RIL_2_2    RIL MTw Awinda XSens            1978
+RIL_28_12    RIL    TechnoConcept            3600
+RIL_28_14    RIL    TechnoConcept            3222
+RIL_28_17    RIL    TechnoConcept            4568
+  RIL_3_5    RIL    TechnoConcept            2210
+ RIL_30_4    RIL    TechnoConcept            2323
+RIL_32_16    RIL MTw Awinda XSens            2338
+RIL_32_18    RIL MTw Awinda XSens            2488
+RIL_38_12    RIL    TechnoConcept            1819
+RIL_38_13    RIL    TechnoConcept            1911
+RIL_38_15    RIL    TechnoConcept            1975
+ RIL_41_7    RIL    TechnoConcept            2085
+ RIL_44_4    RIL    TechnoConcept            3016
+ RIL_45_5    RIL    TechnoConcept            1640
+RIL_46_12    RIL MTw Awinda XSens            3216
+RIL_46_14    RIL MTw Awinda XSens            2942
+ RIL_48_9    RIL    TechnoConcept            2847
+RIL_50_10    RIL    TechnoConcept            2732
+ RIL_50_7    RIL    TechnoConcept            2996
+ RIL_51_5    RIL    TechnoConcept            3341
+  RIL_8_1    RIL    TechnoConcept            2529
+
+trials with all-zero sensors
+trial_id cohort        device zero_sensor_types
+RIL_12_1    RIL TechnoConcept                HE
+RIL_12_2    RIL TechnoConcept                HE
+RIL_12_3    RIL TechnoConcept                HE
+RIL_12_4    RIL TechnoConcept                HE
+RIL_12_5    RIL TechnoConcept                HE
+
+stationary interval duration
+count    2109.000000
+mean        2.706994
+std         1.884612
+min         0.490000
+25%         1.090000
+50%         2.230000
+75%         4.040000
+max        10.590000
+intervals < 1 s: 472 / 2109

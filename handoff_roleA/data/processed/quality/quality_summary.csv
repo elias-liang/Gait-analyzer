@@ -1,0 +1,1357 @@
+trial_id,subject_id,cohort,group,device,freq,n_packet_loss_intervals,missing_samples_total,n_zero_sensor_intervals,zero_sensor_types,n_stationary_intervals,stationary_duration_s,uturn_start_s,uturn_duration_s,n_processed_partial_intervals,processed_partial_rows,processed_rows
+HS_1_1,HS_1,HS,healthy,MTw Awinda XSens,100.0,37,49,0,,2,5.69,10.6,1.62,1,1,2009
+HS_1_2,HS_1,HS,healthy,MTw Awinda XSens,100.0,38,45,0,,2,6.47,11.29,1.72,1,15,2090
+HS_1_3,HS_1,HS,healthy,MTw Awinda XSens,100.0,35,43,0,,2,4.37,9.76,1.99,1,4,1857
+HS_1_4,HS_1,HS,healthy,MTw Awinda XSens,100.0,48,59,0,,1,4.14,10.38,1.67,1,10,1948
+HS_1_5,HS_1,HS,healthy,MTw Awinda XSens,100.0,44,55,0,,2,4.94,9.81,1.52,1,16,1929
+HS_10_1,HS_10,HS,healthy,MTw Awinda XSens,100.0,29,39,0,,1,3.86,11.09,3.72,1,12,2108
+HS_10_2,HS_10,HS,healthy,MTw Awinda XSens,100.0,17,19,0,,0,0.0,7.1,1.73,1,2,1451
+HS_10_3,HS_10,HS,healthy,MTw Awinda XSens,100.0,29,37,0,,1,2.24,8.12,1.33,1,3,1598
+HS_10_4,HS_10,HS,healthy,MTw Awinda XSens,100.0,23,51,0,,1,1.01,7.76,1.5,1,25,1519
+HS_10_5,HS_10,HS,healthy,MTw Awinda XSens,100.0,13,25,0,,1,2.25,7.63,1.65,1,6,1559
+HS_11_1,HS_11,HS,healthy,MTw Awinda XSens,100.0,51,61,0,,2,3.01,11.02,1.49,1,16,2101
+HS_11_2,HS_11,HS,healthy,MTw Awinda XSens,100.0,34,40,0,,2,5.08,11.17,1.33,1,5,2184
+HS_11_3,HS_11,HS,healthy,MTw Awinda XSens,100.0,35,61,0,,2,3.68,10.21,1.6,1,6,2005
+HS_11_4,HS_11,HS,healthy,MTw Awinda XSens,100.0,29,32,0,,3,4.28,10.43,1.27,0,0,2117
+HS_11_5,HS_11,HS,healthy,MTw Awinda XSens,100.0,29,42,0,,1,3.29,9.72,1.13,1,9,1869
+HS_12_1,HS_12,HS,healthy,MTw Awinda XSens,100.0,36,42,0,,1,5.44,12.59,2.45,1,4,2241
+HS_12_2,HS_12,HS,healthy,MTw Awinda XSens,100.0,38,44,0,,2,5.07,11.56,2.4,1,4,2203
+HS_12_3,HS_12,HS,healthy,MTw Awinda XSens,100.0,50,60,0,,2,6.11,11.92,2.26,1,9,2278
+HS_12_4,HS_12,HS,healthy,MTw Awinda XSens,100.0,36,36,0,,2,6.65,12.54,2.0,0,0,2297
+HS_12_5,HS_12,HS,healthy,MTw Awinda XSens,100.0,38,50,0,,2,5.72,12.71,1.86,1,5,2279
+HS_13_1,HS_13,HS,healthy,MTw Awinda XSens,100.0,31,37,0,,2,7.14,12.98,1.47,1,8,2451
+HS_13_2,HS_13,HS,healthy,MTw Awinda XSens,100.0,44,46,0,,2,6.54,11.69,2.04,0,0,2428
+HS_13_3,HS_13,HS,healthy,MTw Awinda XSens,100.0,46,54,0,,2,5.64,11.36,1.59,0,0,2311
+HS_13_4,HS_13,HS,healthy,MTw Awinda XSens,100.0,40,51,0,,3,6.02,12.06,1.98,1,11,2528
+HS_13_5,HS_13,HS,healthy,MTw Awinda XSens,100.0,35,41,0,,2,6.16,12.66,1.49,0,0,2410
+HS_14_1,HS_14,HS,healthy,MTw Awinda XSens,100.0,34,47,0,,2,4.59,10.58,1.68,1,4,1987
+HS_14_2,HS_14,HS,healthy,MTw Awinda XSens,100.0,44,50,0,,1,3.14,10.55,1.42,1,5,1989
+HS_14_3,HS_14,HS,healthy,MTw Awinda XSens,100.0,27,39,0,,1,3.15,10.1,1.45,1,13,1946
+HS_14_4,HS_14,HS,healthy,MTw Awinda XSens,100.0,37,60,0,,1,3.01,9.84,1.24,1,9,1918
+HS_15_1,HS_15,HS,healthy,MTw Awinda XSens,100.0,43,47,0,,2,4.79,10.23,1.38,1,20,2068
+HS_15_2,HS_15,HS,healthy,MTw Awinda XSens,100.0,36,53,0,,1,3.31,10.11,1.3,1,23,1999
+HS_15_3,HS_15,HS,healthy,MTw Awinda XSens,100.0,39,58,0,,2,4.11,9.82,1.48,1,37,1945
+HS_15_4,HS_15,HS,healthy,MTw Awinda XSens,100.0,50,56,0,,2,4.59,9.57,1.48,1,23,1903
+HS_15_5,HS_15,HS,healthy,MTw Awinda XSens,100.0,68,91,0,,2,4.84,9.82,1.3,1,29,1949
+HS_16_1,HS_16,HS,healthy,MTw Awinda XSens,100.0,39,56,0,,1,2.99,10.01,2.97,0,0,2119
+HS_16_2,HS_16,HS,healthy,MTw Awinda XSens,100.0,28,36,0,,1,3.37,10.9,3.43,0,0,2248
+HS_16_3,HS_16,HS,healthy,MTw Awinda XSens,100.0,34,40,0,,1,5.12,13.17,2.08,1,5,2388
+HS_16_4,HS_16,HS,healthy,MTw Awinda XSens,100.0,34,51,0,,1,3.42,10.33,3.29,0,0,2126
+HS_16_5,HS_16,HS,healthy,MTw Awinda XSens,100.0,32,50,0,,1,3.65,10.16,2.71,1,8,2094
+HS_17_1,HS_17,HS,healthy,MTw Awinda XSens,100.0,6,6,0,,1,4.46,10.94,1.92,0,0,2064
+HS_17_2,HS_17,HS,healthy,MTw Awinda XSens,100.0,6,6,0,,1,2.83,9.09,2.1,1,1,1832
+HS_17_3,HS_17,HS,healthy,MTw Awinda XSens,100.0,9,9,0,,2,6.58,12.46,2.21,1,5,2245
+HS_17_4,HS_17,HS,healthy,MTw Awinda XSens,100.0,5,6,0,,1,5.37,11.65,1.84,1,1,2115
+HS_17_5,HS_17,HS,healthy,MTw Awinda XSens,100.0,3,3,0,,1,5.01,11.43,1.63,0,0,2003
+HS_18_1,HS_18,HS,healthy,MTw Awinda XSens,100.0,30,40,0,,1,3.73,11.61,2.54,1,8,2350
+HS_18_2,HS_18,HS,healthy,MTw Awinda XSens,100.0,40,60,0,,1,0.62,10.99,2.59,1,13,2321
+HS_18_3,HS_18,HS,healthy,MTw Awinda XSens,100.0,37,79,0,,1,3.26,11.19,2.17,1,7,2208
+HS_18_4,HS_18,HS,healthy,MTw Awinda XSens,100.0,42,67,0,,1,3.67,11.74,2.29,1,17,2551
+HS_18_5,HS_18,HS,healthy,MTw Awinda XSens,100.0,60,99,0,,1,3.13,11.22,1.97,1,21,2239
+HS_19_1,HS_19,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.2,11.99,1.58,0,0,2341
+HS_19_2,HS_19,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,11.0,1.29,0,0,2232
+HS_19_3,HS_19,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.5,11.77,1.54,0,0,2364
+HS_19_4,HS_19,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,10.65,1.16,0,0,2258
+HS_19_5,HS_19,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.4,9.8,1.43,0,0,2115
+HS_2_1,HS_2,HS,healthy,MTw Awinda XSens,100.0,125,273,0,,2,5.6,15.5,4.18,1,110,3112
+HS_2_2,HS_2,HS,healthy,MTw Awinda XSens,100.0,81,195,0,,0,0.0,10.53,3.35,1,71,2553
+HS_2_3,HS_2,HS,healthy,MTw Awinda XSens,100.0,96,214,0,,2,6.81,14.66,3.74,1,98,3084
+HS_20_1,HS_20,HS,healthy,MTw Awinda XSens,100.0,12,13,0,,1,0.49,16.3,5.24,1,2,3990
+HS_20_2,HS_20,HS,healthy,MTw Awinda XSens,100.0,15,15,0,,1,0.88,15.4,2.8,1,1,3331
+HS_21_1,HS_21,HS,healthy,MTw Awinda XSens,100.0,57,82,0,,2,5.65,11.14,2.12,0,0,2219
+HS_21_2,HS_21,HS,healthy,MTw Awinda XSens,100.0,69,79,0,,2,4.66,10.99,2.08,1,16,2173
+HS_21_3,HS_21,HS,healthy,MTw Awinda XSens,100.0,79,103,0,,1,3.76,10.83,1.98,1,20,2004
+HS_21_4,HS_21,HS,healthy,MTw Awinda XSens,100.0,49,61,0,,2,4.82,10.89,2.27,1,11,2180
+HS_21_5,HS_21,HS,healthy,MTw Awinda XSens,100.0,76,106,0,,2,4.36,10.35,2.25,1,25,2119
+HS_22_1,HS_22,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.27,9.93,1.66,0,0,1998
+HS_22_2,HS_22,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.73,10.27,1.63,0,0,2007
+HS_22_3,HS_22,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.06,9.58,1.33,0,0,1915
+HS_22_4,HS_22,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.97,8.92,1.7,0,0,1849
+HS_23_1,HS_23,HS,healthy,MTw Awinda XSens,100.0,39,58,0,,2,6.87,12.09,1.74,1,30,2333
+HS_23_2,HS_23,HS,healthy,MTw Awinda XSens,100.0,30,34,0,,2,5.38,11.06,1.83,1,1,2155
+HS_23_3,HS_23,HS,healthy,MTw Awinda XSens,100.0,34,37,0,,2,5.82,10.79,1.44,1,10,2168
+HS_23_4,HS_23,HS,healthy,MTw Awinda XSens,100.0,41,47,0,,2,5.16,11.39,1.99,1,4,2242
+HS_23_5,HS_23,HS,healthy,MTw Awinda XSens,100.0,44,59,0,,3,4.08,10.36,2.21,1,8,2199
+HS_23_6,HS_23,HS,healthy,MTw Awinda XSens,100.0,42,54,0,,2,5.49,11.49,1.66,1,11,2279
+HS_24_1,HS_24,HS,healthy,MTw Awinda XSens,100.0,35,61,0,,2,6.47,12.55,2.19,1,22,2424
+HS_24_2,HS_24,HS,healthy,MTw Awinda XSens,100.0,37,51,0,,2,5.78,12.19,1.85,1,17,2216
+HS_24_3,HS_24,HS,healthy,MTw Awinda XSens,100.0,33,41,0,,2,6.17,11.79,2.02,1,22,2279
+HS_24_4,HS_24,HS,healthy,MTw Awinda XSens,100.0,34,48,0,,0,0.0,6.87,1.9,1,27,1670
+HS_24_5,HS_24,HS,healthy,MTw Awinda XSens,100.0,40,81,0,,3,5.87,12.37,2.19,1,49,2302
+HS_25_1,HS_25,HS,healthy,MTw Awinda XSens,100.0,47,63,0,,1,2.98,11.39,2.29,0,0,2321
+HS_25_2,HS_25,HS,healthy,MTw Awinda XSens,100.0,33,39,0,,1,3.04,10.66,2.33,0,0,2332
+HS_25_3,HS_25,HS,healthy,MTw Awinda XSens,100.0,45,58,0,,1,2.87,11.21,2.11,0,0,2369
+HS_25_4,HS_25,HS,healthy,MTw Awinda XSens,100.0,39,57,0,,1,2.99,11.62,2.09,1,4,2307
+HS_25_5,HS_25,HS,healthy,MTw Awinda XSens,100.0,31,41,0,,2,3.36,10.99,2.0,1,1,2287
+HS_26_1,HS_26,HS,healthy,MTw Awinda XSens,100.0,5,5,0,,2,6.75,12.84,2.98,1,1,2430
+HS_27_1,HS_27,HS,healthy,MTw Awinda XSens,100.0,21,25,0,,1,5.55,13.67,2.09,1,7,2433
+HS_27_2,HS_27,HS,healthy,MTw Awinda XSens,100.0,22,26,0,,1,4.03,10.81,1.92,1,6,2023
+HS_27_3,HS_27,HS,healthy,MTw Awinda XSens,100.0,17,22,0,,2,6.02,11.82,1.63,1,8,2080
+HS_27_4,HS_27,HS,healthy,MTw Awinda XSens,100.0,22,23,0,,1,4.99,11.1,1.56,1,4,1947
+HS_27_5,HS_27,HS,healthy,MTw Awinda XSens,100.0,22,32,0,,2,5.67,10.15,1.24,1,5,1907
+HS_28_1,HS_28,HS,healthy,MTw Awinda XSens,100.0,13,13,0,,1,2.84,9.47,1.32,0,0,1797
+HS_28_2,HS_28,HS,healthy,MTw Awinda XSens,100.0,20,24,0,,1,4.2,10.68,2.34,1,2,1953
+HS_28_3,HS_28,HS,healthy,MTw Awinda XSens,100.0,33,57,0,,0,0.0,8.98,1.88,1,22,1725
+HS_28_4,HS_28,HS,healthy,MTw Awinda XSens,100.0,24,34,0,,0,0.0,8.59,1.73,1,6,1811
+HS_29_1,HS_29,HS,healthy,TechnoConcept,100.0,0,0,0,,1,4.37,13.07,1.67,0,0,2411
+HS_29_2,HS_29,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.0,9.9,1.44,0,0,2057
+HS_29_3,HS_29,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,9.9,1.27,0,0,2055
+HS_29_4,HS_29,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.38,9.77,1.41,0,0,2056
+HS_3_1,HS_3,HS,healthy,TechnoConcept,100.0,0,0,0,,1,4.13,13.7,2.12,0,0,2588
+HS_3_2,HS_3,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.12,11.53,2.07,0,0,2303
+HS_3_3,HS_3,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.44,9.9,1.7,0,0,2067
+HS_3_4,HS_3,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.34,9.8,1.47,0,0,2024
+HS_3_5,HS_3,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.77,10.4,1.78,0,0,2106
+HS_30_1,HS_30,HS,healthy,MTw Awinda XSens,100.0,16,23,0,,2,5.91,11.48,1.39,1,1,2172
+HS_30_2,HS_30,HS,healthy,MTw Awinda XSens,100.0,8,9,0,,2,7.37,12.77,1.76,1,1,2305
+HS_31_1,HS_31,HS,healthy,TechnoConcept,100.0,0,0,0,,1,4.47,13.87,1.55,0,0,2600
+HS_31_2,HS_31,HS,healthy,TechnoConcept,100.0,0,0,0,,2,5.71,13.36,1.76,0,0,2581
+HS_31_3,HS_31,HS,healthy,TechnoConcept,100.0,0,0,0,,1,3.91,12.57,1.7,0,0,2564
+HS_31_4,HS_31,HS,healthy,TechnoConcept,100.0,0,0,0,,2,4.57,12.59,1.63,0,0,2532
+HS_31_5,HS_31,HS,healthy,TechnoConcept,100.0,0,0,0,,2,6.46,13.31,1.71,0,0,2728
+HS_32_1,HS_32,HS,healthy,MTw Awinda XSens,100.0,13,21,0,,1,5.53,11.63,3.08,1,13,2172
+HS_32_2,HS_32,HS,healthy,MTw Awinda XSens,100.0,9,9,0,,1,5.11,10.77,2.66,1,1,2019
+HS_32_3,HS_32,HS,healthy,MTw Awinda XSens,100.0,3,3,0,,1,4.44,10.36,2.16,0,0,1961
+HS_32_4,HS_32,HS,healthy,MTw Awinda XSens,100.0,3,3,0,,2,3.35,8.85,2.4,1,1,1880
+HS_32_5,HS_32,HS,healthy,MTw Awinda XSens,100.0,9,32,0,,1,5.47,11.66,2.36,1,1,2159
+HS_33_1,HS_33,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.98,10.33,1.64,0,0,2044
+HS_33_2,HS_33,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.89,9.73,1.72,0,0,2003
+HS_33_3,HS_33,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,9.75,1.39,0,0,1971
+HS_33_4,HS_33,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.51,10.2,1.61,0,0,2036
+HS_33_5,HS_33,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.21,9.14,1.16,0,0,1860
+HS_34_1,HS_34,HS,healthy,MTw Awinda XSens,100.0,34,51,0,,1,3.07,10.8,2.19,1,11,2081
+HS_34_2,HS_34,HS,healthy,MTw Awinda XSens,100.0,66,96,0,,2,2.4,11.3,2.5,1,21,2343
+HS_34_3,HS_34,HS,healthy,MTw Awinda XSens,100.0,48,86,0,,3,5.28,12.3,2.57,1,43,2398
+HS_34_4,HS_34,HS,healthy,MTw Awinda XSens,100.0,62,89,0,,2,5.39,11.63,2.34,1,21,2389
+HS_34_5,HS_34,HS,healthy,MTw Awinda XSens,100.0,57,75,0,,2,4.32,11.67,2.59,1,18,2381
+HS_35_1,HS_35,HS,healthy,MTw Awinda XSens,100.0,35,52,0,,2,2.88,11.49,1.99,1,19,2226
+HS_35_2,HS_35,HS,healthy,MTw Awinda XSens,100.0,24,33,0,,3,3.39,10.63,1.64,1,16,2272
+HS_35_3,HS_35,HS,healthy,MTw Awinda XSens,100.0,44,67,0,,1,3.68,11.22,2.06,1,30,2222
+HS_35_4,HS_35,HS,healthy,MTw Awinda XSens,100.0,33,41,0,,1,1.95,11.36,2.55,1,9,2204
+HS_35_5,HS_35,HS,healthy,MTw Awinda XSens,100.0,23,42,0,,1,1.97,10.36,1.73,1,20,2081
+HS_36_1,HS_36,HS,healthy,MTw Awinda XSens,100.0,34,51,0,,1,3.29,12.26,3.64,1,13,2761
+HS_36_2,HS_36,HS,healthy,MTw Awinda XSens,100.0,35,52,0,,2,4.3,12.74,2.43,0,0,2650
+HS_36_3,HS_36,HS,healthy,MTw Awinda XSens,100.0,33,53,0,,1,3.95,13.24,3.97,1,12,2789
+HS_36_4,HS_36,HS,healthy,MTw Awinda XSens,100.0,22,54,0,,1,3.07,12.54,4.08,1,12,2685
+HS_36_5,HS_36,HS,healthy,MTw Awinda XSens,100.0,27,35,0,,1,3.23,12.29,3.32,1,5,2582
+HS_37_1,HS_37,HS,healthy,MTw Awinda XSens,100.0,28,31,0,,1,2.3,8.76,1.98,0,0,1829
+HS_37_2,HS_37,HS,healthy,MTw Awinda XSens,100.0,25,35,0,,1,3.2,9.05,1.7,0,0,1797
+HS_37_3,HS_37,HS,healthy,MTw Awinda XSens,100.0,27,29,0,,1,1.37,7.89,1.7,0,0,1602
+HS_37_4,HS_37,HS,healthy,MTw Awinda XSens,100.0,20,21,0,,1,2.13,8.99,1.78,0,0,1741
+HS_37_5,HS_37,HS,healthy,MTw Awinda XSens,100.0,26,36,0,,0,0.0,6.26,1.46,1,5,1479
+HS_38_1,HS_38,HS,healthy,MTw Awinda XSens,100.0,39,52,0,,3,10.53,10.69,1.86,1,11,2582
+HS_38_2,HS_38,HS,healthy,MTw Awinda XSens,100.0,40,53,0,,2,6.08,10.69,2.71,1,12,2150
+HS_38_3,HS_38,HS,healthy,MTw Awinda XSens,100.0,33,44,0,,2,5.18,10.24,2.56,1,5,2084
+HS_38_4,HS_38,HS,healthy,MTw Awinda XSens,100.0,44,54,0,,2,5.21,11.4,1.91,1,4,2120
+HS_38_5,HS_38,HS,healthy,MTw Awinda XSens,100.0,39,53,0,,2,5.05,10.14,2.08,1,8,2061
+HS_39_1,HS_39,HS,healthy,TechnoConcept,100.0,0,0,0,,1,3.15,17.04,2.92,0,0,3309
+HS_39_2,HS_39,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.5,14.45,2.71,0,0,2999
+HS_39_3,HS_39,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.99,13.27,2.96,0,0,2856
+HS_39_4,HS_39,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.52,13.58,3.12,0,0,2770
+HS_39_5,HS_39,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.83,13.7,2.72,0,0,2792
+HS_4_1,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,2,3.54,14.93,3.46,0,0,3294
+HS_4_10,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,2,1.39,13.57,2.9,0,0,2827
+HS_4_2,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,2,4.59,14.81,2.9,0,0,3178
+HS_4_3,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,2,4.9,14.75,3.25,0,0,3185
+HS_4_4,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,2,5.76,15.35,3.81,0,0,3349
+HS_4_5,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,2,7.47,16.33,3.64,0,0,3477
+HS_4_6,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.06,14.08,2.77,0,0,3021
+HS_4_7,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.6,13.49,2.57,0,0,3020
+HS_4_8,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.09,13.64,2.81,0,0,2875
+HS_4_9,HS_4,HS,healthy,TechnoConcept,100.0,0,0,0,,1,0.64,12.89,2.09,0,0,2735
+HS_40_1,HS_40,HS,healthy,MTw Awinda XSens,100.0,28,40,0,,1,6.04,13.87,1.45,1,11,2480
+HS_40_2,HS_40,HS,healthy,MTw Awinda XSens,100.0,39,54,0,,1,5.43,13.26,1.63,1,16,2448
+HS_40_3,HS_40,HS,healthy,MTw Awinda XSens,100.0,30,58,0,,1,4.96,12.27,1.63,1,9,2258
+HS_40_4,HS_40,HS,healthy,MTw Awinda XSens,100.0,13,20,0,,1,4.44,11.33,1.63,1,11,2064
+HS_40_5,HS_40,HS,healthy,MTw Awinda XSens,100.0,9,10,0,,1,1.71,7.91,1.26,1,2,1790
+HS_41_1,HS_41,HS,healthy,MTw Awinda XSens,100.0,19,28,0,,1,4.31,11.21,1.43,1,11,2028
+HS_41_2,HS_41,HS,healthy,MTw Awinda XSens,100.0,25,28,0,,1,4.62,11.42,1.68,1,8,2036
+HS_41_3,HS_41,HS,healthy,MTw Awinda XSens,100.0,32,90,0,,2,4.35,10.27,1.65,1,64,1978
+HS_41_4,HS_41,HS,healthy,MTw Awinda XSens,100.0,32,37,0,,2,3.82,10.47,1.48,1,9,1963
+HS_41_5,HS_41,HS,healthy,MTw Awinda XSens,100.0,27,32,0,,1,3.11,10.67,1.71,0,0,2038
+HS_42_1,HS_42,HS,healthy,MTw Awinda XSens,100.0,27,34,0,,2,2.18,11.44,3.04,1,8,2308
+HS_42_2,HS_42,HS,healthy,MTw Awinda XSens,100.0,23,29,0,,2,7.58,15.85,2.58,1,15,2692
+HS_42_3,HS_42,HS,healthy,MTw Awinda XSens,100.0,10,12,0,,1,3.66,10.95,3.2,1,1,2312
+HS_42_4,HS_42,HS,healthy,MTw Awinda XSens,100.0,15,20,0,,3,3.55,11.46,3.09,1,9,2364
+HS_42_5,HS_42,HS,healthy,MTw Awinda XSens,100.0,22,25,0,,3,3.77,10.74,3.0,0,0,2311
+HS_43_1,HS_43,HS,healthy,MTw Awinda XSens,100.0,36,44,0,,2,4.69,10.77,1.88,1,23,2099
+HS_43_2,HS_43,HS,healthy,MTw Awinda XSens,100.0,31,36,0,,1,0.58,10.83,2.21,1,15,2143
+HS_43_3,HS_43,HS,healthy,MTw Awinda XSens,100.0,25,28,0,,2,5.44,10.41,2.12,1,6,2124
+HS_43_4,HS_43,HS,healthy,MTw Awinda XSens,100.0,38,53,0,,2,3.8,10.57,2.44,1,12,1995
+HS_43_5,HS_43,HS,healthy,MTw Awinda XSens,100.0,29,38,0,,1,3.57,10.14,1.84,1,15,1889
+HS_44_1,HS_44,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.39,12.0,2.19,0,0,2418
+HS_44_2,HS_44,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.65,11.73,2.28,0,0,2382
+HS_44_3,HS_44,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.65,10.52,2.0,0,0,2166
+HS_44_4,HS_44,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.03,10.26,1.95,0,0,2173
+HS_44_5,HS_44,HS,healthy,TechnoConcept,100.0,0,0,0,,2,2.88,10.61,2.26,0,0,2289
+HS_45_1,HS_45,HS,healthy,MTw Awinda XSens,100.0,14,14,0,,1,5.69,12.92,2.95,0,0,2539
+HS_45_2,HS_45,HS,healthy,MTw Awinda XSens,100.0,13,13,0,,2,5.37,12.05,2.68,1,4,2518
+HS_46_1,HS_46,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.75,9.33,1.61,0,0,1781
+HS_46_2,HS_46,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.19,7.56,2.08,0,0,1623
+HS_46_3,HS_46,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.5,7.86,1.76,0,0,1631
+HS_46_4,HS_46,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,7.61,1.91,0,0,1579
+HS_47_1,HS_47,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.63,11.11,1.97,0,0,2244
+HS_47_2,HS_47,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.14,9.74,2.03,0,0,2018
+HS_47_3,HS_47,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.79,9.84,1.9,0,0,2032
+HS_47_4,HS_47,HS,healthy,TechnoConcept,100.0,0,0,0,,3,2.01,11.16,1.56,0,0,2188
+HS_47_5,HS_47,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,8.77,1.79,0,0,1909
+HS_48_1,HS_48,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.25,9.17,1.85,0,0,1944
+HS_48_2,HS_48,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,9.12,1.24,0,0,1822
+HS_48_3,HS_48,HS,healthy,TechnoConcept,100.0,0,0,0,,1,0.6,8.47,1.83,0,0,1810
+HS_48_4,HS_48,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,8.98,1.38,0,0,1811
+HS_48_5,HS_48,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,8.67,1.55,0,0,1789
+HS_49_1,HS_49,HS,healthy,MTw Awinda XSens,100.0,7,7,0,,1,5.26,13.2,2.41,0,0,2470
+HS_49_2,HS_49,HS,healthy,MTw Awinda XSens,100.0,11,11,0,,1,5.97,12.86,3.5,1,1,2391
+HS_49_3,HS_49,HS,healthy,MTw Awinda XSens,100.0,4,5,0,,1,5.2,12.38,3.03,1,3,2395
+HS_5_1,HS_5,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.4,9.17,1.57,0,0,1783
+HS_5_2,HS_5,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.37,8.9,2.33,0,0,1880
+HS_5_3,HS_5,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,7.91,1.61,0,0,1685
+HS_5_4,HS_5,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,7.58,1.92,0,0,1645
+HS_50_1,HS_50,HS,healthy,TechnoConcept,100.0,0,0,0,,3,2.12,11.3,1.34,0,0,2252
+HS_50_2,HS_50,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.6,10.77,2.67,0,0,2357
+HS_50_3,HS_50,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.9,13.61,2.49,0,0,2736
+HS_50_4,HS_50,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,11.21,2.26,0,0,2380
+HS_50_5,HS_50,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,10.14,1.7,0,0,2246
+HS_51_1,HS_51,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.91,11.02,3.08,0,0,2358
+HS_51_2,HS_51,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.6,10.36,2.44,0,0,2207
+HS_51_3,HS_51,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.24,10.8,2.63,0,0,2298
+HS_51_4,HS_51,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.28,10.45,2.5,0,0,2134
+HS_52_1,HS_52,HS,healthy,MTw Awinda XSens,100.0,14,14,0,,2,3.75,11.08,2.23,0,0,2161
+HS_52_2,HS_52,HS,healthy,MTw Awinda XSens,100.0,28,38,0,,3,4.32,13.48,1.99,0,0,2558
+HS_52_3,HS_52,HS,healthy,MTw Awinda XSens,100.0,21,28,0,,1,3.76,11.6,1.83,0,0,2079
+HS_52_4,HS_52,HS,healthy,MTw Awinda XSens,100.0,23,34,0,,3,5.81,14.81,2.04,0,0,2542
+HS_53_1,HS_53,HS,healthy,MTw Awinda XSens,100.0,17,28,0,,2,5.04,15.05,2.79,1,7,2737
+HS_53_2,HS_53,HS,healthy,MTw Awinda XSens,100.0,33,43,0,,2,4.8,15.89,3.63,1,15,2788
+HS_53_3,HS_53,HS,healthy,MTw Awinda XSens,100.0,34,42,0,,1,3.86,11.72,3.52,1,13,2370
+HS_53_4,HS_53,HS,healthy,MTw Awinda XSens,100.0,33,48,0,,2,4.6,12.84,3.16,1,26,2606
+HS_53_5,HS_53,HS,healthy,MTw Awinda XSens,100.0,30,69,0,,2,1.63,12.6,3.13,1,45,2606
+HS_54_1,HS_54,HS,healthy,MTw Awinda XSens,100.0,7,13,0,,1,4.22,8.95,1.96,0,0,1639
+HS_54_2,HS_54,HS,healthy,MTw Awinda XSens,100.0,11,11,0,,1,3.11,7.19,2.15,1,4,1432
+HS_54_3,HS_54,HS,healthy,MTw Awinda XSens,100.0,12,13,0,,0,0.0,7.8,1.83,0,0,1431
+HS_54_4,HS_54,HS,healthy,MTw Awinda XSens,100.0,14,15,0,,1,0.51,5.38,1.71,1,7,1181
+HS_54_5,HS_54,HS,healthy,MTw Awinda XSens,100.0,8,8,0,,1,2.41,6.77,1.82,1,3,1323
+HS_55_1,HS_55,HS,healthy,MTw Awinda XSens,100.0,17,22,0,,2,5.83,10.96,1.76,1,7,2001
+HS_55_2,HS_55,HS,healthy,MTw Awinda XSens,100.0,21,22,0,,1,5.55,11.33,1.63,1,2,1993
+HS_55_3,HS_55,HS,healthy,MTw Awinda XSens,100.0,23,27,0,,1,4.87,10.67,1.54,1,15,1932
+HS_55_4,HS_55,HS,healthy,MTw Awinda XSens,100.0,9,11,0,,1,5.07,11.26,1.63,1,3,2010
+HS_55_5,HS_55,HS,healthy,MTw Awinda XSens,100.0,18,23,0,,2,6.37,11.06,1.6,1,10,2109
+HS_56_1,HS_56,HS,healthy,MTw Awinda XSens,100.0,26,37,0,,1,3.7,12.33,2.43,1,5,2426
+HS_56_2,HS_56,HS,healthy,MTw Awinda XSens,100.0,29,42,0,,2,4.33,12.39,2.3,1,5,2463
+HS_56_3,HS_56,HS,healthy,MTw Awinda XSens,100.0,27,39,0,,1,6.35,14.11,1.85,0,0,2678
+HS_56_4,HS_56,HS,healthy,MTw Awinda XSens,100.0,32,38,0,,1,5.44,14.61,1.98,0,0,2702
+HS_56_5,HS_56,HS,healthy,MTw Awinda XSens,100.0,34,75,0,,2,4.11,12.64,1.84,1,8,2570
+HS_57_1,HS_57,HS,healthy,MTw Awinda XSens,100.0,16,17,0,,1,1.72,7.65,1.74,1,4,1740
+HS_57_2,HS_57,HS,healthy,MTw Awinda XSens,100.0,19,22,0,,1,3.56,9.07,1.87,0,0,1740
+HS_57_3,HS_57,HS,healthy,MTw Awinda XSens,100.0,15,20,0,,2,3.71,8.81,1.65,1,1,1734
+HS_57_4,HS_57,HS,healthy,MTw Awinda XSens,100.0,12,12,0,,2,3.76,8.99,1.77,0,0,1758
+HS_57_5,HS_57,HS,healthy,MTw Awinda XSens,100.0,13,14,0,,1,3.13,9.36,2.01,1,1,1779
+HS_58_1,HS_58,HS,healthy,MTw Awinda XSens,100.0,6,6,0,,1,6.7,10.47,1.83,1,1,1639
+HS_58_2,HS_58,HS,healthy,MTw Awinda XSens,100.0,13,15,0,,2,9.28,9.58,1.48,0,0,1817
+HS_59_1,HS_59,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.64,11.3,1.94,0,0,2270
+HS_59_2,HS_59,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.89,9.95,1.92,0,0,2052
+HS_59_3,HS_59,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.44,10.7,1.77,0,0,2151
+HS_59_4,HS_59,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,9.78,1.64,0,0,2044
+HS_59_5,HS_59,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.2,10.32,1.58,0,0,2157
+HS_6_1,HS_6,HS,healthy,MTw Awinda XSens,100.0,45,68,0,,2,6.02,11.93,2.15,1,9,2165
+HS_6_10,HS_6,HS,healthy,MTw Awinda XSens,100.0,43,54,0,,2,5.93,11.36,2.33,1,23,2315
+HS_6_11,HS_6,HS,healthy,MTw Awinda XSens,100.0,70,91,0,,2,5.74,10.96,2.34,1,16,2170
+HS_6_12,HS_6,HS,healthy,MTw Awinda XSens,100.0,51,59,0,,2,6.23,11.23,2.13,1,22,2235
+HS_6_13,HS_6,HS,healthy,MTw Awinda XSens,100.0,52,63,0,,2,5.96,10.61,2.1,1,17,2207
+HS_6_14,HS_6,HS,healthy,MTw Awinda XSens,100.0,58,86,0,,2,5.58,11.32,2.07,1,35,2239
+HS_6_15,HS_6,HS,healthy,MTw Awinda XSens,100.0,37,41,0,,4,4.83,13.62,2.21,1,4,2383
+HS_6_16,HS_6,HS,healthy,MTw Awinda XSens,100.0,22,25,0,,2,5.75,10.82,2.47,1,5,2264
+HS_6_17,HS_6,HS,healthy,MTw Awinda XSens,100.0,31,34,0,,2,5.58,10.2,2.54,1,11,2128
+HS_6_18,HS_6,HS,healthy,MTw Awinda XSens,100.0,42,52,0,,2,6.04,11.14,2.19,1,17,2257
+HS_6_19,HS_6,HS,healthy,MTw Awinda XSens,100.0,47,61,0,,2,6.32,11.72,2.44,1,34,2293
+HS_6_2,HS_6,HS,healthy,MTw Awinda XSens,100.0,88,106,0,,1,5.71,11.54,2.62,1,17,2241
+HS_6_20,HS_6,HS,healthy,MTw Awinda XSens,100.0,37,40,0,,2,5.81,10.49,2.67,1,5,2270
+HS_6_21,HS_6,HS,healthy,MTw Awinda XSens,100.0,23,23,0,,2,5.77,11.52,2.64,1,10,2336
+HS_6_22,HS_6,HS,healthy,MTw Awinda XSens,100.0,30,41,0,,2,6.57,12.62,2.65,1,7,2557
+HS_6_23,HS_6,HS,healthy,MTw Awinda XSens,100.0,51,66,0,,2,6.63,12.26,2.77,1,18,2492
+HS_6_24,HS_6,HS,healthy,MTw Awinda XSens,100.0,56,61,0,,2,6.59,13.78,2.74,1,12,2581
+HS_6_25,HS_6,HS,healthy,TechnoConcept,100.0,0,0,0,,2,9.39,15.24,2.45,0,0,2878
+HS_6_26,HS_6,HS,healthy,TechnoConcept,100.0,0,0,0,,2,9.93,16.73,2.45,0,0,3210
+HS_6_27,HS_6,HS,healthy,TechnoConcept,100.0,0,0,0,,3,9.72,16.15,2.58,0,0,3041
+HS_6_28,HS_6,HS,healthy,TechnoConcept,100.0,0,0,0,,2,10.42,17.59,2.79,0,0,3303
+HS_6_29,HS_6,HS,healthy,TechnoConcept,100.0,0,0,0,,2,8.4,15.64,2.57,0,0,3108
+HS_6_3,HS_6,HS,healthy,MTw Awinda XSens,100.0,63,85,0,,2,8.04,14.14,2.27,1,17,2582
+HS_6_4,HS_6,HS,healthy,MTw Awinda XSens,100.0,43,54,0,,1,5.09,11.53,2.35,1,12,2167
+HS_6_5,HS_6,HS,healthy,MTw Awinda XSens,100.0,59,88,0,,1,4.88,11.1,2.34,1,29,2119
+HS_6_6,HS_6,HS,healthy,MTw Awinda XSens,100.0,45,59,0,,1,5.17,12.06,2.46,1,10,2221
+HS_6_7,HS_6,HS,healthy,MTw Awinda XSens,100.0,49,65,0,,1,3.78,11.27,2.37,1,24,2238
+HS_6_8,HS_6,HS,healthy,MTw Awinda XSens,100.0,27,43,0,,2,6.98,13.17,2.66,1,24,2462
+HS_6_9,HS_6,HS,healthy,MTw Awinda XSens,100.0,42,51,0,,2,4.67,11.0,2.54,1,15,2246
+HS_60_1,HS_60,HS,healthy,MTw Awinda XSens,100.0,34,36,0,,2,5.01,11.73,2.57,0,0,2406
+HS_60_2,HS_60,HS,healthy,MTw Awinda XSens,100.0,52,69,0,,1,3.9,12.74,2.62,1,9,2681
+HS_60_3,HS_60,HS,healthy,MTw Awinda XSens,100.0,40,54,0,,3,4.35,11.9,2.68,1,6,2399
+HS_60_4,HS_60,HS,healthy,MTw Awinda XSens,100.0,34,38,0,,3,4.07,12.27,2.4,1,2,2503
+HS_60_5,HS_60,HS,healthy,MTw Awinda XSens,100.0,37,50,0,,2,4.66,13.14,2.38,1,7,2621
+HS_61_1,HS_61,HS,healthy,MTw Awinda XSens,100.0,53,72,0,,3,5.86,14.56,1.22,1,19,2604
+HS_61_2,HS_61,HS,healthy,MTw Awinda XSens,100.0,54,90,0,,2,3.88,12.05,1.09,1,10,2340
+HS_61_3,HS_61,HS,healthy,MTw Awinda XSens,100.0,55,92,0,,2,3.55,12.23,1.09,1,31,2435
+HS_61_4,HS_61,HS,healthy,MTw Awinda XSens,100.0,52,92,0,,1,3.49,12.52,1.19,1,45,2369
+HS_61_5,HS_61,HS,healthy,MTw Awinda XSens,100.0,46,55,0,,2,4.16,11.66,1.21,1,4,2267
+HS_62_1,HS_62,HS,healthy,MTw Awinda XSens,100.0,35,59,0,,2,3.64,12.17,1.85,0,0,2296
+HS_62_2,HS_62,HS,healthy,MTw Awinda XSens,100.0,23,29,0,,2,1.25,10.61,1.91,1,1,2103
+HS_62_3,HS_62,HS,healthy,MTw Awinda XSens,100.0,21,36,0,,0,0.0,11.54,1.94,1,21,2229
+HS_62_4,HS_62,HS,healthy,MTw Awinda XSens,100.0,20,21,0,,1,2.95,11.23,1.6,0,0,2139
+HS_62_5,HS_62,HS,healthy,MTw Awinda XSens,100.0,26,28,0,,2,3.92,10.36,1.86,0,0,2071
+HS_63_1,HS_63,HS,healthy,MTw Awinda XSens,100.0,43,53,0,,2,5.95,13.16,1.65,1,17,2499
+HS_63_2,HS_63,HS,healthy,MTw Awinda XSens,100.0,48,66,0,,2,7.15,13.62,1.87,1,12,2675
+HS_63_3,HS_63,HS,healthy,MTw Awinda XSens,100.0,75,102,0,,2,5.8,13.32,2.5,1,19,2632
+HS_63_4,HS_63,HS,healthy,MTw Awinda XSens,100.0,52,66,0,,3,6.4,13.48,2.32,1,19,2584
+HS_63_5,HS_63,HS,healthy,MTw Awinda XSens,100.0,54,81,0,,2,7.12,14.1,2.35,1,32,2720
+HS_64_1,HS_64,HS,healthy,TechnoConcept,100.0,0,0,0,,2,5.93,12.53,1.48,0,0,2361
+HS_64_2,HS_64,HS,healthy,TechnoConcept,100.0,0,0,0,,2,6.74,12.6,1.09,0,0,2341
+HS_64_3,HS_64,HS,healthy,TechnoConcept,100.0,0,0,0,,2,7.97,13.33,1.72,0,0,2535
+HS_64_4,HS_64,HS,healthy,TechnoConcept,100.0,0,0,0,,4,7.02,13.66,1.35,0,0,2464
+HS_64_5,HS_64,HS,healthy,TechnoConcept,100.0,0,0,0,,2,6.59,12.19,1.29,0,0,2418
+HS_65_1,HS_65,HS,healthy,MTw Awinda XSens,100.0,16,18,0,,1,6.43,12.3,2.8,1,1,2186
+HS_65_2,HS_65,HS,healthy,MTw Awinda XSens,100.0,17,17,0,,2,8.49,12.1,2.96,0,0,2431
+HS_66_1,HS_66,HS,healthy,MTw Awinda XSens,100.0,50,65,0,,2,4.36,11.13,1.58,1,7,2249
+HS_66_2,HS_66,HS,healthy,MTw Awinda XSens,100.0,46,87,0,,2,3.7,10.93,1.49,1,51,2284
+HS_66_3,HS_66,HS,healthy,MTw Awinda XSens,100.0,33,46,0,,2,4.57,11.78,1.57,1,9,2340
+HS_66_4,HS_66,HS,healthy,MTw Awinda XSens,100.0,40,83,0,,1,3.36,11.5,1.41,1,30,2322
+HS_66_5,HS_66,HS,healthy,MTw Awinda XSens,100.0,38,58,0,,1,2.9,11.81,1.62,1,21,2306
+HS_67_1,HS_67,HS,healthy,MTw Awinda XSens,100.0,19,21,0,,1,3.42,10.14,1.74,0,0,2195
+HS_67_2,HS_67,HS,healthy,MTw Awinda XSens,100.0,22,23,0,,1,3.25,10.08,2.0,1,4,2160
+HS_67_3,HS_67,HS,healthy,MTw Awinda XSens,100.0,27,27,0,,1,3.01,10.41,1.83,0,0,2085
+HS_67_4,HS_67,HS,healthy,MTw Awinda XSens,100.0,31,40,0,,2,4.89,10.13,2.03,0,0,2187
+HS_67_5,HS_67,HS,healthy,MTw Awinda XSens,100.0,13,19,0,,1,3.31,10.28,2.1,0,0,2085
+HS_68_1,HS_68,HS,healthy,TechnoConcept,100.0,0,0,0,,1,4.27,11.89,2.29,0,0,2162
+HS_68_2,HS_68,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.1,8.83,2.7,0,0,1899
+HS_68_3,HS_68,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,8.62,2.73,0,0,1861
+HS_68_4,HS_68,HS,healthy,TechnoConcept,100.0,0,0,0,,1,1.98,9.05,2.14,0,0,1883
+HS_69_1,HS_69,HS,healthy,MTw Awinda XSens,100.0,21,28,0,,2,4.39,11.29,2.02,1,2,2380
+HS_69_2,HS_69,HS,healthy,MTw Awinda XSens,100.0,27,35,0,,2,2.73,10.14,1.7,0,0,2132
+HS_69_3,HS_69,HS,healthy,MTw Awinda XSens,100.0,17,24,0,,1,3.01,10.77,1.87,1,5,2134
+HS_69_4,HS_69,HS,healthy,MTw Awinda XSens,100.0,30,42,0,,1,0.52,11.46,1.65,0,0,2198
+HS_69_5,HS_69,HS,healthy,MTw Awinda XSens,100.0,32,40,0,,2,3.11,10.61,1.55,0,0,2229
+HS_7_1,HS_7,HS,healthy,MTw Awinda XSens,100.0,73,126,0,,2,4.68,13.86,2.53,1,15,2603
+HS_7_2,HS_7,HS,healthy,MTw Awinda XSens,100.0,46,76,0,,2,6.48,13.07,2.44,0,0,2554
+HS_7_3,HS_7,HS,healthy,MTw Awinda XSens,100.0,50,83,0,,2,6.44,14.02,2.68,0,0,2708
+HS_7_4,HS_7,HS,healthy,MTw Awinda XSens,100.0,62,137,0,,2,6.08,13.97,2.49,1,22,2667
+HS_7_5,HS_7,HS,healthy,MTw Awinda XSens,100.0,62,96,0,,2,6.03,13.61,2.37,0,0,2692
+HS_70_1,HS_70,HS,healthy,MTw Awinda XSens,100.0,39,53,0,,1,2.89,10.86,2.17,1,23,2194
+HS_70_2,HS_70,HS,healthy,MTw Awinda XSens,100.0,23,40,0,,1,6.11,14.01,1.9,1,18,2512
+HS_70_3,HS_70,HS,healthy,MTw Awinda XSens,100.0,26,43,0,,1,4.83,12.55,1.66,1,4,2340
+HS_70_4,HS_70,HS,healthy,MTw Awinda XSens,100.0,32,40,0,,2,5.85,12.38,1.76,0,0,2290
+HS_70_5,HS_70,HS,healthy,MTw Awinda XSens,100.0,25,39,0,,2,6.54,12.17,1.83,1,21,2367
+HS_71_1,HS_71,HS,healthy,MTw Awinda XSens,100.0,3,3,0,,1,5.74,12.14,2.27,1,1,2209
+HS_71_2,HS_71,HS,healthy,MTw Awinda XSens,100.0,7,7,0,,1,5.59,12.36,2.39,1,3,2346
+HS_72_1,HS_72,HS,healthy,MTw Awinda XSens,100.0,37,45,0,,2,4.91,10.2,1.77,1,9,2007
+HS_72_2,HS_72,HS,healthy,MTw Awinda XSens,100.0,28,34,0,,2,4.0,10.47,1.44,1,8,1999
+HS_72_3,HS_72,HS,healthy,MTw Awinda XSens,100.0,32,34,0,,2,6.04,10.72,1.45,0,0,2042
+HS_72_4,HS_72,HS,healthy,MTw Awinda XSens,100.0,29,39,0,,2,4.76,11.31,1.6,1,18,2071
+HS_72_5,HS_72,HS,healthy,MTw Awinda XSens,100.0,30,35,0,,4,4.44,10.75,1.53,1,15,2007
+HS_73_1,HS_73,HS,healthy,TechnoConcept,100.0,0,0,0,,1,2.34,9.83,1.58,0,0,1875
+HS_73_2,HS_73,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,7.94,1.27,0,0,1680
+HS_73_3,HS_73,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,8.1,1.8,0,0,1752
+HS_73_4,HS_73,HS,healthy,TechnoConcept,100.0,0,0,0,,0,0.0,7.6,1.21,0,0,1631
+HS_73_5,HS_73,HS,healthy,TechnoConcept,100.0,0,0,0,,1,0.68,7.75,1.73,0,0,1744
+HS_8_1,HS_8,HS,healthy,MTw Awinda XSens,100.0,19,27,0,,2,5.86,10.54,2.06,1,3,2272
+HS_8_2,HS_8,HS,healthy,MTw Awinda XSens,100.0,36,40,0,,3,3.75,9.08,1.79,0,0,1905
+HS_8_3,HS_8,HS,healthy,MTw Awinda XSens,100.0,37,40,0,,2,5.06,9.47,2.24,1,4,1961
+HS_8_4,HS_8,HS,healthy,MTw Awinda XSens,100.0,21,24,0,,2,5.16,10.03,2.19,1,2,1983
+HS_8_5,HS_8,HS,healthy,MTw Awinda XSens,100.0,34,51,0,,3,3.72,9.18,1.98,1,12,1880
+HS_9_1,HS_9,HS,healthy,MTw Awinda XSens,100.0,21,30,0,,2,4.09,10.52,2.42,1,2,2045
+HS_9_2,HS_9,HS,healthy,MTw Awinda XSens,100.0,24,28,0,,1,3.45,9.78,2.5,1,4,1951
+HS_9_3,HS_9,HS,healthy,MTw Awinda XSens,100.0,19,21,0,,2,4.21,10.06,2.32,1,7,2027
+HS_9_4,HS_9,HS,healthy,MTw Awinda XSens,100.0,15,16,0,,2,4.0,9.74,1.88,1,7,1932
+HS_9_5,HS_9,HS,healthy,MTw Awinda XSens,100.0,28,34,0,,1,2.71,9.48,1.88,1,8,1912
+ACL_1_1,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,11,11,0,,2,6.55,15.28,3.65,0,0,3031
+ACL_1_2,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,10,10,0,,3,1.81,16.27,2.46,1,2,3030
+ACL_1_3,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,5,5,0,,2,5.99,14.17,2.6,1,1,2652
+ACL_1_4,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,13,18,0,,1,6.08,14.94,2.32,0,0,2721
+ACL_1_5,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,10,10,0,,1,6.1,15.12,2.69,1,1,2848
+ACL_1_6,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,8,9,0,,1,5.26,15.42,1.99,0,0,2756
+ACL_1_7,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,3,3,0,,1,6.0,15.45,2.21,0,0,2753
+ACL_1_8,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,9,9,0,,1,6.14,15.41,2.02,1,1,2824
+ACL_10_1,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,6,7,0,,2,5.99,11.67,2.63,1,2,2218
+ACL_10_2,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,3,3,0,,2,6.52,12.02,2.4,0,0,2245
+ACL_10_3,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,1,1,0,,2,6.36,11.5,2.64,1,1,2180
+ACL_10_4,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,6,6,0,,2,6.59,11.76,2.45,0,0,2237
+ACL_10_5,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,6,6,0,,2,6.77,11.78,2.42,1,2,2177
+ACL_11_1,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,3,3,0,,2,6.55,11.88,2.01,0,0,2204
+ACL_11_2,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,5,5,0,,2,7.37,12.4,2.25,0,0,2353
+ACL_11_3,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,7,7,0,,1,5.59,12.48,2.6,1,2,2256
+ACL_11_4,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,5,8,0,,1,5.89,12.91,2.21,1,3,2318
+ACL_11_5,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,6,7,0,,1,5.99,13.04,2.09,1,1,2303
+ACL_11_6,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,1,5.25,12.45,2.25,0,0,2266
+ACL_11_7,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,7,7,0,,2,6.55,13.17,2.5,1,3,2351
+ACL_2_1,ACL_2,ACL,ortho,MTw Awinda XSens,100.0,8,8,0,,1,4.57,13.35,1.71,1,1,2471
+ACL_2_2,ACL_2,ACL,ortho,MTw Awinda XSens,100.0,16,16,0,,1,5.26,13.09,1.51,1,3,2453
+ACL_3_1,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,8,8,0,,2,6.22,11.61,1.55,1,2,2051
+ACL_3_2,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,2,6.21,12.3,2.1,1,2,2158
+ACL_3_3,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,6,6,0,,2,4.15,12.14,1.46,1,2,2090
+ACL_3_4,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,5,5,0,,2,5.91,11.44,2.12,1,3,2068
+ACL_3_5,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,5,5,0,,1,4.52,10.91,2.25,1,3,2021
+ACL_4_1,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,2,5.52,14.04,1.69,0,0,2728
+ACL_4_2,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,5,5,0,,1,4.27,12.86,2.51,0,0,2627
+ACL_4_3,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,9,9,0,,1,5.2,10.91,2.23,1,1,1947
+ACL_4_4,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,9,9,0,,1,3.41,11.03,1.76,0,0,1942
+ACL_4_5,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,12,12,0,,1,5.31,10.78,2.38,1,2,1962
+ACL_4_6,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,1,4.62,10.96,1.89,0,0,1970
+ACL_4_7,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,3,3,0,,3,5.68,11.18,1.44,0,0,2000
+ACL_5_1,ACL_5,ACL,ortho,MTw Awinda XSens,100.0,35,59,0,,3,11.89,16.45,3.08,1,36,3193
+ACL_5_2,ACL_5,ACL,ortho,MTw Awinda XSens,100.0,25,26,0,,1,4.83,12.69,2.53,1,4,2529
+ACL_6_1,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,9,10,0,,2,6.57,18.75,3.9,1,3,3898
+ACL_6_2,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,10,10,0,,3,6.77,19.78,3.35,1,1,4035
+ACL_6_3,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,5,5,0,,1,4.47,12.03,2.31,1,1,2319
+ACL_6_4,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,14,14,0,,2,6.18,13.2,2.42,0,0,2426
+ACL_6_5,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,5,5,0,,2,5.05,12.17,1.91,0,0,2257
+ACL_6_6,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,10,11,0,,1,5.55,13.23,2.21,0,0,2402
+ACL_6_7,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,1,5.59,13.59,2.03,0,0,2454
+ACL_7_1,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,7,7,0,,2,5.44,10.19,2.0,0,0,1889
+ACL_7_2,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,3,3,0,,1,3.81,10.14,2.22,0,0,1869
+ACL_7_3,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,9,9,0,,1,3.94,10.18,2.45,0,0,1917
+ACL_7_4,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,16,20,0,,1,4.69,10.45,2.36,0,0,1958
+ACL_7_5,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,1,4.56,10.35,2.33,0,0,1923
+ACL_8_1,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,6,6,0,,1,4.05,9.22,1.45,1,1,1650
+ACL_8_2,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,6,6,0,,2,4.34,8.13,1.64,1,1,1501
+ACL_8_3,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,1,2.74,7.82,1.84,0,0,1592
+ACL_8_4,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,13,13,0,,2,4.98,9.11,1.86,0,0,1717
+ACL_8_5,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,3,3,0,,1,4.29,9.31,1.59,0,0,1683
+ACL_9_1,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,14,15,0,,2,8.79,20.69,4.43,1,5,3978
+ACL_9_2,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,12,14,0,,2,6.87,18.89,4.14,1,4,3665
+ACL_9_3,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,6,9,0,,2,6.14,12.47,2.51,1,1,2293
+ACL_9_4,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,2,5.31,11.11,2.21,0,0,2130
+ACL_9_5,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,5,5,0,,2,6.46,11.94,2.21,0,0,2229
+ACL_9_6,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,4,4,0,,2,6.32,12.11,1.96,1,1,2238
+ACL_9_7,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,9,9,0,,2,6.98,12.48,2.29,1,2,2250
+HOA_1_1,HOA_1,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,3,4.23,13.24,5.75,1,2,2797
+HOA_10_1,HOA_10,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,2,8.16,12.9,2.5,1,1,2507
+HOA_10_2,HOA_10,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,2,6.95,12.07,2.9,1,1,2466
+HOA_11_1,HOA_11,HOA,ortho,MTw Awinda XSens,100.0,12,12,0,,2,7.6,13.17,1.8,1,4,2387
+HOA_11_2,HOA_11,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,2,6.72,12.5,1.68,0,0,2288
+HOA_12_1,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,8,8,0,,2,7.31,11.89,2.2,1,1,2209
+HOA_12_2,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,7,8,0,,2,7.35,12.12,1.98,1,2,2225
+HOA_12_3,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,14,32,0,,2,5.99,10.05,2.08,0,0,1893
+HOA_12_4,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,2,4.97,10.3,1.66,1,1,1847
+HOA_12_5,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,4,4,0,,1,5.28,10.66,1.54,0,0,1862
+HOA_12_6,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,5,5,0,,1,5.08,10.45,1.57,1,1,1863
+HOA_12_7,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,10,10,0,,1,5.44,10.96,1.73,1,3,1900
+HOA_13_1,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,16,17,0,,2,7.97,24.39,2.65,1,2,4625
+HOA_13_2,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,18,19,0,,2,6.54,19.55,2.5,0,0,3546
+HOA_13_3,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,5,6,0,,1,6.29,15.89,2.14,1,1,2951
+HOA_13_4,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,5.09,13.64,1.81,0,0,2556
+HOA_13_5,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,6,7,0,,3,4.44,14.14,2.15,1,1,2532
+HOA_13_6,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,11,23,0,,1,5.24,13.25,2.38,1,16,2537
+HOA_13_7,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,16,18,0,,1,5.05,13.09,2.36,0,0,2535
+HOA_13_8,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,5,6,0,,1,4.94,12.54,1.98,0,0,2326
+HOA_14_1,HOA_14,HOA,ortho,MTw Awinda XSens,100.0,14,16,0,,2,6.57,19.01,4.13,1,5,4203
+HOA_14_2,HOA_14,HOA,ortho,MTw Awinda XSens,100.0,16,19,0,,12,19.47,42.38,6.52,0,0,8943
+HOA_14_3,HOA_14,HOA,ortho,MTw Awinda XSens,100.0,14,15,0,,1,5.95,18.48,2.86,1,1,3362
+HOA_14_4,HOA_14,HOA,ortho,MTw Awinda XSens,100.0,19,24,0,,2,7.73,17.94,4.87,1,3,4144
+HOA_15_1,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,26,31,0,,2,7.34,17.03,6.45,1,2,3852
+HOA_15_10,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,2.97,15.13,2.69,1,3,2828
+HOA_15_2,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,22,23,0,,3,4.07,16.15,5.1,0,0,3414
+HOA_15_3,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,5,5,0,,2,6.84,17.96,2.91,1,1,3528
+HOA_15_4,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,6.52,16.97,4.25,0,0,3434
+HOA_15_5,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,5.01,15.48,3.35,0,0,3387
+HOA_15_6,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,18,18,0,,1,5.63,14.6,3.52,1,2,2804
+HOA_15_7,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,4,4,0,,1,5.56,14.94,2.66,1,1,2850
+HOA_15_8,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,5.67,14.72,2.19,1,3,2737
+HOA_15_9,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,5,5,0,,3,4.86,14.84,3.06,0,0,2708
+HOA_2_1,HOA_2,HOA,ortho,MTw Awinda XSens,100.0,9,9,0,,2,6.59,15.2,2.88,0,0,2712
+HOA_2_2,HOA_2,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,5.81,14.3,2.75,1,1,2709
+HOA_3_1,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,16,16,0,,1,5.05,15.37,4.63,0,0,3088
+HOA_3_2,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,16,17,0,,1,4.77,16.45,3.4,1,5,3124
+HOA_3_3,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,16,17,0,,1,5.66,15.68,3.69,1,4,3278
+HOA_3_4,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,17,18,0,,1,4.79,15.16,3.3,1,7,2921
+HOA_3_5,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,4,4,0,,1,5.14,15.32,3.77,0,0,2951
+HOA_3_6,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,17,17,0,,1,5.54,15.42,3.13,1,5,3209
+HOA_4_1,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,13,16,0,,2,6.65,14.38,2.42,1,6,2692
+HOA_4_2,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,12,13,0,,1,4.4,14.18,2.98,1,1,2661
+HOA_4_3,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,8,8,0,,3,5.97,13.54,3.53,0,0,2803
+HOA_4_4,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,8,8,0,,2,4.48,12.84,2.28,0,0,2420
+HOA_4_5,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,4,4,0,,2,6.24,13.43,2.3,1,1,2552
+HOA_4_6,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,15,15,0,,1,4.38,12.87,2.29,1,4,2417
+HOA_4_7,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,10,10,0,,2,4.23,11.53,2.8,1,5,2367
+HOA_4_8,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,7,8,0,,2,3.62,10.7,2.66,1,1,2318
+HOA_5_1,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,5,5,0,,2,7.2,13.01,2.74,0,0,2477
+HOA_5_2,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,11,12,0,,3,6.72,12.67,2.55,1,8,2435
+HOA_5_3,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,3,7.4,13.01,2.65,1,2,2494
+HOA_5_4,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,2,5.46,14.45,2.66,0,0,2780
+HOA_5_5,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,9,9,0,,1,5.82,15.47,2.66,1,2,2833
+HOA_5_6,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,5.68,15.68,2.56,0,0,2910
+HOA_5_7,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,2,5.46,14.45,2.66,0,0,2780
+HOA_5_8,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,2,5.94,14.26,2.19,1,3,2779
+HOA_6_1,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,14,18,0,,2,5.48,11.48,1.72,1,5,2095
+HOA_6_2,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,18,22,0,,2,8.07,11.98,1.76,1,3,2159
+HOA_6_3,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,3,3,0,,2,6.5,12.48,2.1,1,1,2315
+HOA_6_4,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,10,10,0,,4,7.52,13.01,2.36,0,0,2378
+HOA_6_5,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,5,5,0,,2,7.68,12.78,2.18,0,0,2384
+HOA_6_6,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,13,30,0,,3,6.73,11.65,2.32,0,0,2360
+HOA_6_7,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,2,7.8,12.36,2.06,0,0,2369
+HOA_7_1,HOA_7,HOA,ortho,MTw Awinda XSens,100.0,125,184,0,,1,6.35,48.16,6.75,1,23,10395
+HOA_7_2,HOA_7,HOA,ortho,MTw Awinda XSens,100.0,92,177,0,,1,1.77,49.1,12.33,0,0,11769
+HOA_8_1,HOA_8,HOA,ortho,MTw Awinda XSens,100.0,4,4,0,,2,7.53,13.29,2.37,1,1,2389
+HOA_8_2,HOA_8,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,2,7.43,12.46,2.52,1,2,2428
+HOA_9_1,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,16,16,0,,1,5.21,15.41,3.47,1,1,3007
+HOA_9_2,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,5,5,0,,1,5.67,14.17,3.76,1,2,2864
+HOA_9_3,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,5.55,15.14,3.68,0,0,2954
+HOA_9_4,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,8,8,0,,1,5.8,15.28,2.89,0,0,2851
+HOA_9_5,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,4.18,14.44,3.14,1,2,2771
+KOA_1_1,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,16,16,0,,1,6.13,20.39,2.81,1,6,3658
+KOA_1_2,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,5,5,0,,1,6.01,18.31,3.64,0,0,3574
+KOA_1_3,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,11,11,0,,1,5.27,17.88,3.38,1,7,3483
+KOA_1_4,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,11,11,0,,1,5.41,17.35,3.19,1,4,3457
+KOA_1_5,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,8,8,0,,2,6.22,15.98,2.42,0,0,3277
+KOA_10_1,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,4.75,11.5,2.1,1,1,2217
+KOA_10_2,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,9,9,0,,2,6.95,12.22,1.65,1,3,2406
+KOA_10_3,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,3,3,0,,1,5.6,12.72,1.9,0,0,2471
+KOA_10_4,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,5.41,11.86,1.77,0,0,2321
+KOA_10_5,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,8,8,0,,1,5.48,11.88,2.36,0,0,2440
+KOA_10_6,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,9,9,0,,1,5.34,12.05,1.77,1,6,2325
+KOA_10_7,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,8,8,0,,3,6.79,11.28,1.97,1,1,2316
+KOA_11_1,KOA_11,KOA,ortho,MTw Awinda XSens,100.0,4,4,0,,2,6.38,12.54,6.33,0,0,2774
+KOA_11_2,KOA_11,KOA,ortho,MTw Awinda XSens,100.0,8,8,0,,2,7.15,13.91,4.64,1,1,2909
+KOA_12_1,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,10,12,0,,1,5.89,16.8,4.13,1,7,3328
+KOA_12_2,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,6,8,0,,1,6.6,17.23,3.3,1,6,3483
+KOA_12_3,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,11,19,0,,2,7.61,16.15,4.15,1,6,3365
+KOA_12_4,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,6.6,16.6,4.35,1,1,3397
+KOA_12_5,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,8,10,0,,1,6.68,15.72,4.5,1,3,3202
+KOA_13_1,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,20,33,0,,2,8.52,15.46,2.57,1,3,3044
+KOA_13_2,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,16,23,0,,2,6.85,15.19,2.36,1,4,3069
+KOA_13_3,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,6,8,0,,2,6.06,14.48,2.07,1,1,2569
+KOA_13_4,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,13,14,0,,1,5.26,13.96,2.2,1,2,2495
+KOA_13_5,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,16,28,0,,1,5.75,14.26,2.42,0,0,2559
+KOA_13_6,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,13,14,0,,1,5.08,14.46,1.81,0,0,2549
+KOA_13_7,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,17,21,0,,2,6.92,14.86,2.19,0,0,2667
+KOA_14_1,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,7,7,0,,2,6.06,12.7,1.99,1,1,2433
+KOA_14_2,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,9,11,0,,2,6.25,13.04,2.27,1,2,2459
+KOA_14_3,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,11,12,0,,2,5.46,13.95,2.18,0,0,2630
+KOA_14_4,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,5,5,0,,3,5.34,14.3,1.78,1,1,2497
+KOA_14_5,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,4.4,12.34,2.68,0,0,2364
+KOA_14_6,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,7,9,0,,1,4.77,12.92,2.72,1,4,2466
+KOA_14_7,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,4,4,0,,2,5.2,13.72,2.73,0,0,2714
+KOA_14_8,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,13,13,0,,1,4.05,12.99,3.18,0,0,2587
+KOA_14_9,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,9,9,0,,1,4.14,13.56,2.76,1,2,2616
+KOA_15_1,KOA_15,KOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,5.96,13.72,2.9,0,0,2544
+KOA_15_2,KOA_15,KOA,ortho,MTw Awinda XSens,100.0,10,11,0,,3,9.31,14.97,3.07,0,0,3030
+KOA_16_1,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,10,10,0,,2,6.88,11.81,11.58,1,3,2936
+KOA_16_2,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,7,7,0,,2,5.15,12.12,1.9,1,2,2571
+KOA_16_3,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,10,10,0,,1,4.69,11.01,3.5,1,4,2379
+KOA_16_4,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,8,8,0,,2,5.52,12.06,2.73,1,1,2487
+KOA_16_5,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,8,10,0,,1,4.63,12.19,2.11,0,0,2436
+KOA_16_6,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,4,4,0,,0,0.0,7.16,2.6,1,1,2054
+KOA_17_1,KOA_17,KOA,ortho,MTw Awinda XSens,100.0,6,6,0,,2,5.56,14.72,3.59,1,2,3010
+KOA_17_2,KOA_17,KOA,ortho,MTw Awinda XSens,100.0,10,13,0,,1,4.67,15.47,2.01,0,0,3055
+KOA_17_3,KOA_17,KOA,ortho,MTw Awinda XSens,100.0,348,1195,0,,2,6.05,13.72,5.63,1,219,2711
+KOA_17_4,KOA_17,KOA,ortho,MTw Awinda XSens,100.0,233,936,0,,1,4.7,14.23,3.35,1,332,2606
+KOA_18_1,KOA_18,KOA,ortho,MTw Awinda XSens,100.0,21,21,0,,1,3.09,17.34,7.6,0,0,5003
+KOA_2_1,KOA_2,KOA,ortho,MTw Awinda XSens,100.0,11,11,0,,2,7.01,13.96,2.66,1,2,2484
+KOA_2_2,KOA_2,KOA,ortho,MTw Awinda XSens,100.0,9,10,0,,2,6.81,12.76,3.64,1,1,2430
+KOA_2_3,KOA_2,KOA,ortho,MTw Awinda XSens,100.0,9,9,0,,1,5.44,12.95,3.13,0,0,2393
+KOA_2_4,KOA_2,KOA,ortho,MTw Awinda XSens,100.0,4,4,0,,2,7.7,13.46,3.39,1,2,2579
+KOA_3_1,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,9,14,0,,2,5.99,13.01,2.08,0,0,2384
+KOA_3_2,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,9,13,0,,2,6.41,12.52,1.89,1,5,2380
+KOA_3_3,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,3,14,0,,1,5.47,10.97,2.07,0,0,1958
+KOA_3_4,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,5.41,11.36,1.84,1,1,2104
+KOA_3_5,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,6,6,0,,1,5.42,11.75,1.89,0,0,2048
+KOA_3_6,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,12,21,0,,1,5.78,11.82,1.64,0,0,2057
+KOA_3_7,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,4,4,0,,1,5.15,11.72,1.8,0,0,2053
+KOA_4_1,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,15,15,0,,1,6.48,23.01,7.93,1,5,5325
+KOA_4_2,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,16,24,0,,1,5.54,19.06,5.58,1,2,4258
+KOA_4_3,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,14,16,0,,1,5.87,19.14,8.15,1,6,4345
+KOA_4_4,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,11,12,0,,2,6.15,20.88,6.17,0,0,4248
+KOA_4_5,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,11,15,0,,1,5.64,18.48,7.94,0,0,4225
+KOA_5_1,KOA_5,KOA,ortho,MTw Awinda XSens,100.0,8,9,0,,1,5.02,11.37,2.43,1,1,2130
+KOA_5_2,KOA_5,KOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,5.12,11.91,2.4,1,3,2229
+KOA_5_3,KOA_5,KOA,ortho,MTw Awinda XSens,100.0,9,9,0,,1,5.93,12.24,2.36,0,0,2223
+KOA_5_4,KOA_5,KOA,ortho,MTw Awinda XSens,100.0,4,4,0,,1,5.94,12.8,2.77,0,0,2383
+KOA_6_1,KOA_6,KOA,ortho,MTw Awinda XSens,100.0,14,15,0,,2,5.94,20.44,4.83,1,7,4397
+KOA_6_2,KOA_6,KOA,ortho,MTw Awinda XSens,100.0,14,15,0,,0,0.0,22.42,3.28,1,4,4182
+KOA_7_1,KOA_7,KOA,ortho,MTw Awinda XSens,100.0,32,38,0,,1,5.44,20.22,2.46,1,2,4274
+KOA_7_2,KOA_7,KOA,ortho,MTw Awinda XSens,100.0,41,52,0,,1,5.31,24.74,3.3,1,13,5060
+KOA_8_1,KOA_8,KOA,ortho,MTw Awinda XSens,100.0,10,11,0,,1,7.63,19.58,5.22,1,1,4011
+KOA_8_2,KOA_8,KOA,ortho,MTw Awinda XSens,100.0,9,9,0,,2,7.39,16.0,4.89,1,1,3459
+KOA_9_1,KOA_9,KOA,ortho,MTw Awinda XSens,100.0,7,7,0,,1,5.38,16.04,3.74,1,1,3001
+KOA_9_2,KOA_9,KOA,ortho,MTw Awinda XSens,100.0,10,10,0,,1,5.69,17.25,3.24,1,3,3123
+KOA_9_3,KOA_9,KOA,ortho,MTw Awinda XSens,100.0,10,12,0,,1,6.01,16.65,4.71,1,1,3294
+KOA_9_4,KOA_9,KOA,ortho,MTw Awinda XSens,100.0,12,13,0,,1,5.79,16.86,3.64,1,4,3286
+CIPN_1_1,CIPN_1,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.75,19.64,2.95,0,0,4013
+CIPN_1_2,CIPN_1,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,7.96,19.35,3.67,0,0,3890
+CIPN_1_3,CIPN_1,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.04,19.34,2.99,0,0,3825
+CIPN_1_4,CIPN_1,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,6.45,20.17,3.0,0,0,4093
+CIPN_1_5,CIPN_1,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,9.47,19.53,3.48,0,0,4271
+CIPN_10_1,CIPN_10,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.31,11.36,2.8,0,0,2444
+CIPN_10_2,CIPN_10,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,4.76,12.4,2.99,0,0,2573
+CIPN_10_3,CIPN_10,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,1.38,9.8,2.44,0,0,2213
+CIPN_10_4,CIPN_10,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,4.14,11.4,2.31,0,0,2402
+CIPN_10_5,CIPN_10,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,3.12,9.9,2.46,0,0,2113
+CIPN_11_1,CIPN_11,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,7.31,14.88,1.96,0,0,2867
+CIPN_11_2,CIPN_11,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,10.34,15.21,2.19,0,0,3049
+CIPN_11_3,CIPN_11,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,7.1,15.07,2.26,0,0,2805
+CIPN_11_4,CIPN_11,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.64,14.65,2.55,0,0,2895
+CIPN_11_5,CIPN_11,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,9.02,15.53,2.32,0,0,2959
+CIPN_12_1,CIPN_12,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,7.97,22.31,3.68,0,0,4076
+CIPN_12_2,CIPN_12,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.16,19.63,2.23,0,0,3585
+CIPN_12_3,CIPN_12,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,10.19,18.14,2.24,0,0,3373
+CIPN_12_4,CIPN_12,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.12,16.67,2.55,0,0,3312
+CIPN_12_5,CIPN_12,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,7.64,15.69,2.13,0,0,3181
+CIPN_13_1,CIPN_13,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,4.44,16.83,3.43,0,0,3541
+CIPN_13_2,CIPN_13,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.48,16.33,3.3,0,0,3392
+CIPN_13_3,CIPN_13,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.51,15.7,3.96,0,0,3348
+CIPN_13_4,CIPN_13,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,2.84,15.39,3.89,0,0,3309
+CIPN_14_1,CIPN_14,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,3.46,10.4,2.77,0,0,2403
+CIPN_14_2,CIPN_14,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.61,11.07,2.22,0,0,2338
+CIPN_14_3,CIPN_14,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,2.95,10.6,2.25,0,0,2381
+CIPN_14_4,CIPN_14,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,4.46,11.17,2.27,0,0,2407
+CIPN_14_5,CIPN_14,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,4.03,10.97,2.44,0,0,2417
+CIPN_15_1,CIPN_15,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.89,11.48,1.39,0,0,2253
+CIPN_15_2,CIPN_15,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,3.94,10.64,1.42,0,0,2187
+CIPN_15_3,CIPN_15,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,2.45,11.62,1.26,0,0,2240
+CIPN_15_4,CIPN_15,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.03,10.33,1.27,0,0,2082
+CIPN_15_5,CIPN_15,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,5.09,10.08,1.65,0,0,2291
+CIPN_16_1,CIPN_16,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,5.11,15.73,3.0,0,0,3337
+CIPN_16_2,CIPN_16,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,5.01,14.97,2.83,0,0,2976
+CIPN_16_3,CIPN_16,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,6.42,15.36,3.14,0,0,3001
+CIPN_16_4,CIPN_16,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,4.58,15.53,2.57,0,0,3002
+CIPN_16_5,CIPN_16,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,5.85,15.57,2.65,0,0,3199
+CIPN_17_1,CIPN_17,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.08,31.1,5.43,0,0,6029
+CIPN_17_2,CIPN_17,CIPN,neuro,TechnoConcept,100.0,0,0,0,,3,7.36,26.19,4.87,0,0,5304
+CIPN_17_3,CIPN_17,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,6.61,28.0,4.88,0,0,5801
+CIPN_17_4,CIPN_17,CIPN,neuro,TechnoConcept,100.0,0,0,0,,3,9.41,27.08,4.62,0,0,5382
+CIPN_17_5,CIPN_17,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,9.51,24.83,5.5,0,0,5229
+CIPN_18_1,CIPN_18,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.37,14.9,1.83,0,0,2918
+CIPN_18_2,CIPN_18,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,1.03,12.54,1.65,0,0,2494
+CIPN_18_3,CIPN_18,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,1.57,12.36,1.85,0,0,2493
+CIPN_18_4,CIPN_18,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.04,13.17,1.64,0,0,2599
+CIPN_18_5,CIPN_18,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,1.28,12.09,1.51,0,0,2527
+CIPN_19_1,CIPN_19,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,2.82,12.44,2.25,0,0,2631
+CIPN_19_2,CIPN_19,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.22,12.63,2.87,0,0,2650
+CIPN_19_3,CIPN_19,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.51,11.99,2.31,0,0,2486
+CIPN_19_4,CIPN_19,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.12,10.32,2.91,0,0,2214
+CIPN_19_5,CIPN_19,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.5,10.92,1.89,0,0,2243
+CIPN_2_1,CIPN_2,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,7.65,15.95,2.52,0,0,2876
+CIPN_2_2,CIPN_2,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,5.93,12.81,1.95,0,0,2427
+CIPN_2_3,CIPN_2,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,7.88,13.33,2.42,0,0,2531
+CIPN_2_4,CIPN_2,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,7.95,13.17,2.34,0,0,2476
+CIPN_2_5,CIPN_2,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.01,13.06,2.07,0,0,2573
+CIPN_3_1,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,84,114,0,,1,2.4,18.47,2.76,1,20,3644
+CIPN_3_2,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,95,143,0,,1,1.74,16.41,2.26,1,19,3389
+CIPN_3_3,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,126,172,0,,1,1.18,16.48,2.31,1,5,3512
+CIPN_3_4,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,111,172,0,,1,2.12,17.86,2.37,0,0,3547
+CIPN_3_5,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,67,90,0,,1,1.85,16.13,2.41,1,5,3430
+CIPN_4_1,CIPN_4,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.88,10.19,1.78,0,0,2060
+CIPN_4_2,CIPN_4,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,1.47,8.78,1.72,0,0,1994
+CIPN_4_3,CIPN_4,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.0,9.31,1.73,0,0,1956
+CIPN_4_4,CIPN_4,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,2.78,9.56,1.75,0,0,1990
+CIPN_4_5,CIPN_4,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.13,10.47,1.51,0,0,2096
+CIPN_5_1,CIPN_5,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.86,19.71,3.16,0,0,4161
+CIPN_5_2,CIPN_5,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.79,20.94,3.6,0,0,4305
+CIPN_5_3,CIPN_5,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.04,18.58,3.97,0,0,4142
+CIPN_5_4,CIPN_5,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.23,18.87,3.78,0,0,3927
+CIPN_5_5,CIPN_5,CIPN,neuro,TechnoConcept,100.0,0,0,0,,3,3.96,18.85,3.44,0,0,4435
+CIPN_6_1,CIPN_6,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.7,12.85,1.7,0,0,2513
+CIPN_6_2,CIPN_6,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.15,12.41,1.82,0,0,2450
+CIPN_6_3,CIPN_6,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.95,11.36,1.71,0,0,2338
+CIPN_6_4,CIPN_6,CIPN,neuro,TechnoConcept,100.0,0,0,0,,3,5.45,13.7,1.77,0,0,2619
+CIPN_6_5,CIPN_6,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,3.36,12.33,1.87,0,0,2518
+CIPN_7_1,CIPN_7,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,3.57,12.17,2.91,0,0,2563
+CIPN_7_2,CIPN_7,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,4.65,11.35,3.38,0,0,2483
+CIPN_7_3,CIPN_7,CIPN,neuro,TechnoConcept,100.0,0,0,0,,3,3.13,10.41,3.62,0,0,2392
+CIPN_7_4,CIPN_7,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,5.32,11.63,3.58,0,0,2583
+CIPN_7_5,CIPN_7,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,6.21,12.76,3.31,0,0,2544
+CIPN_8_1,CIPN_8,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,1.75,15.81,1.69,0,0,3181
+CIPN_8_2,CIPN_8,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.42,15.15,2.22,0,0,3150
+CIPN_8_3,CIPN_8,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.29,14.91,2.15,0,0,3096
+CIPN_8_4,CIPN_8,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.27,15.1,2.06,0,0,3135
+CIPN_8_5,CIPN_8,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.17,15.39,1.61,0,0,3245
+CIPN_9_1,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,5.53,16.67,3.16,0,0,3153
+CIPN_9_2,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,5.26,14.34,1.98,0,0,2622
+CIPN_9_3,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,10.17,15.98,1.54,0,0,2892
+CIPN_9_4,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.57,15.2,1.27,0,0,2662
+CIPN_9_5,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,8.29,12.8,2.02,0,0,2567
+CIPN_9_6,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,3.34,12.92,2.83,0,0,2680
+CIPN_9_7,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,4.01,12.58,1.79,0,0,2601
+CIPN_9_8,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,2,3.0,13.2,2.11,0,0,2587
+CIPN_9_9,CIPN_9,CIPN,neuro,TechnoConcept,100.0,0,0,0,,1,2.72,11.7,2.6,0,0,2380
+CVA_1_1,CVA_1,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.86,17.08,4.08,0,0,3639
+CVA_1_2,CVA_1,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.95,13.56,4.16,0,0,2996
+CVA_10_1,CVA_10,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.8,20.82,3.62,0,0,4225
+CVA_10_2,CVA_10,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.16,17.67,2.99,0,0,3774
+CVA_11_1,CVA_11,CVA,neuro,TechnoConcept,100.0,0,0,0,,3,3.47,22.98,4.6,0,0,5169
+CVA_11_2,CVA_11,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.48,22.5,8.82,0,0,5471
+CVA_12_1,CVA_12,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.1,18.25,6.25,0,0,4159
+CVA_12_2,CVA_12,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.52,17.98,5.14,0,0,3938
+CVA_12_3,CVA_12,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.94,18.32,5.18,0,0,4058
+CVA_12_4,CVA_12,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.77,17.41,5.8,0,0,3991
+CVA_13_1,CVA_13,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.36,12.43,3.08,0,0,2545
+CVA_13_2,CVA_13,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,0.89,10.82,3.12,0,0,2386
+CVA_14_1,CVA_14,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.0,26.07,4.99,0,0,5107
+CVA_14_2,CVA_14,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.01,22.62,6.7,0,0,4959
+CVA_15_1,CVA_15,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.37,9.7,3.38,0,0,2300
+CVA_15_2,CVA_15,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.51,11.67,0.97,0,0,2492
+CVA_15_3,CVA_15,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.06,10.03,3.29,0,0,2197
+CVA_16_1,CVA_16,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.47,9.06,1.97,0,0,1915
+CVA_16_2,CVA_16,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,0.53,8.32,1.55,0,0,1797
+CVA_17_1,CVA_17,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.2,21.73,5.27,0,0,3889
+CVA_17_2,CVA_17,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.93,21.13,5.73,0,0,4610
+CVA_17_3,CVA_17,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.77,20.62,5.46,0,0,4483
+CVA_18_1,CVA_18,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.5,23.3,2.83,0,0,4889
+CVA_18_2,CVA_18,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.81,19.12,4.68,0,0,4400
+CVA_19_1,CVA_19,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.09,23.54,2.6,0,0,4604
+CVA_19_2,CVA_19,CVA,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,12.71,10.22,0,0,3816
+CVA_19_3,CVA_19,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.25,13.12,3.7,0,0,2876
+CVA_19_4,CVA_19,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.62,13.16,2.96,0,0,2851
+CVA_2_1,CVA_2,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.22,15.71,3.16,0,0,3292
+CVA_2_2,CVA_2,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.62,14.87,3.53,0,0,3192
+CVA_20_1,CVA_20,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.5,45.19,10.13,0,0,9905
+CVA_20_2,CVA_20,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.11,44.33,11.31,0,0,9961
+CVA_21_1,CVA_21,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.77,15.72,5.04,0,0,3502
+CVA_21_2,CVA_21,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,4.06,16.23,3.49,0,0,3455
+CVA_22_1,CVA_22,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.94,39.94,7.31,0,0,8951
+CVA_22_2,CVA_22,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,2.93,36.62,7.68,0,0,8402
+CVA_23_1,CVA_23,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.11,11.85,3.79,0,0,2890
+CVA_23_2,CVA_23,CVA,neuro,TechnoConcept,100.0,0,0,0,,3,4.29,10.28,5.86,0,0,2911
+CVA_23_3,CVA_23,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.26,13.43,4.91,0,0,2739
+CVA_24_1,CVA_24,CVA,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,17.44,4.13,0,0,3488
+CVA_24_2,CVA_24,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.78,15.58,2.65,0,0,3303
+CVA_24_3,CVA_24,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.59,15.51,2.71,0,0,2895
+CVA_24_4,CVA_24,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.08,11.39,4.86,0,0,2758
+CVA_25_1,CVA_25,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.12,16.53,3.12,0,0,3871
+CVA_25_2,CVA_25,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.85,16.79,2.66,0,0,4058
+CVA_26_1,CVA_26,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.8,11.92,3.11,0,0,2506
+CVA_26_2,CVA_26,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,0.58,10.49,2.51,0,0,2152
+CVA_27_1,CVA_27,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.28,18.23,4.51,0,0,4330
+CVA_27_2,CVA_27,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.68,18.75,5.11,0,0,4010
+CVA_27_3,CVA_27,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,4.26,21.42,8.17,0,0,4344
+CVA_27_4,CVA_27,CVA,neuro,TechnoConcept,100.0,0,0,0,,3,3.37,17.62,7.89,0,0,4151
+CVA_28_1,CVA_28,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.42,21.5,4.11,0,0,4324
+CVA_28_2,CVA_28,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.55,19.25,5.68,0,0,4347
+CVA_29_1,CVA_29,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.66,12.11,3.62,0,0,2717
+CVA_29_2,CVA_29,CVA,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,15.05,4.12,0,0,3086
+CVA_29_3,CVA_29,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.0,13.58,5.86,0,0,2976
+CVA_29_4,CVA_29,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.93,11.89,1.48,0,0,2257
+CVA_29_5,CVA_29,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.29,9.09,3.22,0,0,2088
+CVA_3_1,CVA_3,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,0.5,11.68,2.66,0,0,2476
+CVA_3_2,CVA_3,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.66,11.26,1.5,0,0,2359
+CVA_30_1,CVA_30,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.62,12.68,1.99,0,0,2598
+CVA_30_2,CVA_30,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.04,12.76,2.34,0,0,2526
+CVA_31_1,CVA_31,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.48,13.04,1.89,0,0,2699
+CVA_31_2,CVA_31,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.4,13.63,1.67,0,0,2728
+CVA_32_1,CVA_32,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.39,21.44,4.05,0,0,4238
+CVA_32_2,CVA_32,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.53,17.84,4.44,0,0,3832
+CVA_33_1,CVA_33,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.59,42.22,4.78,0,0,7808
+CVA_33_2,CVA_33,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.08,36.15,8.39,0,0,7654
+CVA_34_1,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,5.05,16.4,2.97,0,0,3264
+CVA_34_10,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,4.85,13.81,4.85,0,0,3227
+CVA_34_11,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.61,13.91,3.67,0,0,3002
+CVA_34_12,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.66,14.01,3.37,0,0,2957
+CVA_34_13,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,5.0,13.35,7.1,0,0,3070
+CVA_34_14,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.79,14.15,2.37,0,0,2850
+CVA_34_15,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.02,12.06,4.99,0,0,2693
+CVA_34_16,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.85,14.36,3.22,0,0,2904
+CVA_34_2,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.8,15.74,4.35,0,0,3141
+CVA_34_3,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.85,15.21,4.26,0,0,3225
+CVA_34_4,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.21,16.58,3.03,0,0,3219
+CVA_34_5,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.19,15.29,3.85,0,0,2988
+CVA_34_6,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.02,15.84,3.46,0,0,3125
+CVA_34_7,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,4.35,14.19,2.4,0,0,2948
+CVA_34_8,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,3,4.97,15.5,2.71,0,0,3079
+CVA_34_9,CVA_34,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.13,13.97,5.27,0,0,3055
+CVA_35_1,CVA_35,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.66,12.13,2.11,0,0,2727
+CVA_35_2,CVA_35,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,5.51,18.27,1.72,0,0,3264
+CVA_36_1,CVA_36,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.79,12.29,2.36,0,0,2847
+CVA_36_2,CVA_36,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,3.6,12.92,3.88,0,0,2781
+CVA_37_1,CVA_37,CVA,neuro,TechnoConcept,100.0,0,0,0,,3,2.53,27.7,8.23,0,0,6549
+CVA_37_2,CVA_37,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.03,25.6,6.34,0,0,5664
+CVA_38_1,CVA_38,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.29,10.99,4.65,0,0,2633
+CVA_38_2,CVA_38,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.87,14.17,3.24,0,0,2982
+CVA_39_1,CVA_39,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.65,15.3,3.27,0,0,3084
+CVA_39_2,CVA_39,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.95,12.4,3.55,0,0,2682
+CVA_4_1,CVA_4,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.0,18.11,3.64,0,0,3572
+CVA_4_2,CVA_4,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.64,13.51,3.1,0,0,3131
+CVA_40_1,CVA_40,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.96,17.5,2.75,0,0,3434
+CVA_40_2,CVA_40,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.23,16.53,2.38,0,0,3420
+CVA_41_1,CVA_41,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.19,13.08,2.8,0,0,2800
+CVA_41_2,CVA_41,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.64,13.13,3.2,0,0,2884
+CVA_42_1,CVA_42,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.62,16.48,3.71,0,0,3494
+CVA_42_2,CVA_42,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.78,19.45,3.5,0,0,3823
+CVA_43_1,CVA_43,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.28,19.91,3.32,0,0,3650
+CVA_43_2,CVA_43,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.6,15.14,3.59,0,0,3343
+CVA_44_1,CVA_44,CVA,neuro,TechnoConcept,100.0,0,0,0,,5,5.11,50.24,11.4,0,0,10178
+CVA_44_2,CVA_44,CVA,neuro,TechnoConcept,100.0,0,0,0,,8,11.09,56.64,17.99,0,0,11751
+CVA_45_1,CVA_45,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.39,9.47,1.8,0,0,2021
+CVA_45_2,CVA_45,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.63,10.02,2.18,0,0,2106
+CVA_46_1,CVA_46,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,4.22,17.81,2.93,0,0,3499
+CVA_46_2,CVA_46,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.25,17.41,2.66,0,0,3490
+CVA_47_1,CVA_47,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.2,15.63,3.2,0,0,3235
+CVA_47_2,CVA_47,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.1,14.04,3.7,0,0,2918
+CVA_48_1,CVA_48,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.8,12.76,2.59,0,0,2551
+CVA_48_2,CVA_48,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.8,10.82,2.68,0,0,2442
+CVA_49_1,CVA_49,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.58,16.08,2.12,0,0,3074
+CVA_49_2,CVA_49,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.63,12.34,2.56,0,0,2652
+CVA_5_1,CVA_5,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,4.0,32.31,6.57,0,0,6519
+CVA_5_2,CVA_5,CVA,neuro,TechnoConcept,100.0,0,0,0,,6,9.84,30.84,7.78,0,0,6174
+CVA_6_1,CVA_6,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,4.05,26.83,5.02,0,0,5339
+CVA_6_2,CVA_6,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,1.76,21.99,3.63,0,0,4582
+CVA_6_3,CVA_6,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.14,21.12,6.11,0,0,4456
+CVA_6_4,CVA_6,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.3,21.29,5.39,0,0,4252
+CVA_7_1,CVA_7,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.16,15.51,4.29,0,0,3572
+CVA_7_2,CVA_7,CVA,neuro,TechnoConcept,100.0,0,0,0,,2,2.78,16.41,5.37,0,0,4046
+CVA_8_1,CVA_8,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,1.75,12.76,2.19,0,0,2759
+CVA_8_2,CVA_8,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.05,13.03,5.61,0,0,3071
+CVA_9_1,CVA_9,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,3.34,17.67,4.44,0,0,3748
+CVA_9_2,CVA_9,CVA,neuro,TechnoConcept,100.0,0,0,0,,1,2.4,17.28,4.99,0,0,3720
+PD_1_1,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,3,10.31,26.0,3.87,0,0,4604
+PD_1_10,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.36,16.58,3.23,0,0,3594
+PD_1_11,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,1,4.52,21.47,3.93,0,0,4225
+PD_1_12,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.56,16.51,4.05,0,0,3805
+PD_1_13,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.31,15.4,3.92,0,0,3651
+PD_1_14,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,3,3.68,18.81,3.57,0,0,3940
+PD_1_15,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.06,15.85,3.79,0,0,3480
+PD_1_2,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,2,6.59,20.84,4.26,0,0,4387
+PD_1_3,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.11,16.94,4.23,0,0,3718
+PD_1_4,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,3,4.54,17.51,4.01,0,0,3816
+PD_1_5,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.36,15.62,4.31,0,0,3590
+PD_1_6,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.5,18.0,3.72,0,0,3782
+PD_1_7,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.4,15.61,3.47,0,0,3655
+PD_1_8,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.53,16.32,3.47,0,0,3676
+PD_1_9,PD_1,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.65,16.34,3.5,0,0,3608
+PD_10_1,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,2,12.17,22.51,5.51,0,0,4764
+PD_10_10,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,4,6.31,16.03,3.17,0,0,3224
+PD_10_2,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.17,15.84,3.73,0,0,3369
+PD_10_3,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.72,13.27,3.55,0,0,2995
+PD_10_4,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,1,5.08,14.51,4.25,0,0,2819
+PD_10_5,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.65,13.56,3.03,0,0,2835
+PD_10_6,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.65,13.28,4.23,0,0,2823
+PD_10_7,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,1,4.15,13.02,3.69,0,0,2633
+PD_10_8,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,1,4.35,14.57,4.04,0,0,2814
+PD_10_9,PD_10,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.8,13.31,3.6,0,0,2949
+PD_11_1,PD_11,PD,neuro,TechnoConcept,100.0,0,0,0,,1,3.1,10.37,2.1,0,0,2068
+PD_11_2,PD_11,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.74,8.74,2.12,0,0,1880
+PD_11_3,PD_11,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.83,9.13,1.93,0,0,1903
+PD_11_4,PD_11,PD,neuro,TechnoConcept,100.0,0,0,0,,1,0.78,8.7,1.86,0,0,1858
+PD_11_5,PD_11,PD,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,7.91,2.0,0,0,1740
+PD_12_1,PD_12,PD,neuro,TechnoConcept,100.0,0,0,0,,2,6.36,19.15,2.63,0,0,3689
+PD_12_2,PD_12,PD,neuro,TechnoConcept,100.0,0,0,0,,2,5.03,15.08,2.28,0,0,2996
+PD_12_3,PD_12,PD,neuro,TechnoConcept,100.0,0,0,0,,2,5.41,15.02,2.38,0,0,2957
+PD_12_4,PD_12,PD,neuro,TechnoConcept,100.0,0,0,0,,2,1.84,14.9,2.85,0,0,3002
+PD_12_5,PD_12,PD,neuro,TechnoConcept,100.0,0,0,0,,2,5.87,14.62,2.38,0,0,3027
+PD_13_1,PD_13,PD,neuro,TechnoConcept,100.0,0,0,0,,1,4.29,11.72,2.41,0,0,2293
+PD_13_2,PD_13,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.6,11.58,2.19,0,0,2273
+PD_13_3,PD_13,PD,neuro,TechnoConcept,100.0,0,0,0,,1,3.17,10.54,2.68,0,0,2250
+PD_13_4,PD_13,PD,neuro,TechnoConcept,100.0,0,0,0,,1,5.34,12.06,2.23,0,0,2255
+PD_13_5,PD_13,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.1,10.02,2.05,0,0,2045
+PD_14_1,PD_14,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.69,14.23,2.92,0,0,2890
+PD_14_2,PD_14,PD,neuro,TechnoConcept,100.0,0,0,0,,2,7.12,15.18,3.49,0,0,3068
+PD_14_3,PD_14,PD,neuro,TechnoConcept,100.0,0,0,0,,1,3.29,12.72,3.26,0,0,2748
+PD_14_4,PD_14,PD,neuro,TechnoConcept,100.0,0,0,0,,1,3.5,12.92,3.23,0,0,2706
+PD_14_5,PD_14,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.04,13.12,3.31,0,0,2703
+PD_15_1,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,2,6.06,12.07,3.04,0,0,2479
+PD_15_10,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,3,3.02,9.9,1.97,0,0,2039
+PD_15_11,PD_15,PD,neuro,MTw Awinda XSens,100.0,123,181,0,,0,0.0,7.88,2.04,1,5,1735
+PD_15_12,PD_15,PD,neuro,MTw Awinda XSens,100.0,120,184,0,,1,2.03,9.09,2.58,1,35,1831
+PD_15_13,PD_15,PD,neuro,MTw Awinda XSens,100.0,93,143,0,,1,1.48,8.0,1.99,1,36,1711
+PD_15_14,PD_15,PD,neuro,MTw Awinda XSens,100.0,94,146,0,,0,0.0,7.11,2.73,1,23,1673
+PD_15_15,PD_15,PD,neuro,MTw Awinda XSens,100.0,98,127,0,,0,0.0,7.12,2.37,1,30,1627
+PD_15_2,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.01,9.32,2.58,0,0,2032
+PD_15_3,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,2,5.77,11.52,2.96,0,0,2480
+PD_15_4,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.42,9.16,2.82,0,0,2096
+PD_15_5,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.63,9.69,2.75,0,0,2163
+PD_15_6,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,1,4.31,12.2,2.75,0,0,2490
+PD_15_7,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.76,10.76,1.87,0,0,2145
+PD_15_8,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.71,8.7,1.8,0,0,1922
+PD_15_9,PD_15,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.31,9.08,2.84,0,0,2004
+PD_16_1,PD_16,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.45,12.88,1.82,0,0,2621
+PD_16_2,PD_16,PD,neuro,TechnoConcept,100.0,0,0,0,,2,5.47,12.22,1.95,0,0,2457
+PD_16_3,PD_16,PD,neuro,TechnoConcept,100.0,0,0,0,,2,5.23,12.49,2.51,0,0,2473
+PD_16_4,PD_16,PD,neuro,TechnoConcept,100.0,0,0,0,,2,5.49,12.88,2.01,0,0,2465
+PD_16_5,PD_16,PD,neuro,TechnoConcept,100.0,0,0,0,,3,5.04,12.5,2.0,0,0,2510
+PD_17_1,PD_17,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.23,14.16,3.58,0,0,3085
+PD_17_2,PD_17,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.56,12.82,2.36,0,0,2817
+PD_17_3,PD_17,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.89,12.79,3.67,0,0,2900
+PD_17_4,PD_17,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.36,12.53,4.13,0,0,2788
+PD_17_5,PD_17,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.89,11.67,4.25,0,0,2842
+PD_18_1,PD_18,PD,neuro,TechnoConcept,100.0,0,0,0,,2,1.68,12.66,3.54,0,0,2705
+PD_18_2,PD_18,PD,neuro,TechnoConcept,100.0,0,0,0,,1,0.65,11.35,1.98,0,0,2422
+PD_18_3,PD_18,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.89,10.55,1.84,0,0,2344
+PD_18_4,PD_18,PD,neuro,TechnoConcept,100.0,0,0,0,,2,1.73,9.71,3.46,0,0,2327
+PD_18_5,PD_18,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.39,9.93,1.58,0,0,2338
+PD_19_1,PD_19,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.08,13.59,3.5,0,0,3054
+PD_19_2,PD_19,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.35,12.5,3.66,0,0,2921
+PD_19_3,PD_19,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.46,12.72,3.56,0,0,2745
+PD_19_4,PD_19,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.11,12.38,3.73,0,0,2724
+PD_19_5,PD_19,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.0,12.19,3.57,0,0,2702
+PD_2_1,PD_2,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.54,19.68,4.66,0,0,4234
+PD_2_2,PD_2,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.36,16.49,4.75,0,0,4028
+PD_2_3,PD_2,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.94,14.61,3.85,0,0,3328
+PD_2_4,PD_2,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.87,15.44,3.48,0,0,3423
+PD_2_5,PD_2,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.9,15.76,3.71,0,0,3557
+PD_20_1,PD_20,PD,neuro,TechnoConcept,100.0,0,0,0,,2,10.3,20.25,2.74,0,0,3737
+PD_20_10,PD_20,PD,neuro,MTw Awinda XSens,100.0,123,196,0,,1,1.03,8.84,2.04,1,13,1884
+PD_20_2,PD_20,PD,neuro,TechnoConcept,100.0,0,0,0,,2,12.07,20.4,2.7,0,0,3639
+PD_20_3,PD_20,PD,neuro,TechnoConcept,100.0,0,0,0,,3,11.5,19.45,2.91,0,0,3600
+PD_20_4,PD_20,PD,neuro,TechnoConcept,100.0,0,0,0,,3,9.48,16.15,2.76,0,0,3033
+PD_20_5,PD_20,PD,neuro,TechnoConcept,100.0,0,0,0,,2,10.29,15.54,2.86,0,0,3093
+PD_20_6,PD_20,PD,neuro,MTw Awinda XSens,100.0,192,418,0,,0,0.0,11.42,2.15,1,25,2374
+PD_20_7,PD_20,PD,neuro,MTw Awinda XSens,100.0,186,353,0,,1,1.95,11.91,2.13,1,79,2322
+PD_20_8,PD_20,PD,neuro,MTw Awinda XSens,100.0,156,289,0,,1,1.83,10.06,2.57,1,40,2102
+PD_20_9,PD_20,PD,neuro,MTw Awinda XSens,100.0,122,221,0,,1,1.69,9.43,1.8,1,18,1947
+PD_21_1,PD_21,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.61,14.56,6.18,0,0,3345
+PD_21_2,PD_21,PD,neuro,TechnoConcept,100.0,0,0,0,,1,0.95,14.05,4.5,0,0,3012
+PD_21_3,PD_21,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.1,15.57,3.97,0,0,3161
+PD_21_4,PD_21,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.19,13.29,4.74,0,0,3075
+PD_21_5,PD_21,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.67,15.08,4.34,0,0,3259
+PD_22_1,PD_22,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.64,11.97,1.78,0,0,2395
+PD_22_10,PD_22,PD,neuro,MTw Awinda XSens,100.0,82,144,0,,1,5.19,12.68,1.77,1,1,2284
+PD_22_2,PD_22,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.47,11.82,1.89,0,0,2369
+PD_22_3,PD_22,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.95,11.54,1.78,0,0,2350
+PD_22_4,PD_22,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.8,12.54,1.9,0,0,2487
+PD_22_5,PD_22,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.36,11.68,1.54,0,0,2341
+PD_22_6,PD_22,PD,neuro,MTw Awinda XSens,100.0,75,116,0,,1,3.52,11.19,2.08,1,3,2182
+PD_22_7,PD_22,PD,neuro,MTw Awinda XSens,100.0,72,122,0,,1,4.15,12.28,1.84,0,0,2197
+PD_22_8,PD_22,PD,neuro,MTw Awinda XSens,100.0,50,76,0,,1,4.42,12.3,1.92,1,4,2235
+PD_22_9,PD_22,PD,neuro,MTw Awinda XSens,100.0,55,104,0,,1,4.21,13.36,1.45,0,0,2329
+PD_23_1,PD_23,PD,neuro,MTw Awinda XSens,100.0,178,395,0,,0,0.0,10.01,3.57,1,13,2312
+PD_23_2,PD_23,PD,neuro,MTw Awinda XSens,100.0,168,323,0,,1,2.3,11.69,2.64,1,22,2423
+PD_23_3,PD_23,PD,neuro,MTw Awinda XSens,100.0,177,536,0,,1,0.49,8.47,3.25,1,10,2013
+PD_23_4,PD_23,PD,neuro,MTw Awinda XSens,100.0,212,555,0,,1,2.73,14.65,3.36,1,15,2890
+PD_23_5,PD_23,PD,neuro,MTw Awinda XSens,100.0,222,540,0,,1,1.08,10.29,4.53,1,26,2314
+PD_24_1,PD_24,PD,neuro,TechnoConcept,100.0,0,0,0,,2,6.57,19.89,3.91,0,0,4249
+PD_24_2,PD_24,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.56,17.36,2.73,0,0,3666
+PD_24_3,PD_24,PD,neuro,TechnoConcept,100.0,0,0,0,,1,3.0,15.15,3.37,0,0,3437
+PD_24_4,PD_24,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.61,15.02,4.29,0,0,3458
+PD_24_5,PD_24,PD,neuro,TechnoConcept,100.0,0,0,0,,2,4.27,15.91,3.76,0,0,3444
+PD_3_1,PD_3,PD,neuro,TechnoConcept,100.0,0,0,0,,2,5.22,14.61,2.65,0,0,3168
+PD_3_2,PD_3,PD,neuro,TechnoConcept,100.0,0,0,0,,3,2.39,13.0,2.85,0,0,2883
+PD_3_3,PD_3,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.86,13.72,2.56,0,0,2867
+PD_3_4,PD_3,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.65,12.34,2.37,0,0,2644
+PD_3_5,PD_3,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.48,12.72,2.38,0,0,2860
+PD_4_1,PD_4,PD,neuro,TechnoConcept,100.0,0,0,0,,2,2.76,14.19,3.11,0,0,3063
+PD_4_2,PD_4,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.89,13.33,2.63,0,0,2968
+PD_4_3,PD_4,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.0,13.99,2.78,0,0,3041
+PD_4_4,PD_4,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.73,14.29,3.47,0,0,3075
+PD_4_5,PD_4,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.34,13.5,3.83,0,0,3195
+PD_5_1,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,2,10.29,23.58,3.3,0,0,4483
+PD_5_10,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,1,0.65,14.64,3.3,0,0,3296
+PD_5_2,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,3,10.67,20.76,3.59,0,0,4228
+PD_5_3,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,2,10.78,23.45,4.3,0,0,4709
+PD_5_4,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,3,11.51,23.59,3.72,0,0,4624
+PD_5_5,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,2,12.35,23.39,3.55,0,0,4527
+PD_5_6,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,1,3.47,16.93,3.32,0,0,3650
+PD_5_7,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.66,16.91,2.99,0,0,3602
+PD_5_8,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.4,14.92,2.78,0,0,3279
+PD_5_9,PD_5,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.85,14.14,3.04,0,0,3279
+PD_6_1,PD_6,PD,neuro,MTw Awinda XSens,100.0,274,673,0,,1,3.74,21.96,4.48,1,35,4571
+PD_6_2,PD_6,PD,neuro,MTw Awinda XSens,100.0,75,110,0,,1,1.29,17.87,4.15,1,50,3939
+PD_6_3,PD_6,PD,neuro,MTw Awinda XSens,100.0,79,96,0,,1,1.13,15.09,4.44,1,39,3495
+PD_6_4,PD_6,PD,neuro,MTw Awinda XSens,100.0,204,530,0,,1,2.31,17.35,4.22,1,166,3698
+PD_6_5,PD_6,PD,neuro,MTw Awinda XSens,100.0,225,607,0,,1,2.73,17.56,4.68,1,126,3807
+PD_7_1,PD_7,PD,neuro,TechnoConcept,100.0,0,0,0,,2,11.27,21.6,3.15,0,0,4101
+PD_7_2,PD_7,PD,neuro,TechnoConcept,100.0,0,0,0,,2,8.9,20.11,2.82,0,0,3831
+PD_7_3,PD_7,PD,neuro,TechnoConcept,100.0,0,0,0,,2,7.87,18.75,3.13,0,0,3746
+PD_7_4,PD_7,PD,neuro,TechnoConcept,100.0,0,0,0,,2,8.92,18.81,2.38,0,0,3688
+PD_7_5,PD_7,PD,neuro,TechnoConcept,100.0,0,0,0,,2,9.63,18.74,2.51,0,0,3790
+PD_8_1,PD_8,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.01,11.11,2.36,0,0,2238
+PD_8_2,PD_8,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.23,10.19,2.08,0,0,2132
+PD_8_3,PD_8,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.65,10.46,1.68,0,0,2169
+PD_8_4,PD_8,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.29,9.91,1.84,0,0,2101
+PD_8_5,PD_8,PD,neuro,TechnoConcept,100.0,0,0,0,,2,3.07,10.9,1.77,0,0,2305
+PD_9_1,PD_9,PD,neuro,TechnoConcept,100.0,0,0,0,,1,3.55,17.79,3.68,0,0,3586
+PD_9_2,PD_9,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.02,16.56,2.91,0,0,3555
+PD_9_3,PD_9,PD,neuro,TechnoConcept,100.0,0,0,0,,1,2.41,16.79,2.99,0,0,3496
+PD_9_4,PD_9,PD,neuro,TechnoConcept,100.0,0,0,0,,1,1.88,16.76,2.79,0,0,3521
+PD_9_5,PD_9,PD,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,16.76,2.9,0,0,3524
+RIL_1_1,RIL_1,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.61,16.46,1.64,0,0,3295
+RIL_1_2,RIL_1,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.78,14.11,2.2,0,0,2856
+RIL_1_3,RIL_1,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.75,16.36,2.06,0,0,3063
+RIL_1_4,RIL_1,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.6,15.26,1.91,0,0,2970
+RIL_1_5,RIL_1,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.57,15.56,1.86,0,0,2963
+RIL_1_6,RIL_1,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.97,12.55,2.81,0,0,2644
+RIL_1_7,RIL_1,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.4,14.21,2.01,0,0,2856
+RIL_1_8,RIL_1,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.76,13.2,2.73,0,0,2790
+RIL_10_1,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.17,12.55,3.67,0,0,2940
+RIL_10_10,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.44,11.96,3.46,0,0,2745
+RIL_10_2,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.4,15.89,4.0,0,0,3382
+RIL_10_3,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.84,14.35,3.27,0,0,3077
+RIL_10_4,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.21,15.08,2.68,0,0,3056
+RIL_10_5,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.91,13.89,3.2,0,0,3080
+RIL_10_6,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.34,13.31,4.29,0,0,2977
+RIL_10_7,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.26,12.72,4.43,0,0,3188
+RIL_10_8,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.38,12.72,5.02,0,0,2940
+RIL_10_9,RIL_10,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.53,11.5,3.76,0,0,2635
+RIL_11_1,RIL_11,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.56,13.17,1.77,0,0,2540
+RIL_11_2,RIL_11,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.21,11.75,2.0,0,0,2381
+RIL_11_3,RIL_11,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.5,11.83,1.77,0,0,2397
+RIL_11_4,RIL_11,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.4,11.11,1.94,0,0,2300
+RIL_11_5,RIL_11,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.05,10.94,2.1,0,0,2258
+RIL_12_1,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,1,HE,1,5.74,16.65,2.5,0,0,3215
+RIL_12_10,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.36,15.3,3.27,0,0,3501
+RIL_12_11,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.11,16.07,4.39,0,0,3841
+RIL_12_12,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.75,15.95,5.5,0,0,3642
+RIL_12_13,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.32,14.32,4.28,0,0,3286
+RIL_12_14,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.2,13.22,5.24,0,0,3214
+RIL_12_2,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,1,HE,2,3.77,16.89,2.6,0,0,3705
+RIL_12_3,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,1,HE,3,4.68,17.03,3.27,0,0,3562
+RIL_12_4,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,1,HE,1,3.69,16.38,3.87,0,0,3630
+RIL_12_5,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,1,HE,1,3.64,14.71,4.33,0,0,3304
+RIL_12_6,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.12,16.03,3.23,0,0,3382
+RIL_12_7,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.22,15.49,3.68,0,0,3429
+RIL_12_8,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.06,20.04,2.72,0,0,4077
+RIL_12_9,RIL_12,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.32,15.29,3.53,0,0,3522
+RIL_13_1,RIL_13,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.13,10.2,0.89,0,0,2078
+RIL_13_2,RIL_13,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.94,10.26,0.76,0,0,2036
+RIL_13_3,RIL_13,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.51,12.08,0.93,0,0,2391
+RIL_13_4,RIL_13,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.73,13.63,1.3,0,0,2478
+RIL_13_5,RIL_13,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.99,12.01,0.79,0,0,2321
+RIL_14_1,RIL_14,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,8.15,19.18,2.65,0,0,3594
+RIL_14_2,RIL_14,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.44,17.7,2.55,0,0,2523
+RIL_14_3,RIL_14,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.77,17.91,2.36,0,0,2708
+RIL_14_4,RIL_14,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.97,15.56,2.67,0,0,3081
+RIL_14_5,RIL_14,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.11,16.08,2.52,0,0,3083
+RIL_15_1,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,179,412,0,,1,3.84,13.01,1.59,1,4,2507
+RIL_15_2,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,159,344,0,,1,1.41,10.57,1.84,1,3,2307
+RIL_15_3,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,155,316,0,,1,2.24,11.03,2.11,1,11,2323
+RIL_15_4,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,141,300,0,,1,1.95,10.99,1.8,1,7,2310
+RIL_15_5,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,166,362,0,,1,2.3,11.38,2.27,1,9,2547
+RIL_16_1,RIL_16,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.77,14.04,2.53,0,0,3060
+RIL_16_2,RIL_16,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.08,13.75,2.43,0,0,3019
+RIL_16_3,RIL_16,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.54,13.73,2.91,0,0,3072
+RIL_16_4,RIL_16,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.85,13.54,2.02,0,0,2934
+RIL_16_5,RIL_16,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.09,12.62,5.85,0,0,3156
+RIL_17_1,RIL_17,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.59,12.25,2.19,0,0,2534
+RIL_17_2,RIL_17,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.45,13.45,1.88,0,0,2743
+RIL_17_3,RIL_17,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.85,13.71,1.86,0,0,2722
+RIL_17_4,RIL_17,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.02,9.52,2.1,0,0,2336
+RIL_17_5,RIL_17,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.51,13.17,2.11,0,0,2709
+RIL_18_1,RIL_18,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,8.63,21.16,2.54,0,0,3743
+RIL_18_2,RIL_18,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,8.34,17.09,3.09,0,0,3450
+RIL_18_3,RIL_18,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,9.14,17.16,2.85,0,0,3361
+RIL_18_4,RIL_18,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,10.1,17.85,2.6,0,0,3517
+RIL_18_5,RIL_18,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,9.1,15.96,2.45,0,0,3181
+RIL_19_1,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.01,20.48,2.63,0,0,3953
+RIL_19_10,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.55,16.17,3.04,0,0,3606
+RIL_19_2,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.49,17.93,4.36,0,0,3696
+RIL_19_3,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.31,17.52,4.49,0,0,3590
+RIL_19_4,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.33,18.28,3.36,0,0,3566
+RIL_19_5,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.7,15.02,4.82,0,0,3470
+RIL_19_6,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.06,17.43,3.41,0,0,3756
+RIL_19_7,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.41,17.44,2.94,0,0,3815
+RIL_19_8,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.09,16.28,4.01,0,0,3546
+RIL_19_9,RIL_19,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.25,16.66,3.63,0,0,3600
+RIL_2_1,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,49,56,0,,1,0.98,9.68,2.72,1,17,2142
+RIL_2_2,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,25,27,0,,0,0.0,8.45,1.95,1,5,1978
+RIL_2_3,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,24,24,0,,1,2.37,11.07,2.61,1,6,2357
+RIL_2_4,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,26,27,0,,1,0.93,11.79,2.85,1,10,2416
+RIL_2_5,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,23,24,0,,2,3.92,12.64,2.34,1,10,2414
+RIL_20_1,RIL_20,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.61,12.1,2.38,0,0,2517
+RIL_20_2,RIL_20,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.04,12.67,2.29,0,0,2566
+RIL_20_3,RIL_20,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.13,11.45,2.16,0,0,2444
+RIL_20_4,RIL_20,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.63,11.0,2.29,0,0,2377
+RIL_20_5,RIL_20,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.62,10.71,2.3,0,0,2486
+RIL_21_1,RIL_21,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,4.33,17.23,1.92,0,0,3317
+RIL_21_2,RIL_21,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,3.53,17.94,2.27,0,0,3242
+RIL_21_3,RIL_21,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.58,19.67,2.12,0,0,3781
+RIL_21_4,RIL_21,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.88,19.81,2.12,0,0,3907
+RIL_21_5,RIL_21,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,6.7,20.14,2.03,0,0,3830
+RIL_22_1,RIL_22,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,11.75,45.53,9.47,0,0,9297
+RIL_22_2,RIL_22,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,9.0,41.31,10.68,0,0,8918
+RIL_22_3,RIL_22,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,9.4,42.87,9.31,0,0,8847
+RIL_22_4,RIL_22,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,9.52,43.09,10.12,0,0,9207
+RIL_22_5,RIL_22,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,9.05,47.05,9.76,0,0,9505
+RIL_23_1,RIL_23,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.31,18.56,2.84,0,0,3728
+RIL_23_2,RIL_23,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.84,17.53,2.6,0,0,3499
+RIL_23_3,RIL_23,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,5.77,17.71,3.64,0,0,3362
+RIL_23_4,RIL_23,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.64,16.19,3.51,0,0,3292
+RIL_23_5,RIL_23,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,6.19,15.98,4.81,0,0,3460
+RIL_24_1,RIL_24,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,8.52,28.91,3.85,0,0,5300
+RIL_24_10,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,259,640,0,,1,1.66,15.9,3.54,1,82,3478
+RIL_24_2,RIL_24,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.81,18.74,6.08,0,0,4005
+RIL_24_3,RIL_24,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.09,17.54,4.12,0,0,3689
+RIL_24_4,RIL_24,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.1,20.23,3.38,0,0,4085
+RIL_24_5,RIL_24,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.63,20.85,3.33,0,0,4335
+RIL_24_6,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,247,722,0,,1,3.14,18.69,4.78,1,118,3878
+RIL_24_7,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,238,737,0,,1,1.96,16.98,4.94,1,194,3747
+RIL_24_8,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,268,755,0,,1,3.15,18.74,3.45,1,88,3794
+RIL_24_9,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,261,603,0,,1,2.52,17.59,3.88,1,110,3538
+RIL_25_1,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,47,64,0,,1,1.36,17.35,1.8,1,34,3773
+RIL_25_2,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,64,81,0,,1,2.43,18.25,2.42,1,21,3648
+RIL_25_3,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,52,83,0,,1,1.22,15.73,2.78,1,32,3479
+RIL_25_4,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,99,167,0,,1,2.73,17.99,2.87,1,26,3891
+RIL_25_5,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,93,140,0,,1,1.85,16.72,2.88,1,54,3758
+RIL_26_1,RIL_26,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,7.47,25.26,7.23,0,0,5693
+RIL_26_2,RIL_26,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,7.12,29.52,6.35,0,0,6080
+RIL_26_3,RIL_26,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.44,26.24,5.25,0,0,5698
+RIL_26_4,RIL_26,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,5.34,20.63,5.62,0,0,5064
+RIL_26_5,RIL_26,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.08,27.62,7.96,0,0,7838
+RIL_26_6,RIL_26,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.76,23.99,7.49,0,0,6849
+RIL_27_1,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,2.27,13.1,2.05,0,0,2823
+RIL_27_10,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.75,13.73,2.91,0,0,3082
+RIL_27_2,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.33,14.45,2.11,0,0,2813
+RIL_27_3,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.64,12.93,2.35,0,0,2863
+RIL_27_4,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.19,12.79,2.11,0,0,2672
+RIL_27_5,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.71,12.76,2.51,0,0,2601
+RIL_27_6,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.38,18.3,2.93,0,0,3510
+RIL_27_7,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,0.77,14.16,2.79,0,0,2945
+RIL_27_8,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.12,13.22,3.03,0,0,2771
+RIL_27_9,RIL_27,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.98,12.99,2.39,0,0,2858
+RIL_28_1,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.57,17.46,4.66,0,0,3942
+RIL_28_10,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.32,22.01,4.98,0,0,3985
+RIL_28_11,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.39,17.62,4.8,0,0,3715
+RIL_28_12,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,17.31,5.15,0,0,3600
+RIL_28_13,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,0.79,15.58,5.46,0,0,3577
+RIL_28_14,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,13.93,3.56,0,0,3222
+RIL_28_15,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.3,25.63,7.1,0,0,5236
+RIL_28_16,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,1.81,19.9,6.01,0,0,4470
+RIL_28_17,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,21.5,4.33,0,0,4568
+RIL_28_18,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.97,20.03,5.01,0,0,4508
+RIL_28_19,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,0.5,18.38,4.02,0,0,4072
+RIL_28_2,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.12,17.42,4.06,0,0,4023
+RIL_28_3,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.95,20.35,4.57,0,0,4094
+RIL_28_4,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.64,20.16,5.16,0,0,4165
+RIL_28_5,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,4,9.48,31.44,4.72,0,0,5984
+RIL_28_6,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.14,23.1,4.98,0,0,5078
+RIL_28_7,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.85,26.91,4.91,0,0,5522
+RIL_28_8,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,4,4.59,26.55,4.85,0,0,5447
+RIL_28_9,RIL_28,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.24,22.36,4.67,0,0,5043
+RIL_29_1,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.47,21.05,4.08,0,0,4707
+RIL_29_10,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.59,26.57,6.47,0,0,6155
+RIL_29_11,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.82,22.71,4.8,0,0,4902
+RIL_29_12,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.64,19.14,5.97,0,0,4388
+RIL_29_13,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.56,19.46,3.79,0,0,4273
+RIL_29_14,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,0.88,18.05,5.38,0,0,4726
+RIL_29_15,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.69,18.57,4.72,0,0,4221
+RIL_29_2,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,4,5.92,24.04,4.29,0,0,5556
+RIL_29_3,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.02,23.77,3.3,0,0,5008
+RIL_29_4,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.62,23.51,4.44,0,0,5189
+RIL_29_5,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.37,21.71,9.07,0,0,5389
+RIL_29_6,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.39,22.63,6.97,0,0,5428
+RIL_29_7,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.36,19.99,5.38,0,0,5266
+RIL_29_8,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.68,21.17,5.15,0,0,4847
+RIL_29_9,RIL_29,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.41,20.51,5.76,0,0,5221
+RIL_3_1,RIL_3,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.43,11.07,2.47,0,0,2283
+RIL_3_2,RIL_3,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,0.49,10.04,1.92,0,0,2155
+RIL_3_3,RIL_3,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.14,9.09,2.55,0,0,2101
+RIL_3_4,RIL_3,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.56,9.92,2.44,0,0,2186
+RIL_3_5,RIL_3,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,9.76,2.59,0,0,2210
+RIL_30_1,RIL_30,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,4.37,16.3,2.26,0,0,3329
+RIL_30_2,RIL_30,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.52,13.5,1.57,0,0,2606
+RIL_30_3,RIL_30,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.37,13.74,1.76,0,0,2700
+RIL_30_4,RIL_30,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,10.64,1.94,0,0,2323
+RIL_30_5,RIL_30,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.7,11.82,2.59,0,0,2648
+RIL_31_1,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.52,17.95,3.18,0,0,3501
+RIL_31_10,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.92,13.23,2.9,0,0,2822
+RIL_31_11,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,214,474,0,,1,0.83,13.7,3.77,1,90,3075
+RIL_31_12,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,212,470,0,,1,1.67,15.32,2.65,1,119,3246
+RIL_31_13,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,178,394,0,,1,3.15,15.33,3.63,1,88,3303
+RIL_31_14,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,231,451,0,,1,1.83,15.07,2.87,1,53,3212
+RIL_31_15,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,173,339,0,,1,1.56,14.24,2.99,1,70,3114
+RIL_31_2,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.15,18.66,2.9,0,0,3467
+RIL_31_3,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,10.95,17.98,2.49,0,0,3917
+RIL_31_4,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.3,17.96,3.18,0,0,3646
+RIL_31_5,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.02,18.06,2.83,0,0,3542
+RIL_31_6,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.21,13.94,2.81,0,0,3004
+RIL_31_7,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.4,14.69,2.67,0,0,3041
+RIL_31_8,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.28,14.58,2.66,0,0,2954
+RIL_31_9,RIL_31,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.63,14.01,2.91,0,0,2943
+RIL_32_1,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,35,37,0,,1,6.36,15.39,3.52,1,7,2847
+RIL_32_10,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.73,11.68,2.57,0,0,2577
+RIL_32_11,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,4,4.38,14.33,2.88,0,0,2930
+RIL_32_12,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.42,13.46,2.57,0,0,2721
+RIL_32_13,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,3.29,12.24,2.73,0,0,2619
+RIL_32_14,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.55,12.75,2.73,0,0,2689
+RIL_32_15,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,193,381,0,,1,1.87,11.2,2.93,1,27,2488
+RIL_32_16,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,196,316,0,,0,0.0,10.22,2.42,1,65,2338
+RIL_32_17,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,160,308,0,,2,2.09,11.92,2.4,1,71,2425
+RIL_32_18,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,164,284,0,,0,0.0,11.02,2.4,1,19,2488
+RIL_32_19,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,179,346,0,,1,0.99,10.77,2.9,1,59,2577
+RIL_32_2,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,36,54,0,,1,4.99,15.73,3.04,1,10,2875
+RIL_32_20,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,0,0,0,,1,5.43,15.09,2.68,0,0,2772
+RIL_32_21,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,0,0,0,,1,4.69,14.0,2.68,0,0,2710
+RIL_32_22,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,0,0,0,,1,5.53,14.71,3.15,0,0,2767
+RIL_32_23,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,0,0,0,,2,4.68,14.23,3.62,0,0,2755
+RIL_32_24,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,0,0,0,,1,4.94,14.78,2.82,0,0,2838
+RIL_32_3,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,49,55,0,,1,6.6,15.56,3.08,1,16,2850
+RIL_32_4,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,41,51,0,,2,6.51,15.25,3.3,1,10,2847
+RIL_32_5,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.31,12.12,2.17,0,0,2816
+RIL_32_6,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.46,12.33,2.67,0,0,2813
+RIL_32_7,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.73,10.76,2.2,0,0,2516
+RIL_32_8,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.42,11.75,2.17,0,0,2597
+RIL_32_9,RIL_32,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.48,10.94,2.47,0,0,2617
+RIL_33_1,RIL_33,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.71,12.1,1.67,0,0,2629
+RIL_33_2,RIL_33,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.4,13.14,1.66,0,0,2831
+RIL_33_3,RIL_33,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.84,11.95,1.66,0,0,2503
+RIL_33_4,RIL_33,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.88,12.21,2.21,0,0,2650
+RIL_33_5,RIL_33,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.0,12.8,1.94,0,0,2719
+RIL_34_1,RIL_34,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.96,13.28,2.54,0,0,2689
+RIL_34_2,RIL_34,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.31,12.2,2.28,0,0,2548
+RIL_34_3,RIL_34,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.81,13.38,2.75,0,0,2639
+RIL_34_4,RIL_34,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.94,11.89,2.18,0,0,2563
+RIL_34_5,RIL_34,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.12,12.41,2.64,0,0,2579
+RIL_35_1,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.53,14.55,2.97,0,0,2839
+RIL_35_10,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.75,11.43,1.97,0,0,2380
+RIL_35_2,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.88,12.07,2.51,0,0,2521
+RIL_35_3,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.0,13.9,2.38,0,0,2597
+RIL_35_4,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.02,15.25,2.74,0,0,2978
+RIL_35_5,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.27,12.83,2.56,0,0,2565
+RIL_35_6,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.4,12.6,1.82,0,0,2481
+RIL_35_7,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.22,10.15,2.27,0,0,2219
+RIL_35_8,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.82,12.2,2.2,0,0,2465
+RIL_35_9,RIL_35,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.47,10.41,2.0,0,0,2244
+RIL_36_1,RIL_36,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,8.2,17.59,3.18,0,0,3571
+RIL_36_2,RIL_36,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.49,18.34,3.17,0,0,3371
+RIL_36_3,RIL_36,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,8.27,16.42,2.41,0,0,3167
+RIL_36_4,RIL_36,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.76,15.92,2.88,0,0,3150
+RIL_36_5,RIL_36,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,8.89,17.02,2.53,0,0,3369
+RIL_37_1,RIL_37,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.39,21.51,2.97,0,0,3626
+RIL_37_2,RIL_37,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,5.11,21.79,3.25,0,0,4887
+RIL_37_3,RIL_37,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,3.87,23.97,3.97,0,0,5191
+RIL_37_4,RIL_37,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.69,20.93,3.43,0,0,4986
+RIL_37_5,RIL_37,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.85,22.01,3.17,0,0,5146
+RIL_38_1,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.43,13.03,2.63,0,0,2576
+RIL_38_10,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.2,9.28,2.57,0,0,2089
+RIL_38_11,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.23,10.04,2.3,0,0,2026
+RIL_38_12,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,7.83,2.16,0,0,1819
+RIL_38_13,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,8.54,2.28,0,0,1911
+RIL_38_14,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.75,8.86,2.41,0,0,1956
+RIL_38_15,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,9.09,1.55,0,0,1975
+RIL_38_16,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,21,22,0,,1,4.08,12.71,1.98,1,4,2459
+RIL_38_17,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,23,30,0,,1,3.66,11.69,2.37,1,10,2268
+RIL_38_18,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,25,26,0,,1,5.0,13.07,2.23,1,6,2438
+RIL_38_19,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,23,23,0,,1,3.66,11.71,3.34,1,4,2298
+RIL_38_2,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.75,13.39,2.3,0,0,2579
+RIL_38_20,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,28,31,0,,2,2.42,12.72,2.06,1,17,2377
+RIL_38_3,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.38,13.23,1.71,0,0,2615
+RIL_38_4,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.38,13.91,1.9,0,0,2647
+RIL_38_5,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.36,13.89,2.07,0,0,2690
+RIL_38_6,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.18,9.69,2.63,0,0,2215
+RIL_38_7,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.61,8.63,2.8,0,0,2022
+RIL_38_8,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.27,8.92,2.59,0,0,1989
+RIL_38_9,RIL_38,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.34,9.57,2.69,0,0,2142
+RIL_39_1,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.5,30.45,3.36,0,0,6091
+RIL_39_10,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.27,18.67,5.21,0,0,4196
+RIL_39_2,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.69,29.54,3.57,0,0,6279
+RIL_39_3,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.05,32.44,4.26,0,0,6807
+RIL_39_4,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.53,28.77,3.14,0,0,5921
+RIL_39_5,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.18,26.85,3.75,0,0,5464
+RIL_39_6,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.71,21.32,2.27,0,0,3485
+RIL_39_7,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.82,21.65,2.25,0,0,4673
+RIL_39_8,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.63,21.4,2.75,0,0,4600
+RIL_39_9,RIL_39,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.47,18.02,3.99,0,0,4160
+RIL_4_1,RIL_4,RIL,neuro,TechnoConcept,100.0,0,0,0,,37,36.47,92.42,16.38,0,0,18639
+RIL_4_2,RIL_4,RIL,neuro,TechnoConcept,100.0,0,0,0,,18,22.24,82.03,10.31,0,0,13114
+RIL_4_3,RIL_4,RIL,neuro,TechnoConcept,100.0,0,0,0,,13,17.31,69.3,9.93,0,0,12987
+RIL_4_4,RIL_4,RIL,neuro,TechnoConcept,100.0,0,0,0,,15,17.77,63.23,9.42,0,0,12571
+RIL_4_5,RIL_4,RIL,neuro,TechnoConcept,100.0,0,0,0,,25,25.83,80.89,15.55,0,0,15457
+RIL_40_1,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.39,13.47,1.89,0,0,2670
+RIL_40_2,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.39,11.84,2.03,0,0,2547
+RIL_40_3,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.87,11.93,1.76,0,0,2355
+RIL_40_4,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.56,13.52,2.03,0,0,2621
+RIL_40_5,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.15,14.2,2.81,0,0,2861
+RIL_40_6,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.52,11.98,3.32,0,0,2644
+RIL_40_7,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.09,11.27,3.12,0,0,2387
+RIL_40_8,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,1.78,9.88,2.52,0,0,2212
+RIL_40_9,RIL_40,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.48,10.34,3.19,0,0,2263
+RIL_41_1,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.03,14.01,2.26,0,0,2538
+RIL_41_10,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.04,10.02,2.15,0,0,2099
+RIL_41_2,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,7.05,13.43,2.95,0,0,2543
+RIL_41_3,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.54,14.25,1.73,0,0,2476
+RIL_41_4,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.9,13.1,1.48,0,0,2439
+RIL_41_5,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.81,13.66,1.59,0,0,2501
+RIL_41_6,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.94,11.93,2.01,0,0,2422
+RIL_41_7,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,9.59,2.09,0,0,2085
+RIL_41_8,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.13,10.09,2.27,0,0,2121
+RIL_41_9,RIL_41,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,0.61,8.77,2.01,0,0,1917
+RIL_42_1,RIL_42,RIL,neuro,MTw Awinda XSens,100.0,127,317,0,,17,35.51,56.34,11.89,1,72,14123
+RIL_42_2,RIL_42,RIL,neuro,MTw Awinda XSens,100.0,163,344,0,,15,34.62,61.97,14.46,1,153,14373
+RIL_43_1,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,54,63,0,,1,2.34,10.63,1.66,1,11,2070
+RIL_43_2,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,48,57,0,,1,1.41,9.82,1.87,1,3,2025
+RIL_43_3,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,35,38,0,,1,1.4,9.52,2.16,1,10,1971
+RIL_43_4,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,52,62,0,,1,1.24,9.1,2.13,1,4,1913
+RIL_43_5,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,43,45,0,,1,1.48,8.77,1.77,1,5,1861
+RIL_44_1,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.49,18.56,3.62,0,0,3733
+RIL_44_10,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.98,14.59,5.42,0,0,3652
+RIL_44_2,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.08,17.18,4.25,0,0,3542
+RIL_44_3,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.94,16.61,3.76,0,0,3477
+RIL_44_4,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,11.3,3.74,0,0,3016
+RIL_44_5,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.9,16.32,3.3,0,0,3354
+RIL_44_6,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.81,19.07,3.82,0,0,3819
+RIL_44_7,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.12,16.51,4.95,0,0,3667
+RIL_44_8,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.74,15.45,3.76,0,0,3493
+RIL_44_9,RIL_44,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.91,15.32,4.29,0,0,3499
+RIL_45_1,RIL_45,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.19,9.79,1.85,0,0,1972
+RIL_45_2,RIL_45,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.62,8.92,1.24,0,0,1752
+RIL_45_3,RIL_45,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.32,9.47,1.18,0,0,1826
+RIL_45_4,RIL_45,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.84,8.94,1.59,0,0,1850
+RIL_45_5,RIL_45,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,6.85,1.91,0,0,1640
+RIL_46_1,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,5.88,17.7,2.29,0,0,3592
+RIL_46_10,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,8.32,21.0,4.37,0,0,4283
+RIL_46_11,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,17,25,0,,2,2.17,11.68,4.52,0,0,3329
+RIL_46_12,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,10,16,0,,0,0.0,15.07,3.37,1,7,3216
+RIL_46_13,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,16,18,0,,1,3.67,14.42,5.35,1,6,3292
+RIL_46_14,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,19,20,0,,0,0.0,11.83,5.07,1,3,2942
+RIL_46_15,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,19,23,0,,2,1.12,11.97,4.54,1,1,3333
+RIL_46_2,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,2.77,18.61,3.46,0,0,3941
+RIL_46_3,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,1.43,16.93,4.94,0,0,3542
+RIL_46_4,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.14,17.68,3.31,0,0,3574
+RIL_46_5,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.84,18.19,3.57,0,0,3511
+RIL_46_6,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,10.59,22.85,2.94,0,0,4589
+RIL_46_7,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,7.4,20.41,5.73,0,0,3552
+RIL_46_8,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,10.4,22.43,2.3,0,0,4357
+RIL_46_9,RIL_46,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,8.55,20.72,2.56,0,0,4218
+RIL_47_1,RIL_47,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.35,12.11,2.28,0,0,2465
+RIL_47_2,RIL_47,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.19,11.06,3.7,0,0,2408
+RIL_47_3,RIL_47,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.58,11.29,2.55,0,0,2378
+RIL_47_4,RIL_47,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.37,11.78,2.71,0,0,2387
+RIL_47_5,RIL_47,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.18,11.25,2.61,0,0,2310
+RIL_48_1,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.35,17.86,2.91,0,0,4005
+RIL_48_10,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.81,13.64,2.9,0,0,2968
+RIL_48_2,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.48,16.67,3.17,0,0,3773
+RIL_48_3,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.42,21.87,3.01,0,0,4362
+RIL_48_4,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.1,17.12,4.56,0,0,3890
+RIL_48_5,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.27,17.98,3.3,0,0,3954
+RIL_48_6,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.5,15.64,2.65,0,0,3201
+RIL_48_7,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.95,15.2,2.38,0,0,3072
+RIL_48_8,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.42,14.18,2.55,0,0,3043
+RIL_48_9,RIL_48,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,12.64,2.42,0,0,2847
+RIL_49_1,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,185,449,0,,1,2.76,13.61,2.48,1,3,2705
+RIL_49_2,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,285,751,0,,2,8.37,12.53,2.91,0,0,3467
+RIL_49_3,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,173,387,0,,1,1.64,12.3,2.64,1,4,2660
+RIL_49_4,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,216,501,0,,1,2.01,12.83,2.37,0,0,2788
+RIL_49_5,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,219,425,0,,1,2.56,13.06,2.7,0,0,2810
+RIL_5_1,RIL_5,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,6.66,19.06,5.8,0,0,4019
+RIL_5_2,RIL_5,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.55,17.93,3.48,0,0,3680
+RIL_5_3,RIL_5,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.97,17.11,3.9,0,0,3624
+RIL_5_4,RIL_5,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.04,18.09,3.43,0,0,3681
+RIL_5_5,RIL_5,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.94,16.75,4.11,0,0,3600
+RIL_50_1,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.82,19.38,2.54,0,0,3667
+RIL_50_10,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,11.56,2.98,0,0,2732
+RIL_50_11,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,211,658,0,,1,2.66,13.23,2.59,1,2,2956
+RIL_50_12,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,228,594,0,,1,1.34,11.75,3.61,1,17,2817
+RIL_50_13,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,186,477,0,,1,1.17,11.94,2.76,1,11,2641
+RIL_50_14,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,173,515,0,,1,1.49,12.63,2.77,1,11,2750
+RIL_50_15,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,160,408,0,,1,1.0,11.68,3.24,1,12,2718
+RIL_50_2,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,4.89,17.81,2.91,0,0,3644
+RIL_50_3,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,5.56,17.25,3.14,0,0,3611
+RIL_50_4,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,5.03,17.58,2.53,0,0,3376
+RIL_50_5,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,6.94,18.85,2.75,0,0,3540
+RIL_50_6,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.26,16.07,2.93,0,0,3328
+RIL_50_7,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,11.82,3.28,0,0,2996
+RIL_50_8,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.82,16.32,2.94,0,0,3342
+RIL_50_9,RIL_50,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,4.85,16.72,2.95,0,0,3462
+RIL_51_1,RIL_51,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.4,17.17,4.49,0,0,3453
+RIL_51_2,RIL_51,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.0,15.0,3.81,0,0,3411
+RIL_51_3,RIL_51,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.97,19.3,3.76,0,0,3830
+RIL_51_4,RIL_51,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.72,15.09,3.73,0,0,3271
+RIL_51_5,RIL_51,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,12.97,4.67,0,0,3341
+RIL_6_1,RIL_6,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.01,18.24,3.57,0,0,4061
+RIL_6_2,RIL_6,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.5,16.53,4.25,0,0,3895
+RIL_6_3,RIL_6,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.83,16.49,4.68,0,0,3801
+RIL_6_4,RIL_6,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.34,20.05,5.29,0,0,4413
+RIL_6_5,RIL_6,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,3.12,17.4,3.32,0,0,3746
+RIL_7_1,RIL_7,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,6.26,24.73,5.63,0,0,5592
+RIL_7_2,RIL_7,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.8,22.47,5.81,0,0,4868
+RIL_7_3,RIL_7,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,2.29,25.42,4.53,0,0,4740
+RIL_7_4,RIL_7,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,3.12,17.05,6.82,0,0,4106
+RIL_7_5,RIL_7,RIL,neuro,TechnoConcept,100.0,0,0,0,,2,4.04,18.92,7.96,0,0,4804
+RIL_8_1,RIL_8,RIL,neuro,TechnoConcept,100.0,0,0,0,,0,0.0,10.56,2.68,0,0,2529
+RIL_8_2,RIL_8,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.99,11.44,3.05,0,0,2544
+RIL_8_3,RIL_8,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.59,11.31,3.68,0,0,2585
+RIL_8_4,RIL_8,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.77,10.98,3.5,0,0,2462
+RIL_8_5,RIL_8,RIL,neuro,TechnoConcept,100.0,0,0,0,,1,1.62,10.68,2.59,0,0,2427
+RIL_9_1,RIL_9,RIL,neuro,TechnoConcept,100.0,0,0,0,,3,4.61,17.34,6.92,0,0,6366

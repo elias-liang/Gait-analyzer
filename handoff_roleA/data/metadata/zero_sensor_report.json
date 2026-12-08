@@ -1,0 +1,71 @@
+{
+  "root": "C:\\Users\\jxlia\\Projects\\gait_project\\data\\raw\\dataset",
+  "files_scanned": 5424,
+  "hits": [
+    {
+      "path": "C:\\Users\\jxlia\\Projects\\gait_project\\data\\raw\\dataset\\data\\neuro\\RIL\\RIL_12\\RIL_12_1\\RIL_12_1_raw_data_HE.txt",
+      "rows": 3215,
+      "zero_rows": 3215,
+      "intervals": [
+        [
+          0,
+          3214
+        ]
+      ],
+      "trial_id": "RIL_12_1",
+      "sensor": "HE"
+    },
+    {
+      "path": "C:\\Users\\jxlia\\Projects\\gait_project\\data\\raw\\dataset\\data\\neuro\\RIL\\RIL_12\\RIL_12_2\\RIL_12_2_raw_data_HE.txt",
+      "rows": 3705,
+      "zero_rows": 3705,
+      "intervals": [
+        [
+          0,
+          3704
+        ]
+      ],
+      "trial_id": "RIL_12_2",
+      "sensor": "HE"
+    },
+    {
+      "path": "C:\\Users\\jxlia\\Projects\\gait_project\\data\\raw\\dataset\\data\\neuro\\RIL\\RIL_12\\RIL_12_3\\RIL_12_3_raw_data_HE.txt",
+      "rows": 3562,
+      "zero_rows": 3562,
+      "intervals": [
+        [
+          0,
+          3561
+        ]
+      ],
+      "trial_id": "RIL_12_3",
+      "sensor": "HE"
+    },
+    {
+      "path": "C:\\Users\\jxlia\\Projects\\gait_project\\data\\raw\\dataset\\data\\neuro\\RIL\\RIL_12\\RIL_12_4\\RIL_12_4_raw_data_HE.txt",
+      "rows": 3630,
+      "zero_rows": 3630,
+      "intervals": [
+        [
+          0,
+          3629
+        ]
+      ],
+      "trial_id": "RIL_12_4",
+      "sensor": "HE"
+    },
+    {
+      "path": "C:\\Users\\jxlia\\Projects\\gait_project\\data\\raw\\dataset\\data\\neuro\\RIL\\RIL_12\\RIL_12_5\\RIL_12_5_raw_data_HE.txt",
+      "rows": 3304,
+      "zero_rows": 3304,
+      "intervals": [
+        [
+          0,
+          3303
+        ]
+      ],
+      "trial_id": "RIL_12_5",
+      "sensor": "HE"
+    }
+  ]
+}

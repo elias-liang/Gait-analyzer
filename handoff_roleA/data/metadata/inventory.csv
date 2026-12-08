@@ -1,0 +1,1357 @@
+trial_id,subject_id,cohort,group,device,freq,session,trial,pathology,clinical_score_name,clinical_score_value,laterality,clinical_deficit_side,n_left_event_pairs,n_right_event_pairs,uturn_start,uturn_end,n_files,total_bytes
+HS_1_1,HS_1,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,14,1060,1222,7,2316764
+HS_1_2,HS_1,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,14,1129,1301,7,2388275
+HS_1_3,HS_1,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,13,976,1175,7,2148020
+HS_1_4,HS_1,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,14,13,1038,1205,7,2245760
+HS_1_5,HS_1,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,13,981,1133,7,2217296
+HS_10_1,HS_10,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,13,1109,1481,7,2405920
+HS_10_2,HS_10,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,12,12,710,883,7,1705495
+HS_10_3,HS_10,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,12,812,945,7,1860830
+HS_10_4,HS_10,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,12,12,776,926,7,1766855
+HS_10_5,HS_10,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,13,12,763,928,7,1831277
+HS_11_1,HS_11,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1102,1251,7,2395683
+HS_11_2,HS_11,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,14,1117,1250,7,2493823
+HS_11_3,HS_11,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,14,1021,1181,7,2302649
+HS_11_4,HS_11,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,12,14,1043,1170,7,2415258
+HS_11_5,HS_11,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,14,972,1085,7,2162207
+HS_12_1,HS_12,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,14,1259,1504,7,2568724
+HS_12_2,HS_12,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,14,1156,1396,7,2523070
+HS_12_3,HS_12,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,14,1192,1418,7,2600534
+HS_12_4,HS_12,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,14,1254,1454,7,2619703
+HS_12_5,HS_12,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,14,1271,1457,7,2607005
+HS_13_1,HS_13,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1298,1445,7,2787980
+HS_13_2,HS_13,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,14,1169,1373,7,2764573
+HS_13_3,HS_13,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,14,1136,1295,7,2635497
+HS_13_4,HS_13,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,15,1206,1404,7,2865138
+HS_13_5,HS_13,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,15,1266,1415,7,2748141
+HS_14_1,HS_14,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,14,1058,1226,7,2293251
+HS_14_2,HS_14,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,14,1055,1197,7,2292149
+HS_14_3,HS_14,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,14,1010,1155,7,2245259
+HS_14_4,HS_14,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,16,14,984,1108,7,2219720
+HS_15_1,HS_15,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1023,1161,7,2371186
+HS_15_2,HS_15,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,14,1011,1141,7,2291508
+HS_15_3,HS_15,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,14,982,1130,7,2226784
+HS_15_4,HS_15,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,14,14,957,1105,7,2188430
+HS_15_5,HS_15,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,14,982,1112,7,2232020
+HS_16_1,HS_16,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,14,1001,1298,7,2429293
+HS_16_2,HS_16,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,15,1090,1433,7,2571987
+HS_16_3,HS_16,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,14,1317,1525,7,2719329
+HS_16_4,HS_16,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,14,1033,1362,7,2438000
+HS_16_5,HS_16,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,13,1016,1287,7,2401250
+HS_17_1,HS_17,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,13,1094,1286,7,2370488
+HS_17_2,HS_17,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,13,909,1119,7,2125558
+HS_17_3,HS_17,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,14,1246,1467,7,2568194
+HS_17_4,HS_17,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,12,13,1165,1349,7,2430313
+HS_17_5,HS_17,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,12,13,1143,1306,7,2307615
+HS_18_1,HS_18,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1161,1415,7,2673560
+HS_18_2,HS_18,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,14,1099,1358,7,2636333
+HS_18_3,HS_18,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,13,1119,1336,7,2524767
+HS_18_4,HS_18,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,16,16,1174,1403,7,2890590
+HS_18_5,HS_18,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,14,1122,1319,7,2547965
+HS_19_1,HS_19,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,18,18,1199,1357,7,3054746
+HS_19_2,HS_19,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,19,19,1100,1229,7,2924057
+HS_19_3,HS_19,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,20,19,1177,1331,7,3087040
+HS_19_4,HS_19,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,19,19,1065,1181,7,2958351
+HS_19_5,HS_19,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,18,17,980,1123,7,2777693
+HS_2_1,HS_2,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,20,20,1550,1968,7,3438247
+HS_2_2,HS_2,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,19,21,1053,1388,7,2860827
+HS_2_3,HS_2,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,18,20,1466,1840,7,3414428
+HS_20_1,HS_20,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,25,28,1630,2154,7,4473341
+HS_20_2,HS_20,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,26,23,1540,1820,7,3767323
+HS_21_1,HS_21,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,16,15,1114,1326,7,2545379
+HS_21_2,HS_21,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,16,15,1099,1307,7,2484310
+HS_21_3,HS_21,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,15,1083,1281,7,2301622
+HS_21_4,HS_21,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,16,15,1089,1316,7,2499744
+HS_21_5,HS_21,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,16,15,1035,1260,7,2422959
+HS_22_1,HS_22,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,17,16,993,1159,7,2630844
+HS_22_2,HS_22,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,17,17,1027,1190,7,2637844
+HS_22_3,HS_22,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,17,16,958,1091,7,2529743
+HS_22_4,HS_22,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,16,15,892,1062,7,2440470
+HS_23_1,HS_23,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1209,1383,7,2645166
+HS_23_2,HS_23,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,14,1106,1289,7,2471523
+HS_23_3,HS_23,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,14,1079,1223,7,2480867
+HS_23_4,HS_23,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,14,14,1139,1338,7,2559896
+HS_23_5,HS_23,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,15,1036,1257,7,2515675
+HS_23_6,HS_23,HS,healthy,MTw Awinda XSens,100.0,1,6,healthy subject,,,right,,14,14,1149,1315,7,2590780
+HS_24_1,HS_24,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,left,,13,14,1255,1474,7,2761082
+HS_24_2,HS_24,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,left,,13,13,1219,1404,7,2526803
+HS_24_3,HS_24,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,left,,13,13,1179,1381,7,2591072
+HS_24_4,HS_24,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,left,,12,12,687,877,7,1928755
+HS_24_5,HS_24,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,left,,13,14,1237,1456,7,2597267
+HS_25_1,HS_25,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,left,,16,16,1139,1368,7,2650672
+HS_25_2,HS_25,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,left,,15,15,1066,1299,7,2663363
+HS_25_3,HS_25,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,left,,17,16,1121,1332,7,2705483
+HS_25_4,HS_25,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,left,,16,16,1162,1371,7,2637141
+HS_25_5,HS_25,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,left,,16,16,1099,1299,7,2624135
+HS_26_1,HS_26,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,12,13,1284,1582,7,2775147
+HS_27_1,HS_27,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,15,1367,1576,7,2782825
+HS_27_2,HS_27,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,13,1081,1273,7,2335166
+HS_27_3,HS_27,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,13,1182,1345,7,2382124
+HS_27_4,HS_27,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,12,12,1110,1266,7,2239640
+HS_27_5,HS_27,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,12,12,1015,1139,7,2200633
+HS_28_1,HS_28,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,12,947,1079,7,2092150
+HS_28_2,HS_28,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,12,12,1068,1302,7,2255609
+HS_28_3,HS_28,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,12,898,1086,7,1978374
+HS_28_4,HS_28,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,12,859,1032,7,2080571
+HS_29_1,HS_29,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,16,17,1307,1474,7,3140231
+HS_29_2,HS_29,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,15,16,990,1134,7,2693934
+HS_29_3,HS_29,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,15,16,990,1117,7,2689580
+HS_29_4,HS_29,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,15,16,977,1118,7,2693561
+HS_3_1,HS_3,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,left,,17,18,1370,1582,7,3355427
+HS_3_2,HS_3,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,left,,17,17,1153,1360,7,3006212
+HS_3_3,HS_3,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,left,,16,16,990,1160,7,2710615
+HS_3_4,HS_3,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,left,,16,16,980,1127,7,2657604
+HS_3_5,HS_3,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,left,,16,16,1040,1218,7,2758594
+HS_30_1,HS_30,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,14,1148,1287,7,2480159
+HS_30_2,HS_30,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,14,1277,1453,7,2635151
+HS_31_1,HS_31,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,19,19,1387,1542,7,3384546
+HS_31_2,HS_31,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,19,18,1336,1512,7,3360129
+HS_31_3,HS_31,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,19,19,1257,1427,7,3343016
+HS_31_4,HS_31,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,19,19,1259,1422,7,3303035
+HS_31_5,HS_31,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,19,19,1331,1502,7,3541573
+HS_32_1,HS_32,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1163,1471,7,2488412
+HS_32_2,HS_32,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,13,1077,1343,7,2333140
+HS_32_3,HS_32,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,14,1036,1252,7,2266379
+HS_32_4,HS_32,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,14,14,885,1125,7,2179882
+HS_32_5,HS_32,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,13,14,1166,1402,7,2478144
+HS_33_1,HS_33,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,14,15,1033,1197,7,2684728
+HS_33_2,HS_33,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,16,15,973,1145,7,2639472
+HS_33_3,HS_33,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,16,15,975,1114,7,2593401
+HS_33_4,HS_33,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,16,16,1020,1181,7,2675518
+HS_33_5,HS_33,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,16,15,914,1030,7,2457229
+HS_34_1,HS_34,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,14,1080,1299,7,2391443
+HS_34_2,HS_34,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,16,1130,1380,7,2664503
+HS_34_3,HS_34,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,15,1230,1487,7,2704949
+HS_34_4,HS_34,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,15,1163,1397,7,2713475
+HS_34_5,HS_34,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,15,15,1167,1426,7,2707052
+HS_35_1,HS_35,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,15,1149,1348,7,2536724
+HS_35_2,HS_35,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,15,1063,1227,7,2593989
+HS_35_3,HS_35,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,15,1122,1328,7,2519122
+HS_35_4,HS_35,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,14,1136,1391,7,2512051
+HS_35_5,HS_35,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,14,1036,1209,7,2364193
+HS_36_1,HS_36,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,19,16,1226,1590,7,3106217
+HS_36_2,HS_36,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,17,16,1274,1517,7,2992756
+HS_36_3,HS_36,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,19,17,1324,1721,7,3140960
+HS_36_4,HS_36,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,18,18,1254,1662,7,3036262
+HS_36_5,HS_36,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,18,17,1229,1561,7,2936632
+HS_37_1,HS_37,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,876,1074,7,2111686
+HS_37_2,HS_37,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,13,905,1075,7,2078190
+HS_37_3,HS_37,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,13,789,959,7,1874849
+HS_37_4,HS_37,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,13,899,1077,7,2018064
+HS_37_5,HS_37,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,12,13,626,772,7,1736478
+HS_38_1,HS_38,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,13,1069,1255,7,2919324
+HS_38_2,HS_38,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,14,1069,1340,7,2452945
+HS_38_3,HS_38,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,14,1024,1280,7,2400897
+HS_38_4,HS_38,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,14,1140,1331,7,2437117
+HS_38_5,HS_38,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,14,1014,1222,7,2373111
+HS_39_1,HS_39,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,21,22,1704,1996,7,4257886
+HS_39_2,HS_39,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,22,22,1445,1716,7,3874471
+HS_39_3,HS_39,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,22,22,1327,1623,7,3695654
+HS_39_4,HS_39,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,21,21,1358,1670,7,3587353
+HS_39_5,HS_39,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,21,21,1370,1642,7,3620819
+HS_4_1,HS_4,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,22,22,1493,1839,7,4236713
+HS_4_10,HS_4,HS,healthy,TechnoConcept,100.0,2,10,healthy subject,,,right,,21,22,1357,1647,7,3646487
+HS_4_2,HS_4,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,20,21,1481,1771,7,4090263
+HS_4_3,HS_4,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,21,21,1475,1800,7,4103063
+HS_4_4,HS_4,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,21,22,1535,1916,7,4299039
+HS_4_5,HS_4,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,21,21,1633,1997,7,4458067
+HS_4_6,HS_4,HS,healthy,TechnoConcept,100.0,2,6,healthy subject,,,right,,23,22,1408,1685,7,3887056
+HS_4_7,HS_4,HS,healthy,TechnoConcept,100.0,2,7,healthy subject,,,right,,22,23,1349,1606,7,3885243
+HS_4_8,HS_4,HS,healthy,TechnoConcept,100.0,2,8,healthy subject,,,right,,23,22,1364,1645,7,3713767
+HS_4_9,HS_4,HS,healthy,TechnoConcept,100.0,2,9,healthy subject,,,right,,21,20,1289,1498,7,3532408
+HS_40_1,HS_40,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,14,1387,1532,7,2811822
+HS_40_2,HS_40,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,14,1326,1489,7,2768730
+HS_40_3,HS_40,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,14,1227,1390,7,2572971
+HS_40_4,HS_40,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,14,13,1133,1296,7,2361320
+HS_40_5,HS_40,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,12,791,917,7,2075609
+HS_41_1,HS_41,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1121,1264,7,2350246
+HS_41_2,HS_41,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,13,1142,1310,7,2357932
+HS_41_3,HS_41,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,13,1027,1192,7,2247084
+HS_41_4,HS_41,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,13,1047,1195,7,2268973
+HS_41_5,HS_41,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,14,1067,1238,7,2357396
+HS_42_1,HS_42,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,14,1144,1448,7,2631245
+HS_42_2,HS_42,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,14,1585,1843,7,3043308
+HS_42_3,HS_42,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,14,1095,1415,7,2635979
+HS_42_4,HS_42,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,14,14,1146,1455,7,2690420
+HS_42_5,HS_42,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,13,14,1074,1374,7,2633929
+HS_43_1,HS_43,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,13,1077,1265,7,2403368
+HS_43_2,HS_43,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,13,1083,1304,7,2450152
+HS_43_3,HS_43,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,13,1041,1253,7,2438211
+HS_43_4,HS_43,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,13,1057,1301,7,2293784
+HS_43_5,HS_43,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,12,13,1014,1198,7,2180156
+HS_44_1,HS_44,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,18,18,1200,1419,7,3146962
+HS_44_2,HS_44,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,18,18,1173,1401,7,3107306
+HS_44_3,HS_44,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,17,18,1052,1252,7,2836829
+HS_44_4,HS_44,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,17,18,1026,1221,7,2846553
+HS_44_5,HS_44,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,17,18,1061,1287,7,2986043
+HS_45_1,HS_45,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,16,1292,1587,7,2890764
+HS_45_2,HS_45,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,16,17,1205,1473,7,2873220
+HS_46_1,HS_46,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,14,13,933,1094,7,2351968
+HS_46_2,HS_46,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,14,14,756,964,7,2150504
+HS_46_3,HS_46,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,13,14,786,962,7,2158299
+HS_46_4,HS_46,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,13,13,761,952,7,2093754
+HS_47_1,HS_47,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,18,19,1111,1308,7,2941802
+HS_47_2,HS_47,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,18,18,974,1177,7,2661990
+HS_47_3,HS_47,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,18,19,984,1174,7,2684232
+HS_47_4,HS_47,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,19,19,1116,1272,7,2872230
+HS_47_5,HS_47,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,18,18,877,1056,7,2529713
+HS_48_1,HS_48,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,18,18,917,1102,7,2574746
+HS_48_2,HS_48,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,17,17,912,1036,7,2421788
+HS_48_3,HS_48,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,18,17,847,1030,7,2410258
+HS_48_4,HS_48,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,17,18,898,1036,7,2409467
+HS_48_5,HS_48,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,17,17,867,1022,7,2376515
+HS_49_1,HS_49,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,15,1320,1561,7,2808156
+HS_49_2,HS_49,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,14,1286,1636,7,2731214
+HS_49_3,HS_49,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,14,1238,1541,7,2733858
+HS_5_1,HS_5,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,left,,15,15,917,1074,7,2363841
+HS_5_2,HS_5,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,left,,16,15,890,1123,7,2484213
+HS_5_3,HS_5,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,left,,16,15,791,952,7,2239753
+HS_5_4,HS_5,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,left,,15,16,758,950,7,2190370
+HS_50_1,HS_50,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,19,18,1130,1264,7,2943664
+HS_50_2,HS_50,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,19,19,1077,1344,7,3079226
+HS_50_3,HS_50,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,21,20,1361,1610,7,3551225
+HS_50_4,HS_50,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,19,20,1121,1347,7,3103989
+HS_50_5,HS_50,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,18,19,1014,1184,7,2936184
+HS_51_1,HS_51,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,17,18,1102,1410,7,3064783
+HS_51_2,HS_51,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,17,17,1036,1280,7,2870426
+HS_51_3,HS_51,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,18,17,1080,1343,7,2992244
+HS_51_4,HS_51,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,15,16,1045,1295,7,2778380
+HS_52_1,HS_52,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,12,1108,1331,7,2473842
+HS_52_2,HS_52,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,13,1348,1547,7,2897587
+HS_52_3,HS_52,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,12,1160,1343,7,2384279
+HS_52_4,HS_52,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,13,1481,1685,7,2877402
+HS_53_1,HS_53,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,18,18,1505,1784,7,3101076
+HS_53_2,HS_53,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,18,16,1589,1952,7,3149617
+HS_53_3,HS_53,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,16,16,1172,1524,7,2699673
+HS_53_4,HS_53,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,17,17,1284,1600,7,2946269
+HS_53_5,HS_53,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,17,17,1260,1573,7,2913420
+HS_54_1,HS_54,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,10,10,895,1091,7,1892360
+HS_54_2,HS_54,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,9,10,719,934,7,1671677
+HS_54_3,HS_54,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,11,9,780,963,7,1662624
+HS_54_4,HS_54,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,9,10,538,709,7,1391530
+HS_54_5,HS_54,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,9,10,677,859,7,1548471
+HS_55_1,HS_55,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,12,1096,1272,7,2314127
+HS_55_2,HS_55,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,12,1133,1296,7,2309751
+HS_55_3,HS_55,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,12,1067,1221,7,2231765
+HS_55_4,HS_55,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,14,1126,1289,7,2332717
+HS_55_5,HS_55,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,13,13,1106,1266,7,2424988
+HS_56_1,HS_56,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1233,1476,7,2757911
+HS_56_2,HS_56,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,13,1239,1469,7,2798333
+HS_56_3,HS_56,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,14,1411,1596,7,3022677
+HS_56_4,HS_56,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,15,1461,1659,7,3059093
+HS_56_5,HS_56,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,15,15,1264,1448,7,2916065
+HS_57_1,HS_57,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,12,765,939,7,2020293
+HS_57_2,HS_57,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,12,907,1094,7,2015859
+HS_57_3,HS_57,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,12,881,1046,7,2005253
+HS_57_4,HS_57,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,12,899,1076,7,2036607
+HS_57_5,HS_57,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,13,13,936,1137,7,2056822
+HS_58_1,HS_58,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,left,,7,8,1047,1230,7,1899473
+HS_58_2,HS_58,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,left,,8,7,958,1106,7,2087502
+HS_59_1,HS_59,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,17,16,1130,1324,7,2957511
+HS_59_2,HS_59,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,16,15,995,1187,7,2685637
+HS_59_3,HS_59,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,16,16,1070,1247,7,2813998
+HS_59_4,HS_59,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,16,16,978,1142,7,2682728
+HS_59_5,HS_59,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,16,16,1032,1190,7,2814338
+HS_6_1,HS_6,HS,healthy,MTw Awinda XSens,100.0,2,1,healthy subject,,,right,,14,14,1193,1408,7,2482559
+HS_6_10,HS_6,HS,healthy,MTw Awinda XSens,100.0,4,10,healthy subject,,,right,,15,14,1136,1369,7,2631129
+HS_6_11,HS_6,HS,healthy,MTw Awinda XSens,100.0,4,11,healthy subject,,,right,,15,14,1096,1330,7,2488429
+HS_6_12,HS_6,HS,healthy,MTw Awinda XSens,100.0,4,12,healthy subject,,,right,,15,14,1123,1336,7,2546820
+HS_6_13,HS_6,HS,healthy,MTw Awinda XSens,100.0,4,13,healthy subject,,,right,,15,14,1061,1271,7,2520966
+HS_6_14,HS_6,HS,healthy,MTw Awinda XSens,100.0,4,14,healthy subject,,,right,,15,14,1132,1339,7,2540798
+HS_6_15,HS_6,HS,healthy,MTw Awinda XSens,100.0,5,15,healthy subject,,,right,,15,14,1362,1583,7,2706737
+HS_6_16,HS_6,HS,healthy,MTw Awinda XSens,100.0,5,16,healthy subject,,,right,,15,14,1082,1329,7,2592890
+HS_6_17,HS_6,HS,healthy,MTw Awinda XSens,100.0,5,17,healthy subject,,,right,,14,14,1020,1274,7,2443595
+HS_6_18,HS_6,HS,healthy,MTw Awinda XSens,100.0,5,18,healthy subject,,,right,,15,14,1114,1333,7,2577767
+HS_6_19,HS_6,HS,healthy,MTw Awinda XSens,100.0,5,19,healthy subject,,,right,,15,14,1172,1416,7,2600870
+HS_6_2,HS_6,HS,healthy,MTw Awinda XSens,100.0,2,2,healthy subject,,,right,,14,13,1154,1416,7,2552106
+HS_6_20,HS_6,HS,healthy,MTw Awinda XSens,100.0,6,20,healthy subject,,,right,,15,15,1049,1316,7,2591463
+HS_6_21,HS_6,HS,healthy,MTw Awinda XSens,100.0,6,21,healthy subject,,,right,,16,16,1152,1416,7,2671885
+HS_6_22,HS_6,HS,healthy,MTw Awinda XSens,100.0,6,22,healthy subject,,,right,,17,16,1262,1527,7,2913738
+HS_6_23,HS_6,HS,healthy,MTw Awinda XSens,100.0,6,23,healthy subject,,,right,,16,16,1226,1503,7,2834074
+HS_6_24,HS_6,HS,healthy,MTw Awinda XSens,100.0,6,24,healthy subject,,,right,,16,16,1378,1652,7,2931549
+HS_6_25,HS_6,HS,healthy,TechnoConcept,100.0,1,25,healthy subject,,,right,,15,16,1524,1769,7,3722152
+HS_6_26,HS_6,HS,healthy,TechnoConcept,100.0,1,26,healthy subject,,,right,,16,17,1673,1918,7,4135321
+HS_6_27,HS_6,HS,healthy,TechnoConcept,100.0,1,27,healthy subject,,,right,,16,17,1615,1873,7,3924445
+HS_6_28,HS_6,HS,healthy,TechnoConcept,100.0,1,28,healthy subject,,,right,,18,17,1759,2038,7,4241816
+HS_6_29,HS_6,HS,healthy,TechnoConcept,100.0,1,29,healthy subject,,,right,,17,18,1564,1821,7,4011689
+HS_6_3,HS_6,HS,healthy,MTw Awinda XSens,100.0,2,3,healthy subject,,,right,,15,14,1414,1641,7,2922386
+HS_6_4,HS_6,HS,healthy,MTw Awinda XSens,100.0,2,4,healthy subject,,,right,,14,14,1153,1388,7,2473809
+HS_6_5,HS_6,HS,healthy,MTw Awinda XSens,100.0,3,5,healthy subject,,,right,,15,14,1110,1344,7,2415148
+HS_6_6,HS_6,HS,healthy,MTw Awinda XSens,100.0,3,6,healthy subject,,,right,,15,14,1206,1452,7,2540992
+HS_6_7,HS_6,HS,healthy,MTw Awinda XSens,100.0,3,7,healthy subject,,,right,,15,14,1127,1364,7,2544208
+HS_6_8,HS_6,HS,healthy,MTw Awinda XSens,100.0,3,8,healthy subject,,,right,,15,14,1317,1583,7,2783175
+HS_6_9,HS_6,HS,healthy,MTw Awinda XSens,100.0,3,9,healthy subject,,,right,,15,14,1100,1354,7,2563130
+HS_60_1,HS_60,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,16,15,1173,1430,7,2737426
+HS_60_2,HS_60,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,18,18,1274,1536,7,3036916
+HS_60_3,HS_60,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,16,1190,1458,7,2730118
+HS_60_4,HS_60,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,16,16,1227,1467,7,2845789
+HS_60_5,HS_60,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,17,16,1314,1552,7,2967638
+HS_61_1,HS_61,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,16,1456,1578,7,2947673
+HS_61_2,HS_61,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,14,16,1205,1314,7,2655126
+HS_61_3,HS_61,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,16,1223,1332,7,2759379
+HS_61_4,HS_61,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,15,1252,1371,7,2673081
+HS_61_5,HS_61,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,16,1166,1287,7,2588239
+HS_62_1,HS_62,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,16,16,1217,1402,7,2617911
+HS_62_2,HS_62,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,15,1061,1252,7,2418247
+HS_62_3,HS_62,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,17,17,1154,1348,7,2537320
+HS_62_4,HS_62,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,16,16,1123,1283,7,2460299
+HS_62_5,HS_62,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,15,15,1036,1222,7,2384110
+HS_63_1,HS_63,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,15,1316,1481,7,2833513
+HS_63_2,HS_63,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,16,1362,1549,7,3035462
+HS_63_3,HS_63,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,15,1332,1582,7,2968626
+HS_63_4,HS_63,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,15,1348,1580,7,2921386
+HS_63_5,HS_63,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,15,16,1410,1645,7,3057913
+HS_64_1,HS_64,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,15,15,1253,1401,7,3075083
+HS_64_2,HS_64,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,15,15,1260,1369,7,3046149
+HS_64_3,HS_64,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,16,15,1333,1505,7,3294669
+HS_64_4,HS_64,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,15,16,1366,1501,7,3204376
+HS_64_5,HS_64,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,15,15,1219,1348,7,3150849
+HS_65_1,HS_65,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,11,12,1230,1510,7,2483722
+HS_65_2,HS_65,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,11,12,1210,1506,7,2755071
+HS_66_1,HS_66,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,16,16,1113,1271,7,2571770
+HS_66_2,HS_66,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,16,16,1093,1242,7,2571857
+HS_66_3,HS_66,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,16,16,1178,1335,7,2676927
+HS_66_4,HS_66,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,16,17,1150,1291,7,2635744
+HS_66_5,HS_66,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,16,16,1181,1343,7,2630772
+HS_67_1,HS_67,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1014,1188,7,2508134
+HS_67_2,HS_67,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,14,1008,1208,7,2473082
+HS_67_3,HS_67,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,14,1041,1224,7,2397506
+HS_67_4,HS_67,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,15,14,1013,1216,7,2502612
+HS_67_5,HS_67,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,15,14,1028,1238,7,2395919
+HS_68_1,HS_68,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,16,16,1189,1418,7,2823722
+HS_68_2,HS_68,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,17,16,883,1153,7,2501467
+HS_68_3,HS_68,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,17,16,862,1135,7,2451686
+HS_68_4,HS_68,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,16,16,905,1119,7,2479162
+HS_69_1,HS_69,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,17,1129,1331,7,2723782
+HS_69_2,HS_69,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,15,16,1014,1184,7,2446753
+HS_69_3,HS_69,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,15,16,1077,1264,7,2452687
+HS_69_4,HS_69,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,16,16,1146,1311,7,2522573
+HS_69_5,HS_69,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,15,16,1061,1216,7,2559267
+HS_7_1,HS_7,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,14,14,1386,1639,7,2941832
+HS_7_2,HS_7,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,13,1307,1551,7,2906154
+HS_7_3,HS_7,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,14,13,1402,1670,7,3072587
+HS_7_4,HS_7,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,14,13,1397,1646,7,3012428
+HS_7_5,HS_7,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,14,14,1361,1598,7,3056274
+HS_70_1,HS_70,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,15,15,1086,1303,7,2513151
+HS_70_2,HS_70,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,16,15,1401,1591,7,2866429
+HS_70_3,HS_70,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,16,15,1255,1421,7,2686897
+HS_70_4,HS_70,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,14,14,1238,1414,7,2627309
+HS_70_5,HS_70,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,15,14,1217,1400,7,2700985
+HS_71_1,HS_71,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,12,12,1214,1441,7,2522638
+HS_71_2,HS_71,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,12,1236,1475,7,2670286
+HS_72_1,HS_72,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,13,13,1020,1197,7,2307839
+HS_72_2,HS_72,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,12,1047,1191,7,2297185
+HS_72_3,HS_72,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,12,1072,1217,7,2342420
+HS_72_4,HS_72,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,12,1131,1291,7,2370840
+HS_72_5,HS_72,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,13,13,1075,1228,7,2301658
+HS_73_1,HS_73,HS,healthy,TechnoConcept,100.0,1,1,healthy subject,,,right,,14,13,983,1141,7,2467850
+HS_73_2,HS_73,HS,healthy,TechnoConcept,100.0,1,2,healthy subject,,,right,,15,14,794,921,7,2221319
+HS_73_3,HS_73,HS,healthy,TechnoConcept,100.0,1,3,healthy subject,,,right,,15,13,810,990,7,2307823
+HS_73_4,HS_73,HS,healthy,TechnoConcept,100.0,1,4,healthy subject,,,right,,14,13,760,881,7,2160792
+HS_73_5,HS_73,HS,healthy,TechnoConcept,100.0,1,5,healthy subject,,,right,,14,14,775,948,7,2299884
+HS_8_1,HS_8,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,12,12,1054,1260,7,2592013
+HS_8_2,HS_8,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,12,11,908,1087,7,2188866
+HS_8_3,HS_8,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,12,12,947,1171,7,2259093
+HS_8_4,HS_8,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,12,1003,1222,7,2285254
+HS_8_5,HS_8,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,13,12,918,1116,7,2158663
+HS_9_1,HS_9,HS,healthy,MTw Awinda XSens,100.0,1,1,healthy subject,,,right,,12,13,1052,1294,7,2349722
+HS_9_2,HS_9,HS,healthy,MTw Awinda XSens,100.0,1,2,healthy subject,,,right,,13,13,978,1228,7,2250579
+HS_9_3,HS_9,HS,healthy,MTw Awinda XSens,100.0,1,3,healthy subject,,,right,,13,13,1006,1238,7,2332493
+HS_9_4,HS_9,HS,healthy,MTw Awinda XSens,100.0,1,4,healthy subject,,,right,,13,13,974,1162,7,2229801
+HS_9_5,HS_9,HS,healthy,MTw Awinda XSens,100.0,1,5,healthy subject,,,right,,13,13,948,1136,7,2209553
+ACL_1_1,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),34.0,left,right,15,17,1528,1893,7,3428684
+ACL_1_2,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),34.0,left,right,14,14,1627,1873,7,3405207
+ACL_1_3,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,1,3,anterior cruciate ligament injury,IKDC (/100),34.0,left,right,13,14,1417,1677,7,3014647
+ACL_1_4,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,2,4,anterior cruciate ligament injury,IKDC (/100),72.0,left,right,14,15,1494,1726,7,3071360
+ACL_1_5,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,2,5,anterior cruciate ligament injury,IKDC (/100),72.0,left,right,15,15,1512,1781,7,3216696
+ACL_1_6,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,2,6,anterior cruciate ligament injury,IKDC (/100),72.0,left,right,14,14,1542,1741,7,3118951
+ACL_1_7,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,2,7,anterior cruciate ligament injury,IKDC (/100),72.0,left,right,14,14,1545,1766,7,3125796
+ACL_1_8,ACL_1,ACL,ortho,MTw Awinda XSens,100.0,2,8,anterior cruciate ligament injury,IKDC (/100),72.0,left,right,15,15,1541,1743,7,3198605
+ACL_10_1,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),59.0,right,right,12,14,1167,1430,7,2540305
+ACL_10_2,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),59.0,right,right,13,14,1202,1442,7,2571175
+ACL_10_3,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,1,3,anterior cruciate ligament injury,IKDC (/100),59.0,right,right,13,13,1150,1414,7,2502792
+ACL_10_4,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,1,4,anterior cruciate ligament injury,IKDC (/100),59.0,right,right,13,14,1176,1421,7,2562281
+ACL_10_5,ACL_10,ACL,ortho,MTw Awinda XSens,100.0,1,5,anterior cruciate ligament injury,IKDC (/100),59.0,right,right,13,13,1178,1420,7,2500266
+ACL_11_1,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),83.0,right,right,12,12,1188,1389,7,2522851
+ACL_11_2,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),83.0,right,right,13,12,1240,1465,7,2683022
+ACL_11_3,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,2,3,anterior cruciate ligament injury,IKDC (/100),92.0,right,right,12,13,1248,1508,7,2579481
+ACL_11_4,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,2,4,anterior cruciate ligament injury,IKDC (/100),92.0,right,right,13,12,1291,1512,7,2642970
+ACL_11_5,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,2,5,anterior cruciate ligament injury,IKDC (/100),92.0,right,right,13,12,1304,1513,7,2626631
+ACL_11_6,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,2,6,anterior cruciate ligament injury,IKDC (/100),92.0,right,right,13,12,1245,1470,7,2587306
+ACL_11_7,ACL_11,ACL,ortho,MTw Awinda XSens,100.0,2,7,anterior cruciate ligament injury,IKDC (/100),92.0,right,right,12,13,1317,1567,7,2677237
+ACL_2_1,ACL_2,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),57.0,right,right,15,16,1335,1506,7,2829037
+ACL_2_2,ACL_2,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),57.0,right,right,16,14,1309,1460,7,2802569
+ACL_3_1,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),81.0,right,left,13,14,1161,1316,7,2360984
+ACL_3_2,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),81.0,right,left,15,15,1230,1440,7,2481673
+ACL_3_3,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,1,3,anterior cruciate ligament injury,IKDC (/100),81.0,right,left,15,15,1214,1360,7,2400155
+ACL_3_4,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,1,4,anterior cruciate ligament injury,IKDC (/100),81.0,right,left,14,14,1144,1356,7,2381947
+ACL_3_5,ACL_3,ACL,ortho,MTw Awinda XSens,100.0,1,5,anterior cruciate ligament injury,IKDC (/100),81.0,right,left,15,13,1091,1316,7,2328333
+ACL_4_1,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),44.0,right,right,15,16,1404,1573,7,3087468
+ACL_4_2,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),44.0,right,right,15,17,1286,1537,7,2984108
+ACL_4_3,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,1,3,anterior cruciate ligament injury,IKDC (/100),44.0,right,right,13,12,1091,1314,7,2246613
+ACL_4_4,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,1,4,anterior cruciate ligament injury,IKDC (/100),44.0,right,right,14,13,1103,1279,7,2222696
+ACL_4_5,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,2,5,anterior cruciate ligament injury,IKDC (/100),88.0,right,right,13,12,1078,1316,7,2251729
+ACL_4_6,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,2,6,anterior cruciate ligament injury,IKDC (/100),88.0,right,right,13,12,1096,1285,7,2254031
+ACL_4_7,ACL_4,ACL,ortho,MTw Awinda XSens,100.0,2,7,anterior cruciate ligament injury,IKDC (/100),88.0,right,right,13,12,1118,1262,7,2291917
+ACL_5_1,ACL_5,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),100.0,right,right,15,15,1645,1953,7,3586250
+ACL_5_2,ACL_5,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),100.0,right,right,15,14,1269,1522,7,2882482
+ACL_6_1,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),30.0,right,left,21,20,1875,2265,7,4388569
+ACL_6_2,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),30.0,right,left,21,21,1978,2313,7,4538149
+ACL_6_3,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,2,3,anterior cruciate ligament injury,IKDC (/100),40.0,right,left,15,15,1203,1434,7,2661614
+ACL_6_4,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,2,4,anterior cruciate ligament injury,IKDC (/100),40.0,right,left,15,15,1320,1562,7,2774041
+ACL_6_5,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,2,5,anterior cruciate ligament injury,IKDC (/100),40.0,right,left,15,14,1217,1408,7,2591102
+ACL_6_6,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,2,6,anterior cruciate ligament injury,IKDC (/100),40.0,right,left,15,15,1323,1544,7,2749917
+ACL_6_7,ACL_6,ACL,ortho,MTw Awinda XSens,100.0,2,7,anterior cruciate ligament injury,IKDC (/100),40.0,right,left,15,15,1359,1562,7,2803911
+ACL_7_1,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),100.0,right,right,12,12,1019,1219,7,2169888
+ACL_7_2,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),100.0,right,right,13,13,1014,1236,7,2148398
+ACL_7_3,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,1,3,anterior cruciate ligament injury,IKDC (/100),100.0,right,right,13,13,1018,1263,7,2204699
+ACL_7_4,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,1,4,anterior cruciate ligament injury,IKDC (/100),100.0,right,right,13,14,1045,1281,7,2250915
+ACL_7_5,ACL_7,ACL,ortho,MTw Awinda XSens,100.0,1,5,anterior cruciate ligament injury,IKDC (/100),100.0,right,right,13,14,1035,1268,7,2213871
+ACL_8_1,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),79.0,left,left,12,11,922,1067,7,1926553
+ACL_8_2,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),79.0,left,left,10,10,813,977,7,1755776
+ACL_8_3,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,1,3,anterior cruciate ligament injury,IKDC (/100),79.0,left,left,11,12,782,966,7,1858235
+ACL_8_4,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,1,4,anterior cruciate ligament injury,IKDC (/100),79.0,left,left,12,11,911,1097,7,1992604
+ACL_8_5,ACL_8,ACL,ortho,MTw Awinda XSens,100.0,1,5,anterior cruciate ligament injury,IKDC (/100),79.0,left,left,11,11,931,1090,7,1953983
+ACL_9_1,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,1,1,anterior cruciate ligament injury,IKDC (/100),30.0,right,left,17,17,2069,2512,7,4443746
+ACL_9_2,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,1,2,anterior cruciate ligament injury,IKDC (/100),30.0,right,left,17,17,1889,2303,7,4113133
+ACL_9_3,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,2,3,anterior cruciate ligament injury,IKDC (/100),84.0,right,left,13,12,1247,1498,7,2625469
+ACL_9_4,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,2,4,anterior cruciate ligament injury,IKDC (/100),84.0,right,left,13,12,1111,1332,7,2443861
+ACL_9_5,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,2,5,anterior cruciate ligament injury,IKDC (/100),84.0,right,left,13,12,1194,1415,7,2548104
+ACL_9_6,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,2,6,anterior cruciate ligament injury,IKDC (/100),84.0,right,left,13,12,1211,1407,7,2557211
+ACL_9_7,ACL_9,ACL,ortho,MTw Awinda XSens,100.0,2,7,anterior cruciate ligament injury,IKDC (/100),84.0,right,left,13,12,1248,1477,7,2575613
+HOA_1_1,HOA_1,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),77.0,right,right,19,17,1324,1899,7,3167010
+HOA_10_1,HOA_10,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),69.0,right,right,13,13,1290,1540,7,2856072
+HOA_10_2,HOA_10,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),69.0,right,right,13,12,1207,1497,7,2806738
+HOA_11_1,HOA_11,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),93.0,right,right,14,12,1317,1497,7,2728410
+HOA_11_2,HOA_11,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),93.0,right,right,14,12,1250,1418,7,2610690
+HOA_12_1,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),92.0,right,left,12,12,1189,1409,7,2538311
+HOA_12_2,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),92.0,right,left,12,12,1212,1410,7,2556667
+HOA_12_3,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,2,3,hip osteoarthritis,WOMAC (/100),100.0,right,left,11,11,1005,1213,7,2181515
+HOA_12_4,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,2,4,hip osteoarthritis,WOMAC (/100),100.0,right,left,11,11,1030,1196,7,2136600
+HOA_12_5,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,2,5,hip osteoarthritis,WOMAC (/100),100.0,right,left,11,10,1066,1220,7,2147955
+HOA_12_6,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,2,6,hip osteoarthritis,WOMAC (/100),100.0,right,left,10,10,1045,1202,7,2149617
+HOA_12_7,HOA_12,HOA,ortho,MTw Awinda XSens,100.0,2,7,hip osteoarthritis,WOMAC (/100),100.0,right,left,10,11,1096,1269,7,2194487
+HOA_13_1,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),55.0,right,left,28,29,2439,2704,7,5184393
+HOA_13_2,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),55.0,right,left,23,24,1955,2205,7,4006054
+HOA_13_3,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,2,3,hip osteoarthritis,WOMAC (/100),85.0,right,left,20,19,1589,1803,7,3362629
+HOA_13_4,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,2,4,hip osteoarthritis,WOMAC (/100),85.0,right,left,18,18,1364,1545,7,2925951
+HOA_13_5,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,3,5,hip osteoarthritis,WOMAC (/100),64.0,right,left,19,19,1414,1629,7,2896855
+HOA_13_6,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,3,6,hip osteoarthritis,WOMAC (/100),64.0,right,left,19,19,1325,1563,7,2889424
+HOA_13_7,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,3,7,hip osteoarthritis,WOMAC (/100),64.0,right,left,18,19,1309,1545,7,2895010
+HOA_13_8,HOA_13,HOA,ortho,MTw Awinda XSens,100.0,3,8,hip osteoarthritis,WOMAC (/100),64.0,right,left,18,17,1254,1452,7,2665907
+HOA_14_1,HOA_14,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),51.0,right,left,28,25,1901,2314,7,4717248
+HOA_14_2,HOA_14,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),51.0,right,left,47,47,4238,4890,7,9819274
+HOA_14_3,HOA_14,HOA,ortho,MTw Awinda XSens,100.0,2,3,hip osteoarthritis,WOMAC (/100),51.0,right,left,26,26,1848,2134,7,3802523
+HOA_14_4,HOA_14,HOA,ortho,MTw Awinda XSens,100.0,2,4,hip osteoarthritis,WOMAC (/100),51.0,right,left,27,26,1794,2281,7,4650092
+HOA_15_1,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),32.0,right,right,22,24,1703,2348,7,4321790
+HOA_15_10,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,3,10,hip osteoarthritis,WOMAC (/100),88.0,right,right,16,19,1513,1782,7,3200083
+HOA_15_2,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),32.0,right,right,22,24,1615,2125,7,3840375
+HOA_15_3,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,2,3,hip osteoarthritis,WOMAC (/100),80.0,right,right,22,22,1796,2087,7,3982355
+HOA_15_4,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,2,4,hip osteoarthritis,WOMAC (/100),80.0,right,right,20,21,1697,2122,7,3878260
+HOA_15_5,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,2,5,hip osteoarthritis,WOMAC (/100),80.0,right,right,21,22,1548,1883,7,3818711
+HOA_15_6,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,3,6,hip osteoarthritis,WOMAC (/100),88.0,right,right,17,20,1460,1812,7,3191670
+HOA_15_7,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,3,7,hip osteoarthritis,WOMAC (/100),88.0,right,right,19,19,1494,1760,7,3240210
+HOA_15_8,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,3,8,hip osteoarthritis,WOMAC (/100),88.0,right,right,18,18,1472,1691,7,3111613
+HOA_15_9,HOA_15,HOA,ortho,MTw Awinda XSens,100.0,3,9,hip osteoarthritis,WOMAC (/100),88.0,right,right,17,17,1484,1790,7,3070503
+HOA_2_1,HOA_2,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),58.0,right,right,15,15,1520,1808,7,3069966
+HOA_2_2,HOA_2,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),58.0,right,right,15,15,1430,1705,7,3084855
+HOA_3_1,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),53.0,right,right,22,23,1537,2000,7,3501072
+HOA_3_2,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),53.0,right,right,22,23,1645,1985,7,3532054
+HOA_3_3,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,2,3,hip osteoarthritis,WOMAC (/100),53.0,right,right,24,24,1568,1937,7,3710007
+HOA_3_4,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,2,4,hip osteoarthritis,WOMAC (/100),53.0,right,right,21,22,1516,1846,7,3321124
+HOA_3_5,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,2,5,hip osteoarthritis,WOMAC (/100),53.0,right,right,21,20,1532,1909,7,3355861
+HOA_3_6,HOA_3,HOA,ortho,MTw Awinda XSens,100.0,2,6,hip osteoarthritis,WOMAC (/100),53.0,right,right,22,20,1542,1855,7,3625873
+HOA_4_1,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),93.0,right,right,15,14,1438,1680,7,3048514
+HOA_4_2,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),93.0,right,right,16,14,1418,1716,7,3011687
+HOA_4_3,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,1,3,hip osteoarthritis,WOMAC (/100),93.0,right,right,15,14,1354,1707,7,3167403
+HOA_4_4,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,1,4,hip osteoarthritis,WOMAC (/100),93.0,right,right,14,14,1284,1512,7,2764833
+HOA_4_5,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,1,5,hip osteoarthritis,WOMAC (/100),93.0,right,right,14,15,1343,1573,7,2909029
+HOA_4_6,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,1,6,hip osteoarthritis,WOMAC (/100),93.0,right,right,15,15,1287,1516,7,2762807
+HOA_4_7,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,1,7,hip osteoarthritis,WOMAC (/100),93.0,right,right,15,16,1153,1433,7,2708390
+HOA_4_8,HOA_4,HOA,ortho,MTw Awinda XSens,100.0,1,8,hip osteoarthritis,WOMAC (/100),93.0,right,right,15,16,1070,1336,7,2652206
+HOA_5_1,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),97.0,right,right,12,12,1301,1575,7,2818288
+HOA_5_2,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),97.0,right,right,11,12,1267,1522,7,2762299
+HOA_5_3,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,1,3,hip osteoarthritis,WOMAC (/100),97.0,right,right,11,12,1301,1566,7,2833245
+HOA_5_4,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,2,4,hip osteoarthritis,WOMAC (/100),72.0,right,right,16,17,1445,1711,7,3170298
+HOA_5_5,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,2,5,hip osteoarthritis,WOMAC (/100),72.0,right,right,16,16,1547,1813,7,3228392
+HOA_5_6,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,2,6,hip osteoarthritis,WOMAC (/100),72.0,right,right,17,17,1568,1824,7,3313971
+HOA_5_7,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,2,7,hip osteoarthritis,WOMAC (/100),72.0,right,right,16,17,1445,1711,7,3170298
+HOA_5_8,HOA_5,HOA,ortho,MTw Awinda XSens,100.0,2,8,hip osteoarthritis,WOMAC (/100),72.0,right,right,16,16,1426,1645,7,3173214
+HOA_6_1,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),46.0,right,left,9,9,1148,1320,7,2378057
+HOA_6_2,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),46.0,right,left,9,9,1198,1374,7,2451994
+HOA_6_3,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,2,3,hip osteoarthritis,WOMAC (/100),69.0,right,left,14,14,1248,1458,7,2654724
+HOA_6_4,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,2,4,hip osteoarthritis,WOMAC (/100),69.0,right,left,13,12,1301,1537,7,2704614
+HOA_6_5,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,2,5,hip osteoarthritis,WOMAC (/100),69.0,right,left,14,12,1278,1496,7,2722584
+HOA_6_6,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,2,6,hip osteoarthritis,WOMAC (/100),69.0,right,left,14,12,1165,1397,7,2688767
+HOA_6_7,HOA_6,HOA,ortho,MTw Awinda XSens,100.0,2,7,hip osteoarthritis,WOMAC (/100),69.0,right,left,13,12,1236,1442,7,2705303
+HOA_7_1,HOA_7,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),25.0,right,right,51,54,4816,5491,7,11417782
+HOA_7_2,HOA_7,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),25.0,right,right,72,73,4910,6143,7,12905996
+HOA_8_1,HOA_8,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),97.0,right,right,12,13,1329,1566,7,2717525
+HOA_8_2,HOA_8,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),97.0,right,right,12,13,1246,1498,7,2773486
+HOA_9_1,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,1,1,hip osteoarthritis,WOMAC (/100),72.0,right,left,20,19,1541,1888,7,3414198
+HOA_9_2,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,1,2,hip osteoarthritis,WOMAC (/100),72.0,right,left,20,19,1417,1793,7,3257560
+HOA_9_3,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,1,3,hip osteoarthritis,WOMAC (/100),72.0,right,left,20,19,1514,1882,7,3352479
+HOA_9_4,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,1,4,hip osteoarthritis,WOMAC (/100),72.0,right,left,19,19,1528,1817,7,3235211
+HOA_9_5,HOA_9,HOA,ortho,MTw Awinda XSens,100.0,1,5,hip osteoarthritis,WOMAC (/100),72.0,right,left,19,18,1444,1758,7,3151102
+KOA_1_1,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),39.0,right,left,22,21,2039,2320,7,4109775
+KOA_1_2,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),39.0,right,left,21,20,1831,2195,7,4020406
+KOA_1_3,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,1,3,knee osteoarthritis,WOMAC (/100),39.0,right,left,21,21,1788,2126,7,3921116
+KOA_1_4,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,1,4,knee osteoarthritis,WOMAC (/100),39.0,right,left,20,21,1735,2054,7,3891550
+KOA_1_5,KOA_1,KOA,ortho,MTw Awinda XSens,100.0,1,5,knee osteoarthritis,WOMAC (/100),39.0,right,left,20,20,1598,1840,7,3694694
+KOA_10_1,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),77.0,right,right,14,14,1150,1360,7,2553092
+KOA_10_2,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),77.0,right,right,14,13,1222,1387,7,2759468
+KOA_10_3,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,2,3,knee osteoarthritis,WOMAC (/100),82.0,right,right,16,15,1272,1462,7,2823870
+KOA_10_4,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,2,4,knee osteoarthritis,WOMAC (/100),82.0,right,right,14,13,1186,1363,7,2655791
+KOA_10_5,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,2,5,knee osteoarthritis,WOMAC (/100),82.0,right,right,15,14,1188,1424,7,2786778
+KOA_10_6,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,2,6,knee osteoarthritis,WOMAC (/100),82.0,right,right,15,14,1205,1382,7,2664872
+KOA_10_7,KOA_10,KOA,ortho,MTw Awinda XSens,100.0,2,7,knee osteoarthritis,WOMAC (/100),82.0,right,right,14,13,1128,1325,7,2646390
+KOA_11_1,KOA_11,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),47.0,right,right,15,14,1254,1887,7,3139875
+KOA_11_2,KOA_11,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),47.0,right,right,15,14,1391,1855,7,3282498
+KOA_12_1,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),35.0,right,left,21,21,1680,2093,7,3758315
+KOA_12_2,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),35.0,right,left,21,21,1723,2053,7,3920805
+KOA_12_3,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,1,3,knee osteoarthritis,WOMAC (/100),35.0,right,left,21,20,1615,2030,7,3779614
+KOA_12_4,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,1,4,knee osteoarthritis,WOMAC (/100),35.0,right,left,21,21,1660,2095,7,3831464
+KOA_12_5,KOA_12,KOA,ortho,MTw Awinda XSens,100.0,1,5,knee osteoarthritis,WOMAC (/100),35.0,right,left,20,20,1572,2022,7,3613712
+KOA_13_1,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),53.0,left,left,17,17,1546,1803,7,3452908
+KOA_13_2,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),53.0,left,left,17,17,1519,1755,7,3483550
+KOA_13_3,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,2,3,knee osteoarthritis,WOMAC (/100),69.0,left,left,17,17,1448,1655,7,2932666
+KOA_13_4,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,2,4,knee osteoarthritis,WOMAC (/100),69.0,left,left,16,15,1396,1616,7,2848552
+KOA_13_5,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,2,5,knee osteoarthritis,WOMAC (/100),69.0,left,left,17,16,1426,1668,7,2922033
+KOA_13_6,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,2,6,knee osteoarthritis,WOMAC (/100),69.0,left,left,16,16,1446,1627,7,2892610
+KOA_13_7,KOA_13,KOA,ortho,MTw Awinda XSens,100.0,2,7,knee osteoarthritis,WOMAC (/100),69.0,left,left,16,15,1486,1705,7,3016023
+KOA_14_1,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),53.0,right,left,15,14,1270,1469,7,2783281
+KOA_14_2,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),53.0,right,left,15,14,1304,1531,7,2811559
+KOA_14_3,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,2,3,knee osteoarthritis,WOMAC (/100),58.0,right,left,16,16,1395,1613,7,2989001
+KOA_14_4,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,2,4,knee osteoarthritis,WOMAC (/100),58.0,right,left,15,14,1430,1608,7,2841739
+KOA_14_5,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,2,5,knee osteoarthritis,WOMAC (/100),58.0,right,left,16,15,1234,1502,7,2697445
+KOA_14_6,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,2,6,knee osteoarthritis,WOMAC (/100),58.0,right,left,16,16,1292,1564,7,2811468
+KOA_14_7,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,2,7,knee osteoarthritis,WOMAC (/100),58.0,right,left,16,16,1372,1645,7,3060019
+KOA_14_8,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,2,8,knee osteoarthritis,WOMAC (/100),58.0,right,left,18,17,1299,1617,7,2947743
+KOA_14_9,KOA_14,KOA,ortho,MTw Awinda XSens,100.0,2,9,knee osteoarthritis,WOMAC (/100),58.0,right,left,17,17,1356,1632,7,2988256
+KOA_15_1,KOA_15,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),98.0,right,left,16,15,1372,1662,7,2896287
+KOA_15_2,KOA_15,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),98.0,right,left,15,16,1497,1804,7,3419131
+KOA_16_1,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),53.0,right,right,16,16,1181,2339,7,3315874
+KOA_16_2,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),53.0,right,right,16,16,1212,1402,7,2933446
+KOA_16_3,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,1,3,knee osteoarthritis,WOMAC (/100),53.0,right,right,15,16,1101,1451,7,2723818
+KOA_16_4,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,1,4,knee osteoarthritis,WOMAC (/100),53.0,right,right,16,16,1206,1479,7,2840614
+KOA_16_5,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,1,5,knee osteoarthritis,WOMAC (/100),53.0,right,right,16,15,1219,1430,7,2783029
+KOA_16_6,KOA_16,KOA,ortho,MTw Awinda XSens,100.0,1,6,knee osteoarthritis,WOMAC (/100),53.0,right,right,16,14,716,976,7,2367815
+KOA_17_1,KOA_17,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),30.0,right,right,18,17,1472,1831,7,3403925
+KOA_17_2,KOA_17,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),30.0,right,right,17,17,1547,1748,7,3451847
+KOA_17_3,KOA_17,KOA,ortho,MTw Awinda XSens,100.0,2,3,knee osteoarthritis,WOMAC (/100),55.0,right,right,15,15,1372,1935,7,2843857
+KOA_17_4,KOA_17,KOA,ortho,MTw Awinda XSens,100.0,2,4,knee osteoarthritis,WOMAC (/100),55.0,right,right,14,14,1423,1758,7,2672377
+KOA_18_1,KOA_18,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),17.0,right,right,29,28,1734,2494,7,5562654
+KOA_2_1,KOA_2,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),53.0,right,right,13,13,1396,1662,7,2829835
+KOA_2_2,KOA_2,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),53.0,right,right,12,13,1276,1640,7,2764229
+KOA_2_3,KOA_2,KOA,ortho,MTw Awinda XSens,100.0,1,3,knee osteoarthritis,WOMAC (/100),53.0,right,right,12,13,1295,1608,7,2718768
+KOA_2_4,KOA_2,KOA,ortho,MTw Awinda XSens,100.0,1,4,knee osteoarthritis,WOMAC (/100),53.0,right,right,12,13,1346,1685,7,2923910
+KOA_3_1,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),50.0,right,left,15,14,1301,1509,7,2726650
+KOA_3_2,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),50.0,right,left,16,15,1252,1441,7,2725593
+KOA_3_3,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,2,3,knee osteoarthritis,WOMAC (/100),76.0,right,left,11,12,1097,1304,7,2257462
+KOA_3_4,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,2,4,knee osteoarthritis,WOMAC (/100),76.0,right,left,13,13,1136,1320,7,2418597
+KOA_3_5,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,2,5,knee osteoarthritis,WOMAC (/100),76.0,right,left,13,13,1175,1364,7,2359660
+KOA_3_6,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,2,6,knee osteoarthritis,WOMAC (/100),76.0,right,left,13,12,1182,1346,7,2366420
+KOA_3_7,KOA_3,KOA,ortho,MTw Awinda XSens,100.0,2,7,knee osteoarthritis,WOMAC (/100),76.0,right,left,12,13,1172,1352,7,2346404
+KOA_4_1,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),32.0,right,left,29,27,2301,3094,7,5934374
+KOA_4_2,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),32.0,right,left,25,25,1906,2464,7,4777259
+KOA_4_3,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,2,3,knee osteoarthritis,WOMAC (/100),32.0,right,left,29,26,1914,2729,7,4874990
+KOA_4_4,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,2,4,knee osteoarthritis,WOMAC (/100),32.0,right,left,26,27,2088,2705,7,4760982
+KOA_4_5,KOA_4,KOA,ortho,MTw Awinda XSens,100.0,2,5,knee osteoarthritis,WOMAC (/100),32.0,right,left,28,26,1848,2642,7,4738451
+KOA_5_1,KOA_5,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),62.0,right,left,13,14,1137,1380,7,2446329
+KOA_5_2,KOA_5,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),62.0,right,left,14,14,1191,1431,7,2551385
+KOA_5_3,KOA_5,KOA,ortho,MTw Awinda XSens,100.0,1,3,knee osteoarthritis,WOMAC (/100),62.0,right,left,13,14,1224,1460,7,2547664
+KOA_5_4,KOA_5,KOA,ortho,MTw Awinda XSens,100.0,1,4,knee osteoarthritis,WOMAC (/100),62.0,right,left,15,15,1280,1557,7,2720633
+KOA_6_1,KOA_6,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),15.0,right,left,25,25,2044,2527,7,4902764
+KOA_6_2,KOA_6,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),15.0,right,left,21,25,2242,2570,7,4641530
+KOA_7_1,KOA_7,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),42.0,right,right,26,27,2022,2268,7,4777700
+KOA_7_2,KOA_7,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),42.0,right,right,29,29,2474,2804,7,5609442
+KOA_8_1,KOA_8,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),30.0,right,left,19,21,1958,2480,7,4495727
+KOA_8_2,KOA_8,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),30.0,right,left,17,19,1600,2089,7,3899362
+KOA_9_1,KOA_9,KOA,ortho,MTw Awinda XSens,100.0,1,1,knee osteoarthritis,WOMAC (/100),68.0,right,right,18,17,1604,1978,7,3404364
+KOA_9_2,KOA_9,KOA,ortho,MTw Awinda XSens,100.0,1,2,knee osteoarthritis,WOMAC (/100),68.0,right,right,17,18,1725,2049,7,3538044
+KOA_9_3,KOA_9,KOA,ortho,MTw Awinda XSens,100.0,1,3,knee osteoarthritis,WOMAC (/100),68.0,right,right,19,18,1665,2136,7,3715359
+KOA_9_4,KOA_9,KOA,ortho,MTw Awinda XSens,100.0,1,4,knee osteoarthritis,WOMAC (/100),68.0,right,right,19,19,1686,2050,7,3712164
+CIPN_1_1,CIPN_1,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),6.0,right,,23,24,1964,2259,7,5172797
+CIPN_1_2,CIPN_1,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),6.0,right,,24,24,1935,2302,7,5015739
+CIPN_1_3,CIPN_1,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),6.0,right,,22,22,1934,2233,7,4926515
+CIPN_1_4,CIPN_1,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),6.0,right,,24,24,2017,2317,7,5259599
+CIPN_1_5,CIPN_1,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),6.0,right,,23,24,1953,2301,7,5481742
+CIPN_10_1,CIPN_10,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),5.0,right,,19,18,1136,1416,7,3199854
+CIPN_10_2,CIPN_10,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),5.0,right,,18,17,1240,1539,7,3356079
+CIPN_10_3,CIPN_10,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),5.0,right,,17,17,980,1224,7,2902147
+CIPN_10_4,CIPN_10,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),5.0,right,,17,17,1140,1371,7,3143617
+CIPN_10_5,CIPN_10,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),5.0,right,,16,15,990,1236,7,2780498
+CIPN_11_1,CIPN_11,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),1.0,right,,19,18,1488,1684,7,3729007
+CIPN_11_2,CIPN_11,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),1.0,right,,18,18,1521,1740,7,3951889
+CIPN_11_3,CIPN_11,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),1.0,right,,19,19,1507,1733,7,3649132
+CIPN_11_4,CIPN_11,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),1.0,right,,18,19,1465,1720,7,3757871
+CIPN_11_5,CIPN_11,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),1.0,right,,18,19,1553,1785,7,3842416
+CIPN_12_1,CIPN_12,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),5.0,right,,20,21,2231,2599,7,5224067
+CIPN_12_2,CIPN_12,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),5.0,right,,19,19,1963,2186,7,4596552
+CIPN_12_3,CIPN_12,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),5.0,right,,18,19,1814,2038,7,4336165
+CIPN_12_4,CIPN_12,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),5.0,right,,17,18,1667,1922,7,4256220
+CIPN_12_5,CIPN_12,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),5.0,right,,19,19,1569,1782,7,4096782
+CIPN_13_1,CIPN_13,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),1.0,right,,22,23,1683,2026,7,4537200
+CIPN_13_2,CIPN_13,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),1.0,right,,23,23,1633,1963,7,4353063
+CIPN_13_3,CIPN_13,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),1.0,right,,22,22,1570,1966,7,4293605
+CIPN_13_4,CIPN_13,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),1.0,right,,22,22,1539,1928,7,4244805
+CIPN_14_1,CIPN_14,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),1.0,right,,17,16,1040,1317,7,3136731
+CIPN_14_2,CIPN_14,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),1.0,right,,17,17,1107,1329,7,3061864
+CIPN_14_3,CIPN_14,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),1.0,right,,17,17,1060,1285,7,3114824
+CIPN_14_4,CIPN_14,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),1.0,right,,17,16,1117,1344,7,3147320
+CIPN_14_5,CIPN_14,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),1.0,right,,17,16,1097,1341,7,3158066
+CIPN_15_1,CIPN_15,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),4.0,,,16,15,1148,1287,7,2946256
+CIPN_15_2,CIPN_15,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),4.0,,,15,16,1064,1206,7,2864084
+CIPN_15_3,CIPN_15,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),4.0,,,16,14,1162,1288,7,2927903
+CIPN_15_4,CIPN_15,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),4.0,,,15,15,1033,1160,7,2733353
+CIPN_15_5,CIPN_15,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),4.0,,,15,15,1008,1173,7,2985393
+CIPN_16_1,CIPN_16,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),6.0,right,,20,20,1573,1873,7,4288804
+CIPN_16_2,CIPN_16,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),6.0,right,,18,19,1497,1780,7,3839214
+CIPN_16_3,CIPN_16,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),6.0,right,,18,18,1536,1850,7,3873140
+CIPN_16_4,CIPN_16,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),6.0,right,,18,19,1553,1810,7,3871905
+CIPN_16_5,CIPN_16,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),6.0,right,,19,20,1557,1822,7,4118471
+CIPN_17_1,CIPN_17,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),14.0,right,,28,28,3110,3653,7,7621983
+CIPN_17_2,CIPN_17,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),14.0,right,,28,28,2619,3106,7,6727792
+CIPN_17_3,CIPN_17,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),14.0,right,,30,29,2800,3288,7,7350185
+CIPN_17_4,CIPN_17,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),14.0,right,,28,28,2708,3170,7,6824160
+CIPN_17_5,CIPN_17,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),14.0,right,,28,27,2483,3033,7,6647932
+CIPN_18_1,CIPN_18,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),6.0,right,,25,24,1490,1673,7,3778555
+CIPN_18_2,CIPN_18,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),6.0,right,,22,23,1254,1419,7,3248451
+CIPN_18_3,CIPN_18,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),6.0,right,,23,23,1236,1421,7,3246433
+CIPN_18_4,CIPN_18,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),6.0,right,,23,24,1317,1481,7,3378711
+CIPN_18_5,CIPN_18,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),6.0,right,,24,24,1209,1360,7,3291575
+CIPN_19_1,CIPN_19,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),8.0,right,,19,19,1244,1469,7,3430795
+CIPN_19_2,CIPN_19,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),8.0,right,,18,19,1263,1550,7,3450454
+CIPN_19_3,CIPN_19,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),8.0,right,,18,17,1199,1430,7,3245761
+CIPN_19_4,CIPN_19,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),8.0,right,,17,17,1032,1323,7,2910022
+CIPN_19_5,CIPN_19,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),8.0,right,,17,17,1092,1281,7,2949500
+CIPN_2_1,CIPN_2,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),12.0,right,,18,17,1595,1847,7,3740751
+CIPN_2_2,CIPN_2,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),12.0,right,,16,16,1281,1476,7,3174367
+CIPN_2_3,CIPN_2,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),12.0,right,,16,16,1333,1575,7,3305097
+CIPN_2_4,CIPN_2,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),12.0,right,,15,15,1317,1551,7,3228678
+CIPN_2_5,CIPN_2,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),12.0,right,,16,17,1306,1513,7,3355031
+CIPN_3_1,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),2.0,right,,24,25,1847,2123,7,4096823
+CIPN_3_2,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),2.0,right,,24,24,1641,1867,7,3801795
+CIPN_3_3,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),2.0,right,,25,25,1648,1879,7,3943052
+CIPN_3_4,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),2.0,right,,23,25,1786,2023,7,3987093
+CIPN_3_5,CIPN_3,CIPN,neuro,MTw Awinda XSens,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),2.0,right,,24,25,1613,1854,7,3863598
+CIPN_4_1,CIPN_4,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),16.0,right,,15,15,1019,1197,7,2712675
+CIPN_4_2,CIPN_4,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),16.0,right,,16,15,878,1050,7,2632203
+CIPN_4_3,CIPN_4,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),16.0,right,,16,15,931,1104,7,2586010
+CIPN_4_4,CIPN_4,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),16.0,right,,16,15,956,1131,7,2628017
+CIPN_4_5,CIPN_4,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),16.0,right,,16,15,1047,1198,7,2758934
+CIPN_5_1,CIPN_5,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),7.0,right,,26,28,1971,2287,7,5340695
+CIPN_5_2,CIPN_5,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),7.0,right,,27,27,2094,2454,7,5517422
+CIPN_5_3,CIPN_5,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),7.0,right,,27,27,1858,2255,7,5316015
+CIPN_5_4,CIPN_5,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),7.0,right,,25,26,1887,2265,7,5045247
+CIPN_5_5,CIPN_5,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),7.0,right,,27,27,1885,2229,7,5667629
+CIPN_6_1,CIPN_6,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),Not evaluated,,,18,18,1285,1455,7,3271194
+CIPN_6_2,CIPN_6,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),Not evaluated,,,19,18,1241,1423,7,3189835
+CIPN_6_3,CIPN_6,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),Not evaluated,,,17,17,1136,1307,7,3053317
+CIPN_6_4,CIPN_6,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),Not evaluated,,,17,17,1370,1547,7,3393225
+CIPN_6_5,CIPN_6,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),Not evaluated,,,18,17,1233,1420,7,3274874
+CIPN_7_1,CIPN_7,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),5.0,ambidextrous,,17,19,1217,1508,7,3336161
+CIPN_7_2,CIPN_7,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),5.0,ambidextrous,,17,17,1135,1473,7,3242219
+CIPN_7_3,CIPN_7,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),5.0,ambidextrous,,17,17,1041,1403,7,3124384
+CIPN_7_4,CIPN_7,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),5.0,ambidextrous,,17,18,1163,1521,7,3372133
+CIPN_7_5,CIPN_7,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),5.0,ambidextrous,,16,17,1276,1607,7,3318345
+CIPN_8_1,CIPN_8,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),10.0,right,,27,27,1581,1750,7,4119827
+CIPN_8_2,CIPN_8,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),10.0,right,,27,27,1515,1737,7,4074145
+CIPN_8_3,CIPN_8,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),10.0,right,,27,26,1491,1706,7,4015655
+CIPN_8_4,CIPN_8,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),10.0,right,,26,27,1510,1716,7,4060610
+CIPN_8_5,CIPN_8,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),10.0,right,,26,28,1539,1700,7,4195090
+CIPN_9_1,CIPN_9,CIPN,neuro,TechnoConcept,100.0,1,1,toxic peripheral neuropathy,TNSc (/28),2.0,right,,21,20,1667,1983,7,4058331
+CIPN_9_2,CIPN_9,CIPN,neuro,TechnoConcept,100.0,1,2,toxic peripheral neuropathy,TNSc (/28),2.0,right,,17,17,1434,1632,7,3396288
+CIPN_9_3,CIPN_9,CIPN,neuro,TechnoConcept,100.0,1,3,toxic peripheral neuropathy,TNSc (/28),2.0,right,,17,17,1598,1752,7,3729353
+CIPN_9_4,CIPN_9,CIPN,neuro,TechnoConcept,100.0,1,4,toxic peripheral neuropathy,TNSc (/28),2.0,right,,17,16,1520,1647,7,3445041
+CIPN_9_5,CIPN_9,CIPN,neuro,TechnoConcept,100.0,1,5,toxic peripheral neuropathy,TNSc (/28),2.0,right,,17,16,1280,1482,7,3328957
+CIPN_9_6,CIPN_9,CIPN,neuro,TechnoConcept,100.0,2,6,toxic peripheral neuropathy,TNSc (/28),2.0,right,,21,20,1292,1575,7,3485437
+CIPN_9_7,CIPN_9,CIPN,neuro,TechnoConcept,100.0,2,7,toxic peripheral neuropathy,TNSc (/28),2.0,right,,19,19,1258,1437,7,3378165
+CIPN_9_8,CIPN_9,CIPN,neuro,TechnoConcept,100.0,2,8,toxic peripheral neuropathy,TNSc (/28),2.0,right,,20,19,1320,1531,7,3361132
+CIPN_9_9,CIPN_9,CIPN,neuro,TechnoConcept,100.0,2,9,toxic peripheral neuropathy,TNSc (/28),2.0,right,,18,17,1170,1430,7,3098981
+CVA_1_1,CVA_1,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),22.0,right,left,24,25,1708,2116,7,4679298
+CVA_1_2,CVA_1,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),22.0,right,left,20,21,1356,1772,7,3865566
+CVA_10_1,CVA_10,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),23.0,right,right,30,30,2082,2444,7,5405317
+CVA_10_2,CVA_10,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),23.0,right,right,27,28,1767,2066,7,4842836
+CVA_11_1,CVA_11,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),19.0,right,left,36,37,2298,2758,7,6589710
+CVA_11_2,CVA_11,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),19.0,right,left,36,35,2250,3132,7,6962883
+CVA_12_1,CVA_12,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),26.0,right,left,30,28,1825,2450,7,5339071
+CVA_12_2,CVA_12,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),26.0,right,left,27,27,1798,2312,7,5062993
+CVA_12_3,CVA_12,CVA,neuro,TechnoConcept,100.0,2,3,cerebrovascular accident,FMA-LE (/34),26.0,right,left,27,26,1832,2350,7,5196392
+CVA_12_4,CVA_12,CVA,neuro,TechnoConcept,100.0,2,4,cerebrovascular accident,FMA-LE (/34),26.0,right,left,28,27,1741,2321,7,5108678
+CVA_13_1,CVA_13,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),27.0,right,right,20,20,1243,1551,7,3323433
+CVA_13_2,CVA_13,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),27.0,right,right,19,20,1082,1394,7,3121620
+CVA_14_1,CVA_14,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),24.0,right,right,31,30,2607,3106,7,6461057
+CVA_14_2,CVA_14,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),24.0,right,right,29,29,2262,2932,7,6269429
+CVA_15_1,CVA_15,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),34.0,right,right,18,18,970,1308,7,2997889
+CVA_15_2,CVA_15,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),34.0,right,right,18,17,1167,1264,7,3228089
+CVA_15_3,CVA_15,CVA,neuro,TechnoConcept,100.0,1,3,cerebrovascular accident,FMA-LE (/34),34.0,right,right,16,16,1003,1332,7,2871145
+CVA_16_1,CVA_16,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),30.0,right,left,18,17,906,1103,7,2530840
+CVA_16_2,CVA_16,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),30.0,right,left,17,17,832,987,7,2382246
+CVA_17_1,CVA_17,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),7.0,right,right,23,26,2173,2700,7,4974177
+CVA_17_2,CVA_17,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),7.0,right,right,31,32,2113,2686,7,5887919
+CVA_17_3,CVA_17,CVA,neuro,TechnoConcept,100.0,1,3,cerebrovascular accident,FMA-LE (/34),7.0,right,right,31,32,2062,2608,7,5729053
+CVA_18_1,CVA_18,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),32.0,right,left,33,33,2330,2613,7,6242306
+CVA_18_2,CVA_18,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),32.0,right,left,33,33,1912,2380,7,5645677
+CVA_19_1,CVA_19,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),31.0,left,left,24,24,2354,2614,7,5852968
+CVA_19_2,CVA_19,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),31.0,left,left,22,22,1271,2293,7,4854478
+CVA_19_3,CVA_19,CVA,neuro,TechnoConcept,100.0,2,3,cerebrovascular accident,FMA-LE (/34),33.0,left,left,19,20,1312,1682,7,3720443
+CVA_19_4,CVA_19,CVA,neuro,TechnoConcept,100.0,2,4,cerebrovascular accident,FMA-LE (/34),33.0,left,left,20,19,1316,1612,7,3685119
+CVA_2_1,CVA_2,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),29.0,right,left,23,23,1571,1887,7,4246381
+CVA_2_2,CVA_2,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),29.0,right,left,22,22,1487,1840,7,4112531
+CVA_20_1,CVA_20,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),17.0,right,left,73,72,4519,5532,7,12519186
+CVA_20_2,CVA_20,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),17.0,right,left,69,72,4433,5564,7,12584799
+CVA_21_1,CVA_21,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),25.0,right,right,23,23,1572,2076,7,4506585
+CVA_21_2,CVA_21,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),25.0,right,right,23,23,1623,1972,7,4458095
+CVA_22_1,CVA_22,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),24.0,right,left,39,41,3994,4725,7,11260235
+CVA_22_2,CVA_22,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),24.0,right,left,39,40,3662,4430,7,10582912
+CVA_23_1,CVA_23,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),25.0,right,left,19,20,1185,1564,7,3725707
+CVA_23_2,CVA_23,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),25.0,right,left,20,19,1028,1614,7,3749201
+CVA_23_3,CVA_23,CVA,neuro,TechnoConcept,100.0,1,3,cerebrovascular accident,FMA-LE (/34),25.0,right,left,20,20,1343,1834,7,3536903
+CVA_24_1,CVA_24,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),34.0,right,left,23,22,1744,2157,7,4473483
+CVA_24_2,CVA_24,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),34.0,right,left,22,21,1558,1823,7,4247537
+CVA_24_3,CVA_24,CVA,neuro,TechnoConcept,100.0,2,3,cerebrovascular accident,FMA-LE (/34),31.0,right,left,19,20,1551,1822,7,3751713
+CVA_24_4,CVA_24,CVA,neuro,TechnoConcept,100.0,2,4,cerebrovascular accident,FMA-LE (/34),31.0,right,left,19,20,1139,1625,7,3578378
+CVA_25_1,CVA_25,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),27.0,right,left,21,21,1653,1965,7,4950422
+CVA_25_2,CVA_25,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),27.0,right,left,22,21,1679,1945,7,5183776
+CVA_26_1,CVA_26,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),27.0,right,left,21,20,1192,1503,7,3262547
+CVA_26_2,CVA_26,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),27.0,right,left,18,19,1049,1300,7,2821244
+CVA_27_1,CVA_27,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),31.0,right,left,33,35,1823,2274,7,5542744
+CVA_27_2,CVA_27,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),31.0,right,left,32,33,1875,2386,7,5157501
+CVA_27_3,CVA_27,CVA,neuro,TechnoConcept,100.0,2,3,cerebrovascular accident,FMA-LE (/34),22.0,right,left,32,33,2142,2959,7,5575747
+CVA_27_4,CVA_27,CVA,neuro,TechnoConcept,100.0,2,4,cerebrovascular accident,FMA-LE (/34),22.0,right,left,31,29,1762,2551,7,5329807
+CVA_28_1,CVA_28,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),20.0,right,left,29,29,2150,2561,7,5505547
+CVA_28_2,CVA_28,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),20.0,right,left,29,28,1925,2493,7,5547348
+CVA_29_1,CVA_29,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),33.0,left,left,20,21,1211,1573,7,3525218
+CVA_29_2,CVA_29,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),33.0,left,left,21,21,1505,1917,7,3966194
+CVA_29_3,CVA_29,CVA,neuro,TechnoConcept,100.0,1,3,cerebrovascular accident,FMA-LE (/34),33.0,left,left,24,22,1358,1944,7,3849606
+CVA_29_4,CVA_29,CVA,neuro,TechnoConcept,100.0,2,4,cerebrovascular accident,FMA-LE (/34),33.0,right,left,16,16,1189,1337,7,2960803
+CVA_29_5,CVA_29,CVA,neuro,TechnoConcept,100.0,2,5,cerebrovascular accident,FMA-LE (/34),33.0,right,left,16,16,909,1231,7,2744662
+CVA_3_1,CVA_3,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),27.0,right,left,19,19,1168,1434,7,3233196
+CVA_3_2,CVA_3,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),27.0,right,left,19,19,1126,1276,7,3085193
+CVA_30_1,CVA_30,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),34.0,right,right,17,18,1268,1467,7,3381145
+CVA_30_2,CVA_30,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),34.0,right,right,17,17,1276,1510,7,3294219
+CVA_31_1,CVA_31,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),29.0,right,left,19,19,1304,1493,7,3495721
+CVA_31_2,CVA_31,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),29.0,right,left,20,20,1363,1530,7,3532479
+CVA_32_1,CVA_32,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),26.0,right,left,25,24,2144,2549,7,5421235
+CVA_32_2,CVA_32,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),26.0,right,left,24,23,1784,2228,7,4924075
+CVA_33_1,CVA_33,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),19.0,right,right,31,31,4222,4700,7,9848841
+CVA_33_2,CVA_33,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),19.0,right,right,29,34,3615,4454,7,9630938
+CVA_34_1,CVA_34,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),24.0,right,right,20,20,1640,1937,7,4161188
+CVA_34_10,CVA_34,CVA,neuro,TechnoConcept,100.0,2,10,cerebrovascular accident,FMA-LE (/34),24.0,right,right,22,21,1381,1866,7,4128781
+CVA_34_11,CVA_34,CVA,neuro,TechnoConcept,100.0,2,11,cerebrovascular accident,FMA-LE (/34),24.0,right,right,21,20,1391,1758,7,3845259
+CVA_34_12,CVA_34,CVA,neuro,TechnoConcept,100.0,2,12,cerebrovascular accident,FMA-LE (/34),24.0,right,right,20,19,1401,1738,7,3782686
+CVA_34_13,CVA_34,CVA,neuro,TechnoConcept,100.0,3,13,cerebrovascular accident,FMA-LE (/34),24.0,right,right,20,20,1335,2045,7,3933044
+CVA_34_14,CVA_34,CVA,neuro,TechnoConcept,100.0,3,14,cerebrovascular accident,FMA-LE (/34),24.0,right,right,19,19,1415,1652,7,3660610
+CVA_34_15,CVA_34,CVA,neuro,TechnoConcept,100.0,3,15,cerebrovascular accident,FMA-LE (/34),24.0,right,right,19,19,1206,1705,7,3469656
+CVA_34_16,CVA_34,CVA,neuro,TechnoConcept,100.0,3,16,cerebrovascular accident,FMA-LE (/34),24.0,right,right,19,19,1436,1758,7,3731285
+CVA_34_2,CVA_34,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),24.0,right,right,21,20,1574,2009,7,4022325
+CVA_34_3,CVA_34,CVA,neuro,TechnoConcept,100.0,1,3,cerebrovascular accident,FMA-LE (/34),24.0,right,right,21,21,1521,1947,7,4132980
+CVA_34_4,CVA_34,CVA,neuro,TechnoConcept,100.0,1,4,cerebrovascular accident,FMA-LE (/34),24.0,right,right,21,21,1658,1961,7,4125759
+CVA_34_5,CVA_34,CVA,neuro,TechnoConcept,100.0,1,5,cerebrovascular accident,FMA-LE (/34),24.0,right,right,20,20,1529,1914,7,3842259
+CVA_34_6,CVA_34,CVA,neuro,TechnoConcept,100.0,1,6,cerebrovascular accident,FMA-LE (/34),24.0,right,right,21,21,1584,1930,7,4012563
+CVA_34_7,CVA_34,CVA,neuro,TechnoConcept,100.0,1,7,cerebrovascular accident,FMA-LE (/34),24.0,right,right,20,20,1419,1659,7,3795793
+CVA_34_8,CVA_34,CVA,neuro,TechnoConcept,100.0,1,8,cerebrovascular accident,FMA-LE (/34),24.0,right,right,21,21,1550,1821,7,3955491
+CVA_34_9,CVA_34,CVA,neuro,TechnoConcept,100.0,2,9,cerebrovascular accident,FMA-LE (/34),24.0,right,right,21,20,1397,1924,7,3910719
+CVA_35_1,CVA_35,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),32.0,right,left,25,24,1213,1424,7,3549111
+CVA_35_2,CVA_35,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),32.0,right,left,24,25,1827,1999,7,4219557
+CVA_36_1,CVA_36,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),29.0,right,right,20,21,1229,1465,7,3658952
+CVA_36_2,CVA_36,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),29.0,right,right,20,19,1292,1680,7,3582224
+CVA_37_1,CVA_37,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),18.0,right,left,49,49,2770,3593,7,8280296
+CVA_37_2,CVA_37,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),18.0,right,left,44,45,2560,3194,7,7176540
+CVA_38_1,CVA_38,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),33.0,right,left,22,21,1099,1564,7,3425488
+CVA_38_2,CVA_38,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),33.0,right,left,24,23,1417,1741,7,3855826
+CVA_39_1,CVA_39,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),25.0,right,left,21,22,1530,1857,7,3967463
+CVA_39_2,CVA_39,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),25.0,right,left,21,21,1240,1595,7,3470794
+CVA_4_1,CVA_4,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),25.0,right,right,27,25,1811,2175,7,4581717
+CVA_4_2,CVA_4,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),25.0,right,right,24,23,1351,1661,7,4029288
+CVA_40_1,CVA_40,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),25.0,right,right,21,21,1750,2025,7,4380580
+CVA_40_2,CVA_40,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),25.0,right,right,22,22,1653,1891,7,4362970
+CVA_41_1,CVA_41,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),26.0,right,left,21,21,1308,1588,7,3630547
+CVA_41_2,CVA_41,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),26.0,right,left,22,21,1313,1633,7,3739583
+CVA_42_1,CVA_42,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),27.0,right,left,24,24,1648,2019,7,4495818
+CVA_42_2,CVA_42,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),27.0,right,left,24,25,1945,2295,7,4913028
+CVA_43_1,CVA_43,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),30.0,right,left,23,23,1991,2323,7,4684284
+CVA_43_2,CVA_43,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),30.0,right,left,22,22,1514,1873,7,4297289
+CVA_44_1,CVA_44,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),16.0,right,right,52,51,5024,6164,7,12833887
+CVA_44_2,CVA_44,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),16.0,right,right,56,53,5664,7463,7,14788006
+CVA_45_1,CVA_45,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),31.0,right,left,16,17,947,1127,7,2657386
+CVA_45_2,CVA_45,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),31.0,right,left,18,18,1002,1220,7,2770807
+CVA_46_1,CVA_46,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),28.0,right,right,24,24,1781,2074,7,4506379
+CVA_46_2,CVA_46,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),28.0,right,right,24,23,1741,2007,7,4491670
+CVA_47_1,CVA_47,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),31.0,right,right,22,23,1563,1883,7,4179822
+CVA_47_2,CVA_47,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),31.0,right,right,22,20,1404,1774,7,3782368
+CVA_48_1,CVA_48,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),34.0,right,right,18,17,1276,1535,7,3314428
+CVA_48_2,CVA_48,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),34.0,right,right,17,17,1082,1350,7,3181419
+CVA_49_1,CVA_49,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),21.0,right,right,20,19,1608,1820,7,3959334
+CVA_49_2,CVA_49,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),21.0,right,right,18,17,1234,1490,7,3430963
+CVA_5_1,CVA_5,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),26.0,right,right,52,53,3231,3888,7,8285081
+CVA_5_2,CVA_5,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),26.0,right,right,44,43,3084,3862,7,7828534
+CVA_6_1,CVA_6,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),22.0,right,right,34,34,2683,3185,7,6805272
+CVA_6_2,CVA_6,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),22.0,right,right,32,31,2199,2562,7,5870266
+CVA_6_3,CVA_6,CVA,neuro,TechnoConcept,100.0,2,3,cerebrovascular accident,FMA-LE (/34),22.0,right,right,29,28,2112,2723,7,5702723
+CVA_6_4,CVA_6,CVA,neuro,TechnoConcept,100.0,2,4,cerebrovascular accident,FMA-LE (/34),22.0,right,right,30,31,2129,2668,7,5453599
+CVA_7_1,CVA_7,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),29.0,right,left,32,33,1551,1980,7,4598746
+CVA_7_2,CVA_7,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),29.0,right,left,36,36,1641,2178,7,5188129
+CVA_8_1,CVA_8,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),34.0,right,left,20,20,1276,1495,7,3561338
+CVA_8_2,CVA_8,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),34.0,right,left,21,22,1303,1864,7,3945515
+CVA_9_1,CVA_9,CVA,neuro,TechnoConcept,100.0,1,1,cerebrovascular accident,FMA-LE (/34),34.0,right,right,22,22,1767,2211,7,4808362
+CVA_9_2,CVA_9,CVA,neuro,TechnoConcept,100.0,1,2,cerebrovascular accident,FMA-LE (/34),34.0,right,right,23,23,1728,2227,7,4787824
+PD_1_1,PD_1,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),31.0,right,,29,29,2600,2987,7,5903483
+PD_1_10,PD_1,PD,neuro,TechnoConcept,100.0,2,10,parkinson disease,UPDRS III (/108),36.0,right,,31,31,1658,1981,7,4652524
+PD_1_11,PD_1,PD,neuro,TechnoConcept,100.0,3,11,parkinson disease,UPDRS III (/108),28.0,right,,31,32,2147,2540,7,5410390
+PD_1_12,PD_1,PD,neuro,TechnoConcept,100.0,3,12,parkinson disease,UPDRS III (/108),28.0,right,,32,30,1651,2056,7,4892815
+PD_1_13,PD_1,PD,neuro,TechnoConcept,100.0,3,13,parkinson disease,UPDRS III (/108),28.0,right,,30,30,1540,1932,7,4699500
+PD_1_14,PD_1,PD,neuro,TechnoConcept,100.0,3,14,parkinson disease,UPDRS III (/108),28.0,right,,31,31,1881,2238,7,5067626
+PD_1_15,PD_1,PD,neuro,TechnoConcept,100.0,3,15,parkinson disease,UPDRS III (/108),28.0,right,,30,31,1585,1964,7,4493026
+PD_1_2,PD_1,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),31.0,right,,32,32,2084,2510,7,5639271
+PD_1_3,PD_1,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),31.0,right,,29,30,1694,2117,7,4792120
+PD_1_4,PD_1,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),31.0,right,,29,30,1751,2152,7,4922329
+PD_1_5,PD_1,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),31.0,right,,29,29,1562,1993,7,4636089
+PD_1_6,PD_1,PD,neuro,TechnoConcept,100.0,2,6,parkinson disease,UPDRS III (/108),36.0,right,,31,32,1800,2172,7,4890707
+PD_1_7,PD_1,PD,neuro,TechnoConcept,100.0,2,7,parkinson disease,UPDRS III (/108),36.0,right,,32,30,1561,1908,7,4725852
+PD_1_8,PD_1,PD,neuro,TechnoConcept,100.0,2,8,parkinson disease,UPDRS III (/108),36.0,right,,32,31,1632,1979,7,4755258
+PD_1_9,PD_1,PD,neuro,TechnoConcept,100.0,2,9,parkinson disease,UPDRS III (/108),36.0,right,,33,33,1634,1984,7,4668506
+PD_10_1,PD_10,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),50.0,right,,30,30,2251,2802,7,6090748
+PD_10_10,PD_10,PD,neuro,TechnoConcept,100.0,2,10,parkinson disease,UPDRS III (/108),39.0,right,,20,21,1603,1920,7,4144443
+PD_10_2,PD_10,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),50.0,right,,26,26,1584,1957,7,4350427
+PD_10_3,PD_10,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),50.0,right,,23,23,1327,1682,7,3878260
+PD_10_4,PD_10,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),50.0,right,,21,21,1451,1876,7,3658639
+PD_10_5,PD_10,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),50.0,right,,23,22,1356,1659,7,3681463
+PD_10_6,PD_10,PD,neuro,TechnoConcept,100.0,2,6,parkinson disease,UPDRS III (/108),39.0,right,,19,20,1328,1751,7,3657681
+PD_10_7,PD_10,PD,neuro,TechnoConcept,100.0,2,7,parkinson disease,UPDRS III (/108),39.0,right,,19,19,1302,1671,7,3429844
+PD_10_8,PD_10,PD,neuro,TechnoConcept,100.0,2,8,parkinson disease,UPDRS III (/108),39.0,right,,19,18,1457,1861,7,3642972
+PD_10_9,PD_10,PD,neuro,TechnoConcept,100.0,2,9,parkinson disease,UPDRS III (/108),39.0,right,,21,21,1331,1691,7,3808228
+PD_11_1,PD_11,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),11.0,right,left,16,15,1037,1247,7,2719499
+PD_11_2,PD_11,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),11.0,right,left,14,16,874,1086,7,2485700
+PD_11_3,PD_11,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),11.0,right,left,15,15,913,1106,7,2515876
+PD_11_4,PD_11,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),11.0,right,left,15,16,870,1056,7,2458382
+PD_11_5,PD_11,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),11.0,right,left,15,16,791,991,7,2306372
+PD_12_1,PD_12,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),3.0,right,left,24,24,1915,2178,7,4723856
+PD_12_2,PD_12,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),3.0,right,left,21,22,1508,1736,7,3869046
+PD_12_3,PD_12,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),3.0,right,left,21,21,1502,1740,7,3807367
+PD_12_4,PD_12,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),3.0,right,left,22,21,1490,1775,7,3863751
+PD_12_5,PD_12,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),3.0,right,left,22,23,1462,1700,7,3897507
+PD_13_1,PD_13,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),16.0,right,,16,17,1172,1413,7,3000144
+PD_13_2,PD_13,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),16.0,right,,16,17,1158,1377,7,2975094
+PD_13_3,PD_13,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),16.0,right,,17,17,1054,1322,7,2954455
+PD_13_4,PD_13,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),16.0,right,,15,16,1206,1429,7,2956878
+PD_13_5,PD_13,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),16.0,right,,15,15,1002,1207,7,2691789
+PD_14_1,PD_14,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),38.0,,,21,21,1423,1715,7,3761624
+PD_14_2,PD_14,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),38.0,,,20,21,1518,1867,7,3969348
+PD_14_3,PD_14,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),38.0,,,20,21,1272,1598,7,3576853
+PD_14_4,PD_14,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),38.0,,,20,21,1292,1615,7,3533303
+PD_14_5,PD_14,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),38.0,,,20,21,1312,1643,7,3522655
+PD_15_1,PD_15,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),30.0,right,right,17,16,1207,1511,7,3234610
+PD_15_10,PD_15,PD,neuro,TechnoConcept,100.0,2,10,parkinson disease,UPDRS III (/108),19.0,right,right,15,15,990,1187,7,2683092
+PD_15_11,PD_15,PD,neuro,MTw Awinda XSens,100.0,3,11,parkinson disease,UPDRS III (/108),22.0,right,right,14,15,788,992,7,2009389
+PD_15_12,PD_15,PD,neuro,MTw Awinda XSens,100.0,3,12,parkinson disease,UPDRS III (/108),22.0,right,right,14,15,909,1167,7,2092187
+PD_15_13,PD_15,PD,neuro,MTw Awinda XSens,100.0,3,13,parkinson disease,UPDRS III (/108),22.0,right,right,14,14,800,999,7,1965499
+PD_15_14,PD_15,PD,neuro,MTw Awinda XSens,100.0,3,14,parkinson disease,UPDRS III (/108),22.0,right,right,14,15,711,984,7,1932154
+PD_15_15,PD_15,PD,neuro,MTw Awinda XSens,100.0,3,15,parkinson disease,UPDRS III (/108),22.0,right,right,14,14,712,949,7,1877250
+PD_15_2,PD_15,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),30.0,right,right,16,15,932,1190,7,2685972
+PD_15_3,PD_15,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),30.0,right,right,17,17,1152,1448,7,3236888
+PD_15_4,PD_15,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),30.0,right,right,16,16,916,1198,7,2761438
+PD_15_5,PD_15,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),30.0,right,right,17,16,969,1244,7,2846815
+PD_15_6,PD_15,PD,neuro,TechnoConcept,100.0,2,6,parkinson disease,UPDRS III (/108),19.0,right,right,16,17,1220,1495,7,3239420
+PD_15_7,PD_15,PD,neuro,TechnoConcept,100.0,2,7,parkinson disease,UPDRS III (/108),19.0,right,right,14,15,1076,1263,7,2808311
+PD_15_8,PD_15,PD,neuro,TechnoConcept,100.0,2,8,parkinson disease,UPDRS III (/108),19.0,right,right,14,15,870,1050,7,2526208
+PD_15_9,PD_15,PD,neuro,TechnoConcept,100.0,2,9,parkinson disease,UPDRS III (/108),19.0,right,right,16,15,908,1192,7,2631058
+PD_16_1,PD_16,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),35.0,right,,17,18,1288,1470,7,3410248
+PD_16_2,PD_16,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),35.0,right,,16,17,1222,1417,7,3210121
+PD_16_3,PD_16,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),35.0,right,,16,18,1249,1500,7,3227229
+PD_16_4,PD_16,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),35.0,right,,16,16,1288,1489,7,3215230
+PD_16_5,PD_16,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),35.0,right,,16,16,1250,1450,7,3269886
+PD_17_1,PD_17,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),60.0,right,,22,23,1416,1774,7,3999834
+PD_17_2,PD_17,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),60.0,right,,21,22,1282,1518,7,3662161
+PD_17_3,PD_17,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),60.0,right,,21,20,1279,1646,7,3753178
+PD_17_4,PD_17,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),60.0,right,,21,21,1253,1666,7,3620580
+PD_17_5,PD_17,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),60.0,right,,21,21,1167,1592,7,3687204
+PD_18_1,PD_18,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),37.0,,,18,17,1266,1620,7,3514357
+PD_18_2,PD_18,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),37.0,,,18,18,1135,1333,7,3166922
+PD_18_3,PD_18,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),37.0,,,15,16,1055,1239,7,3061423
+PD_18_4,PD_18,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),37.0,,,16,16,971,1317,7,3044985
+PD_18_5,PD_18,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),37.0,,,16,17,993,1151,7,3054752
+PD_19_1,PD_19,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),62.0,right,,21,21,1359,1709,7,3951567
+PD_19_2,PD_19,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),62.0,right,,22,22,1250,1616,7,3786873
+PD_19_3,PD_19,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),62.0,right,,20,20,1272,1628,7,3568972
+PD_19_4,PD_19,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),62.0,right,,20,20,1238,1611,7,3542107
+PD_19_5,PD_19,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),62.0,right,,20,20,1219,1576,7,3513963
+PD_2_1,PD_2,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),29.0,,,36,35,1968,2434,7,5449566
+PD_2_2,PD_2,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),29.0,,,37,36,1649,2124,7,5200066
+PD_2_3,PD_2,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),29.0,,,29,28,1461,1846,7,4300849
+PD_2_4,PD_2,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),29.0,,,28,29,1544,1892,7,4420681
+PD_2_5,PD_2,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),29.0,,,30,31,1576,1947,7,4594105
+PD_20_1,PD_20,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),37.0,right,left,22,22,2025,2299,7,4837805
+PD_20_10,PD_20,PD,neuro,MTw Awinda XSens,100.0,2,10,parkinson disease,UPDRS III (/108),38.0,right,left,17,17,884,1088,7,2182513
+PD_20_2,PD_20,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),37.0,right,left,21,21,2040,2310,7,4710449
+PD_20_3,PD_20,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),37.0,right,left,22,21,1945,2236,7,4666609
+PD_20_4,PD_20,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),37.0,right,left,18,19,1615,1891,7,3937566
+PD_20_5,PD_20,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),37.0,right,left,18,19,1554,1840,7,4008650
+PD_20_6,PD_20,PD,neuro,MTw Awinda XSens,100.0,2,6,parkinson disease,UPDRS III (/108),38.0,right,left,21,19,1142,1357,7,2691823
+PD_20_7,PD_20,PD,neuro,MTw Awinda XSens,100.0,2,7,parkinson disease,UPDRS III (/108),38.0,right,left,18,18,1191,1404,7,2604938
+PD_20_8,PD_20,PD,neuro,MTw Awinda XSens,100.0,2,8,parkinson disease,UPDRS III (/108),38.0,right,left,18,18,1006,1263,7,2402422
+PD_20_9,PD_20,PD,neuro,MTw Awinda XSens,100.0,2,9,parkinson disease,UPDRS III (/108),38.0,right,left,17,16,943,1123,7,2248415
+PD_21_1,PD_21,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),38.0,right,,28,29,1456,2074,7,4326147
+PD_21_2,PD_21,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),38.0,right,,26,27,1405,1855,7,3911434
+PD_21_3,PD_21,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),38.0,right,,26,27,1557,1954,7,4094416
+PD_21_4,PD_21,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),38.0,right,,25,27,1329,1803,7,3989570
+PD_21_5,PD_21,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),38.0,right,,27,28,1508,1942,7,4210875
+PD_22_1,PD_22,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),51.0,right,,18,18,1197,1375,7,3130277
+PD_22_10,PD_22,PD,neuro,MTw Awinda XSens,100.0,2,10,parkinson disease,UPDRS III (/108),51.0,right,,17,18,1268,1445,7,2601799
+PD_22_2,PD_22,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),51.0,right,,17,17,1182,1371,7,3093483
+PD_22_3,PD_22,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),51.0,right,,17,17,1154,1332,7,3068908
+PD_22_4,PD_22,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),51.0,right,,18,17,1254,1444,7,3242715
+PD_22_5,PD_22,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),51.0,right,,17,17,1168,1322,7,3059634
+PD_22_6,PD_22,PD,neuro,MTw Awinda XSens,100.0,2,6,parkinson disease,UPDRS III (/108),51.0,right,,18,17,1119,1327,7,2491097
+PD_22_7,PD_22,PD,neuro,MTw Awinda XSens,100.0,2,7,parkinson disease,UPDRS III (/108),51.0,right,,16,17,1228,1412,7,2506047
+PD_22_8,PD_22,PD,neuro,MTw Awinda XSens,100.0,2,8,parkinson disease,UPDRS III (/108),51.0,right,,17,18,1230,1422,7,2562697
+PD_22_9,PD_22,PD,neuro,MTw Awinda XSens,100.0,2,9,parkinson disease,UPDRS III (/108),51.0,right,,18,18,1336,1481,7,2663837
+PD_23_1,PD_23,PD,neuro,MTw Awinda XSens,100.0,1,1,parkinson disease,UPDRS III (/108),36.0,right,,25,26,1001,1358,7,2631604
+PD_23_2,PD_23,PD,neuro,MTw Awinda XSens,100.0,1,2,parkinson disease,UPDRS III (/108),36.0,right,,23,23,1169,1433,7,2751910
+PD_23_3,PD_23,PD,neuro,MTw Awinda XSens,100.0,1,3,parkinson disease,UPDRS III (/108),36.0,right,,21,22,847,1172,7,2289733
+PD_23_4,PD_23,PD,neuro,MTw Awinda XSens,100.0,1,4,parkinson disease,UPDRS III (/108),36.0,right,,27,28,1465,1801,7,3237733
+PD_23_5,PD_23,PD,neuro,MTw Awinda XSens,100.0,1,5,parkinson disease,UPDRS III (/108),36.0,right,,23,22,1029,1482,7,2608221
+PD_24_1,PD_24,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),23.0,right,,26,25,1989,2380,7,5455357
+PD_24_2,PD_24,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),23.0,right,,24,23,1736,2009,7,4721352
+PD_24_3,PD_24,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),23.0,right,,22,23,1515,1852,7,4420297
+PD_24_4,PD_24,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),23.0,right,,23,23,1502,1931,7,4454434
+PD_24_5,PD_24,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),23.0,right,,23,22,1591,1967,7,4430747
+PD_3_1,PD_3,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),33.0,right,right,21,21,1461,1726,7,4055882
+PD_3_2,PD_3,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),33.0,right,right,20,20,1300,1585,7,3708014
+PD_3_3,PD_3,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),33.0,right,right,21,21,1372,1628,7,3694566
+PD_3_4,PD_3,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),33.0,right,right,20,20,1234,1471,7,3420259
+PD_3_5,PD_3,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),33.0,right,right,21,21,1272,1510,7,3683817
+PD_4_1,PD_4,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),21.0,right,left,25,26,1419,1730,7,3970529
+PD_4_2,PD_4,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),21.0,right,left,25,26,1333,1596,7,3848088
+PD_4_3,PD_4,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),21.0,right,left,26,27,1399,1677,7,3949147
+PD_4_4,PD_4,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),21.0,right,left,25,26,1429,1776,7,3984197
+PD_4_5,PD_4,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),21.0,right,left,27,28,1350,1733,7,4128847
+PD_5_1,PD_5,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),27.0,right,,27,26,2358,2688,7,5734524
+PD_5_10,PD_5,PD,neuro,TechnoConcept,100.0,2,10,parkinson disease,UPDRS III (/108),26.0,right,,26,23,1464,1794,7,4253845
+PD_5_2,PD_5,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),27.0,right,,24,25,2076,2435,7,5415724
+PD_5_3,PD_5,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),27.0,right,,28,28,2345,2775,7,6006256
+PD_5_4,PD_5,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),27.0,right,,27,27,2359,2731,7,5906695
+PD_5_5,PD_5,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),27.0,right,,25,26,2339,2694,7,5785033
+PD_5_6,PD_5,PD,neuro,TechnoConcept,100.0,2,6,parkinson disease,UPDRS III (/108),26.0,right,,26,26,1693,2025,7,4708318
+PD_5_7,PD_5,PD,neuro,TechnoConcept,100.0,2,7,parkinson disease,UPDRS III (/108),26.0,right,,26,25,1691,1990,7,4640599
+PD_5_8,PD_5,PD,neuro,TechnoConcept,100.0,2,8,parkinson disease,UPDRS III (/108),26.0,right,,25,24,1492,1770,7,4236816
+PD_5_9,PD_5,PD,neuro,TechnoConcept,100.0,2,9,parkinson disease,UPDRS III (/108),26.0,right,,25,24,1414,1718,7,4237052
+PD_6_1,PD_6,PD,neuro,MTw Awinda XSens,100.0,1,1,parkinson disease,UPDRS III (/108),32.0,right,,37,36,2196,2644,7,5067685
+PD_6_2,PD_6,PD,neuro,MTw Awinda XSens,100.0,1,2,parkinson disease,UPDRS III (/108),32.0,right,,33,33,1787,2202,7,4418141
+PD_6_3,PD_6,PD,neuro,MTw Awinda XSens,100.0,1,3,parkinson disease,UPDRS III (/108),32.0,right,,30,30,1509,1953,7,3937317
+PD_6_4,PD_6,PD,neuro,MTw Awinda XSens,100.0,1,4,parkinson disease,UPDRS III (/108),32.0,right,,30,29,1735,2157,7,4048167
+PD_6_5,PD_6,PD,neuro,MTw Awinda XSens,100.0,1,5,parkinson disease,UPDRS III (/108),32.0,right,,30,30,1756,2224,7,4166476
+PD_7_1,PD_7,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),36.0,,right,23,23,2160,2475,7,5284702
+PD_7_2,PD_7,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),36.0,,right,23,23,2011,2293,7,4947869
+PD_7_3,PD_7,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),36.0,,right,23,22,1875,2188,7,4831539
+PD_7_4,PD_7,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),36.0,,right,22,22,1881,2119,7,4769588
+PD_7_5,PD_7,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),36.0,,right,22,22,1874,2125,7,4888087
+PD_8_1,PD_8,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),26.0,right,right,17,17,1111,1347,7,2943334
+PD_8_2,PD_8,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),26.0,right,right,15,16,1019,1227,7,2807202
+PD_8_3,PD_8,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),26.0,right,right,16,16,1046,1214,7,2856024
+PD_8_4,PD_8,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),26.0,right,right,16,16,991,1175,7,2771987
+PD_8_5,PD_8,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),26.0,right,right,16,16,1090,1267,7,3019911
+PD_9_1,PD_9,PD,neuro,TechnoConcept,100.0,1,1,parkinson disease,UPDRS III (/108),46.0,right,,26,25,1779,2147,7,4624092
+PD_9_2,PD_9,PD,neuro,TechnoConcept,100.0,1,2,parkinson disease,UPDRS III (/108),46.0,right,,26,27,1656,1947,7,4583793
+PD_9_3,PD_9,PD,neuro,TechnoConcept,100.0,1,3,parkinson disease,UPDRS III (/108),46.0,right,,27,27,1679,1978,7,4512669
+PD_9_4,PD_9,PD,neuro,TechnoConcept,100.0,1,4,parkinson disease,UPDRS III (/108),46.0,right,,28,26,1676,1955,7,4543964
+PD_9_5,PD_9,PD,neuro,TechnoConcept,100.0,1,5,parkinson disease,UPDRS III (/108),46.0,right,,28,28,1676,1966,7,4550368
+RIL_1_1,RIL_1,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,25,22,1646,1810,7,4239381
+RIL_1_2,RIL_1,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,23,21,1411,1631,7,3706383
+RIL_1_3,RIL_1,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,24,23,1636,1842,7,3961877
+RIL_1_4,RIL_1,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,24,23,1526,1717,7,3846538
+RIL_1_5,RIL_1,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,23,22,1556,1742,7,3831571
+RIL_1_6,RIL_1,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,23,23,1255,1536,7,3436301
+RIL_1_7,RIL_1,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,24,25,1421,1622,7,3695139
+RIL_1_8,RIL_1,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,25,24,1320,1593,7,3622643
+RIL_10_1,RIL_10,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,22,23,1255,1622,7,3797997
+RIL_10_10,RIL_10,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,22,22,1196,1542,7,3566188
+RIL_10_2,RIL_10,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,25,24,1589,1989,7,4354472
+RIL_10_3,RIL_10,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,23,24,1435,1762,7,3969908
+RIL_10_4,RIL_10,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,23,21,1508,1776,7,3938577
+RIL_10_5,RIL_10,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,23,23,1389,1709,7,3965766
+RIL_10_6,RIL_10,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,21,24,1331,1760,7,3861967
+RIL_10_7,RIL_10,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,24,26,1272,1715,7,4121395
+RIL_10_8,RIL_10,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,23,23,1272,1774,7,3817639
+RIL_10_9,RIL_10,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,22,22,1150,1526,7,3433904
+RIL_11_1,RIL_11,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,18,18,1317,1494,7,3300177
+RIL_11_2,RIL_11,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,18,17,1175,1375,7,3105640
+RIL_11_3,RIL_11,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,18,18,1183,1360,7,3124324
+RIL_11_4,RIL_11,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,17,18,1111,1305,7,3006540
+RIL_11_5,RIL_11,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,17,17,1094,1304,7,2954743
+RIL_12_1,RIL_12,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,25,23,1665,1915,7,3406658
+RIL_12_10,RIL_12,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,23,25,1530,1857,7,4489346
+RIL_12_11,RIL_12,RIL,neuro,TechnoConcept,100.0,3,11,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,26,27,1607,2046,7,4927768
+RIL_12_12,RIL_12,RIL,neuro,TechnoConcept,100.0,3,12,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,25,27,1595,2145,7,4677112
+RIL_12_13,RIL_12,RIL,neuro,TechnoConcept,100.0,3,13,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,24,24,1432,1860,7,4225480
+RIL_12_14,RIL_12,RIL,neuro,TechnoConcept,100.0,3,14,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,24,26,1322,1846,7,4146110
+RIL_12_2,RIL_12,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,28,28,1689,1949,7,3914097
+RIL_12_3,RIL_12,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,30,29,1703,2030,7,3763669
+RIL_12_4,RIL_12,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,29,28,1638,2025,7,3840877
+RIL_12_5,RIL_12,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,26,27,1471,1904,7,3501253
+RIL_12_6,RIL_12,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,25,23,1603,1926,7,4346354
+RIL_12_7,RIL_12,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,26,24,1549,1917,7,4403935
+RIL_12_8,RIL_12,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,26,26,2004,2276,7,5212796
+RIL_12_9,RIL_12,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,25,25,1529,1882,7,4533631
+RIL_13_1,RIL_13,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,15,15,1020,1109,7,2723959
+RIL_13_2,RIL_13,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,16,1026,1102,7,2669886
+RIL_13_3,RIL_13,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,16,1208,1301,7,3110904
+RIL_13_4,RIL_13,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,17,1363,1493,7,3219869
+RIL_13_5,RIL_13,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,16,1201,1280,7,3028816
+RIL_14_1,RIL_14,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,22,23,1918,2183,7,4631755
+RIL_14_2,RIL_14,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,15,15,1770,2025,7,3284360
+RIL_14_3,RIL_14,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,16,17,1791,2027,7,3522352
+RIL_14_4,RIL_14,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,21,21,1556,1823,7,3988305
+RIL_14_5,RIL_14,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,19,20,1608,1860,7,3987335
+RIL_15_1,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,16,17,1301,1460,7,2834002
+RIL_15_2,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,16,17,1057,1241,7,2623297
+RIL_15_3,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,15,16,1103,1314,7,2638950
+RIL_15_4,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,15,16,1099,1279,7,2622697
+RIL_15_5,RIL_15,RIL,neuro,MTw Awinda XSens,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,16,17,1138,1365,7,2876358
+RIL_16_1,RIL_16,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,24,1404,1657,7,3959202
+RIL_16_2,RIL_16,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,25,24,1375,1618,7,3913922
+RIL_16_3,RIL_16,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,25,22,1373,1664,7,3973484
+RIL_16_4,RIL_16,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,23,1354,1556,7,3799834
+RIL_16_5,RIL_16,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,25,1262,1847,7,4074766
+RIL_17_1,RIL_17,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),2.0,,,17,16,1225,1444,7,3295889
+RIL_17_2,RIL_17,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),2.0,,,17,16,1345,1533,7,3549414
+RIL_17_3,RIL_17,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),2.0,,,16,17,1371,1557,7,3520287
+RIL_17_4,RIL_17,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),2.0,,,17,16,952,1162,7,3044527
+RIL_17_5,RIL_17,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),2.0,,,18,16,1317,1528,7,3512000
+RIL_18_1,RIL_18,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),6.0,left,,22,22,2116,2370,7,4812048
+RIL_18_2,RIL_18,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),6.0,left,,20,21,1709,2018,7,4442048
+RIL_18_3,RIL_18,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),6.0,left,,20,19,1716,2001,7,4330131
+RIL_18_4,RIL_18,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),6.0,left,,20,20,1785,2045,7,4530335
+RIL_18_5,RIL_18,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),6.0,left,,18,18,1596,1841,7,4101447
+RIL_19_1,RIL_19,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,23,23,2048,2311,7,5075054
+RIL_19_10,RIL_19,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,24,22,1617,1921,7,4636829
+RIL_19_2,RIL_19,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,23,22,1793,2229,7,4751200
+RIL_19_3,RIL_19,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,20,23,1752,2201,7,4622801
+RIL_19_4,RIL_19,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,21,22,1828,2164,7,4589446
+RIL_19_5,RIL_19,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,22,22,1502,1984,7,4452757
+RIL_19_6,RIL_19,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,24,23,1743,2084,7,4837202
+RIL_19_7,RIL_19,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,24,24,1744,2038,7,4894844
+RIL_19_8,RIL_19,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,23,22,1628,2029,7,4573083
+RIL_19_9,RIL_19,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,23,23,1666,2029,7,4638577
+RIL_2_1,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,ambidextrous,,17,17,968,1240,7,2457437
+RIL_2_2,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,ambidextrous,,17,17,845,1040,7,2295281
+RIL_2_3,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,ambidextrous,,19,18,1107,1368,7,2694718
+RIL_2_4,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,ambidextrous,,18,18,1179,1464,7,2762238
+RIL_2_5,RIL_2,RIL,neuro,MTw Awinda XSens,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,ambidextrous,,18,17,1264,1498,7,2763118
+RIL_20_1,RIL_20,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,18,18,1210,1448,7,3281111
+RIL_20_2,RIL_20,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,18,18,1267,1496,7,3341680
+RIL_20_3,RIL_20,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,18,1145,1361,7,3190001
+RIL_20_4,RIL_20,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,18,1100,1329,7,3107723
+RIL_20_5,RIL_20,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,18,19,1071,1301,7,3238531
+RIL_21_1,RIL_21,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,21,22,1723,1915,7,4282396
+RIL_21_2,RIL_21,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,21,21,1794,2021,7,4188752
+RIL_21_3,RIL_21,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,23,24,1967,2179,7,4870764
+RIL_21_4,RIL_21,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,25,24,1981,2193,7,5033430
+RIL_21_5,RIL_21,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,24,24,2014,2217,7,4936506
+RIL_22_1,RIL_22,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),8.0,,right,33,32,4553,5500,7,11738038
+RIL_22_2,RIL_22,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),8.0,,right,32,31,4131,5199,7,11233659
+RIL_22_3,RIL_22,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),8.0,,right,31,32,4287,5218,7,11138994
+RIL_22_4,RIL_22,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),8.0,,right,32,32,4309,5321,7,11578677
+RIL_22_5,RIL_22,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),8.0,,right,34,32,4705,5681,7,11939862
+RIL_23_1,RIL_23,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,22,22,1856,2140,7,4793343
+RIL_23_2,RIL_23,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,20,20,1753,2013,7,4489798
+RIL_23_3,RIL_23,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,19,20,1771,2135,7,4326357
+RIL_23_4,RIL_23,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,19,19,1619,1970,7,4244269
+RIL_23_5,RIL_23,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,20,22,1598,2079,7,4468908
+RIL_24_1,RIL_24,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,29,31,2891,3276,7,6771251
+RIL_24_10,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,28,25,1590,1944,7,3836756
+RIL_24_2,RIL_24,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,25,25,1874,2482,7,5151828
+RIL_24_3,RIL_24,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,25,26,1754,2166,7,4755807
+RIL_24_4,RIL_24,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,27,27,2023,2361,7,5261052
+RIL_24_5,RIL_24,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,29,29,2085,2418,7,5571951
+RIL_24_6,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,29,25,1869,2347,7,4268543
+RIL_24_7,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,28,25,1698,2192,7,4041249
+RIL_24_8,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,28,26,1874,2219,7,4187123
+RIL_24_9,RIL_24,RIL,neuro,MTw Awinda XSens,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,28,26,1759,2147,7,3903321
+RIL_25_1,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,26,26,1735,1915,7,4213390
+RIL_25_2,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,25,25,1825,2067,7,4099192
+RIL_25_3,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,23,24,1573,1851,7,3898116
+RIL_25_4,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,27,28,1799,2086,7,4359026
+RIL_25_5,RIL_25,RIL,neuro,MTw Awinda XSens,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,26,27,1672,1960,7,4188217
+RIL_26_1,RIL_26,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,44,45,2526,3249,7,7245294
+RIL_26_2,RIL_26,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,50,48,2952,3587,7,7724895
+RIL_26_3,RIL_26,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,43,43,2624,3149,7,7250968
+RIL_26_4,RIL_26,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,41,41,2063,2625,7,6456736
+RIL_26_5,RIL_26,RIL,neuro,TechnoConcept,100.0,2,5,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,68,65,2762,3558,7,9914846
+RIL_26_6,RIL_26,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,64,63,2399,3148,7,8685773
+RIL_27_1,RIL_27,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),7.0,left,,23,22,1310,1515,7,3649406
+RIL_27_10,RIL_27,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),5.0,left,,24,23,1373,1664,7,3988561
+RIL_27_2,RIL_27,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),7.0,left,,23,23,1445,1656,7,3644537
+RIL_27_3,RIL_27,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),7.0,left,,23,22,1293,1528,7,3705772
+RIL_27_4,RIL_27,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),7.0,left,,21,21,1279,1490,7,3463947
+RIL_27_5,RIL_27,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),7.0,left,,22,21,1276,1527,7,3379832
+RIL_27_6,RIL_27,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),5.0,left,,24,23,1830,2123,7,4528048
+RIL_27_7,RIL_27,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),5.0,left,,23,23,1416,1695,7,3823137
+RIL_27_8,RIL_27,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),5.0,left,,23,22,1322,1625,7,3613493
+RIL_27_9,RIL_27,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),5.0,left,,23,22,1299,1538,7,3715008
+RIL_28_1,RIL_28,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,32,33,1746,2212,7,5048642
+RIL_28_10,RIL_28,RIL,neuro,TechnoConcept,100.0,3,10,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,28,29,2201,2699,7,5102081
+RIL_28_11,RIL_28,RIL,neuro,TechnoConcept,100.0,3,11,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,29,28,1762,2242,7,4774088
+RIL_28_12,RIL_28,RIL,neuro,TechnoConcept,100.0,3,12,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,30,28,1731,2246,7,4610105
+RIL_28_13,RIL_28,RIL,neuro,TechnoConcept,100.0,3,13,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,28,28,1558,2104,7,4587424
+RIL_28_14,RIL_28,RIL,neuro,TechnoConcept,100.0,3,14,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,26,27,1393,1749,7,4144442
+RIL_28_15,RIL_28,RIL,neuro,TechnoConcept,100.0,4,15,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,36,36,2563,3273,7,6643476
+RIL_28_16,RIL_28,RIL,neuro,TechnoConcept,100.0,4,16,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,32,33,1990,2591,7,5696416
+RIL_28_17,RIL_28,RIL,neuro,TechnoConcept,100.0,4,17,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,32,33,2150,2583,7,5813572
+RIL_28_18,RIL_28,RIL,neuro,TechnoConcept,100.0,4,18,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,31,32,2003,2504,7,5749933
+RIL_28_19,RIL_28,RIL,neuro,TechnoConcept,100.0,4,19,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,29,30,1838,2240,7,5212280
+RIL_28_2,RIL_28,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,31,31,1742,2148,7,5156594
+RIL_28_3,RIL_28,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,31,31,2035,2492,7,5250966
+RIL_28_4,RIL_28,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,33,33,2016,2532,7,5325712
+RIL_28_5,RIL_28,RIL,neuro,TechnoConcept,100.0,2,5,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,44,42,3144,3616,7,7571149
+RIL_28_6,RIL_28,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,41,40,2310,2808,7,6463947
+RIL_28_7,RIL_28,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,42,41,2691,3182,7,7001406
+RIL_28_8,RIL_28,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,42,42,2655,3140,7,6904976
+RIL_28_9,RIL_28,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,41,41,2236,2703,7,6411737
+RIL_29_1,RIL_29,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,38,38,2105,2513,7,6032479
+RIL_29_10,RIL_29,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,48,48,2657,3304,7,7796288
+RIL_29_11,RIL_29,RIL,neuro,TechnoConcept,100.0,3,11,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,41,39,2271,2751,7,6279499
+RIL_29_12,RIL_29,RIL,neuro,TechnoConcept,100.0,3,12,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,40,42,1914,2511,7,5641575
+RIL_29_13,RIL_29,RIL,neuro,TechnoConcept,100.0,3,13,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,39,40,1946,2325,7,5491431
+RIL_29_14,RIL_29,RIL,neuro,TechnoConcept,100.0,3,14,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,47,48,1805,2343,7,6046429
+RIL_29_15,RIL_29,RIL,neuro,TechnoConcept,100.0,3,15,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,39,39,1857,2329,7,5425064
+RIL_29_2,RIL_29,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,42,42,2404,2833,7,7083675
+RIL_29_3,RIL_29,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,39,38,2377,2707,7,6410600
+RIL_29_4,RIL_29,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,41,41,2351,2795,7,6642769
+RIL_29_5,RIL_29,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,42,42,2171,3078,7,6886948
+RIL_29_6,RIL_29,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,43,42,2263,2960,7,6910812
+RIL_29_7,RIL_29,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,43,41,1999,2537,7,6704196
+RIL_29_8,RIL_29,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,36,36,2117,2632,7,6172251
+RIL_29_9,RIL_29,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),11.0,right,,40,40,2051,2627,7,6644281
+RIL_3_1,RIL_3,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,18,18,1107,1354,7,2994027
+RIL_3_2,RIL_3,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,18,17,1004,1196,7,2824692
+RIL_3_3,RIL_3,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,17,17,909,1164,7,2761368
+RIL_3_4,RIL_3,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,17,18,992,1236,7,2864040
+RIL_3_5,RIL_3,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,18,17,976,1235,7,2895795
+RIL_30_1,RIL_30,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,24,23,1630,1856,7,4272633
+RIL_30_2,RIL_30,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,22,21,1350,1507,7,3380204
+RIL_30_3,RIL_30,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,21,22,1374,1550,7,3492181
+RIL_30_4,RIL_30,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,22,21,1064,1258,7,3034285
+RIL_30_5,RIL_30,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,23,22,1182,1441,7,3435108
+RIL_31_1,RIL_31,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,25,25,1795,2113,7,4504643
+RIL_31_10,RIL_31,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,23,23,1323,1613,7,3675926
+RIL_31_11,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,3,11,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,24,23,1370,1747,7,3396057
+RIL_31_12,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,3,12,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,25,24,1532,1797,7,3573535
+RIL_31_13,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,3,13,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,24,23,1533,1896,7,3640752
+RIL_31_14,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,3,14,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,25,24,1507,1794,7,3578157
+RIL_31_15,RIL_31,RIL,neuro,MTw Awinda XSens,100.0,3,15,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,23,23,1424,1723,7,3478060
+RIL_31_2,RIL_31,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,26,26,1866,2156,7,4462224
+RIL_31_3,RIL_31,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,26,25,1798,2047,7,5025724
+RIL_31_4,RIL_31,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,26,28,1796,2114,7,4685785
+RIL_31_5,RIL_31,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,27,27,1806,2089,7,4557480
+RIL_31_6,RIL_31,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,24,24,1394,1675,7,3903967
+RIL_31_7,RIL_31,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,25,24,1469,1736,7,3950822
+RIL_31_8,RIL_31,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,23,24,1458,1724,7,3843610
+RIL_31_9,RIL_31,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),8.0,left,,23,22,1401,1692,7,3824006
+RIL_32_1,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,22,22,1539,1891,7,3241751
+RIL_32_10,RIL_32,RIL,neuro,TechnoConcept,100.0,3,10,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,22,23,1168,1425,7,3370699
+RIL_32_11,RIL_32,RIL,neuro,TechnoConcept,100.0,3,11,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,24,1433,1721,7,3805462
+RIL_32_12,RIL_32,RIL,neuro,TechnoConcept,100.0,3,12,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,22,23,1346,1603,7,3540488
+RIL_32_13,RIL_32,RIL,neuro,TechnoConcept,100.0,3,13,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,23,22,1224,1497,7,3413733
+RIL_32_14,RIL_32,RIL,neuro,TechnoConcept,100.0,3,14,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,23,22,1275,1548,7,3504934
+RIL_32_15,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,4,15,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,23,23,1120,1413,7,2821922
+RIL_32_16,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,4,16,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,22,23,1022,1264,7,2637815
+RIL_32_17,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,4,17,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,23,22,1192,1432,7,2736032
+RIL_32_18,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,4,18,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,25,24,1102,1342,7,2840608
+RIL_32_19,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,4,19,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,23,25,1077,1367,7,2908764
+RIL_32_2,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,23,23,1573,1877,7,3263406
+RIL_32_20,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,5,20,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,23,22,1509,1777,7,3180893
+RIL_32_21,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,5,21,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,23,22,1400,1668,7,3110692
+RIL_32_22,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,5,22,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,23,22,1471,1786,7,3171656
+RIL_32_23,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,5,23,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,23,23,1423,1785,7,3155079
+RIL_32_24,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,5,24,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,24,23,1478,1760,7,3251909
+RIL_32_3,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,22,22,1556,1864,7,3244506
+RIL_32_4,RIL_32,RIL,neuro,MTw Awinda XSens,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,22,23,1525,1855,7,3240851
+RIL_32_5,RIL_32,RIL,neuro,TechnoConcept,100.0,2,5,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,24,24,1212,1429,7,3670119
+RIL_32_6,RIL_32,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,22,22,1233,1500,7,3664561
+RIL_32_7,RIL_32,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,21,23,1076,1296,7,3294421
+RIL_32_8,RIL_32,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,22,22,1175,1392,7,3394273
+RIL_32_9,RIL_32,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,23,22,1094,1341,7,3421388
+RIL_33_1,RIL_33,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,21,21,1210,1377,7,3423146
+RIL_33_2,RIL_33,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,22,21,1314,1480,7,3676367
+RIL_33_3,RIL_33,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,20,20,1195,1361,7,3266094
+RIL_33_4,RIL_33,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,20,22,1221,1442,7,3448655
+RIL_33_5,RIL_33,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,21,21,1280,1474,7,3538183
+RIL_34_1,RIL_34,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,21,21,1328,1582,7,3511614
+RIL_34_2,RIL_34,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,22,22,1220,1448,7,3335595
+RIL_34_3,RIL_34,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,21,21,1338,1613,7,3449595
+RIL_34_4,RIL_34,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,22,21,1189,1407,7,3349452
+RIL_34_5,RIL_34,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,22,21,1241,1505,7,3377184
+RIL_35_1,RIL_35,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,20,19,1455,1752,7,3670161
+RIL_35_10,RIL_35,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,19,18,1143,1340,7,3107727
+RIL_35_2,RIL_35,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,19,18,1207,1458,7,3278886
+RIL_35_3,RIL_35,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,18,1390,1628,7,3372787
+RIL_35_4,RIL_35,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,20,19,1525,1799,7,3842389
+RIL_35_5,RIL_35,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,19,18,1283,1539,7,3335959
+RIL_35_6,RIL_35,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,18,1260,1442,7,3230850
+RIL_35_7,RIL_35,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,17,1015,1242,7,2898322
+RIL_35_8,RIL_35,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,17,18,1220,1440,7,3205902
+RIL_35_9,RIL_35,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,17,17,1041,1241,7,2923214
+RIL_36_1,RIL_36,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,19,20,1759,2077,7,4595497
+RIL_36_2,RIL_36,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,18,19,1834,2151,7,4337584
+RIL_36_3,RIL_36,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,16,17,1642,1883,7,4076895
+RIL_36_4,RIL_36,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,17,17,1592,1880,7,4056140
+RIL_36_5,RIL_36,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,16,18,1702,1955,7,4332269
+RIL_37_1,RIL_37,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,23,27,2151,2448,7,4658449
+RIL_37_2,RIL_37,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,36,38,2179,2504,7,6234551
+RIL_37_3,RIL_37,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,38,41,2397,2794,7,6608602
+RIL_37_4,RIL_37,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,37,40,2093,2436,7,6360004
+RIL_37_5,RIL_37,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),5.0,,,39,41,2201,2518,7,6561610
+RIL_38_1,RIL_38,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,19,19,1303,1566,7,3353069
+RIL_38_10,RIL_38,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,17,928,1185,7,2744304
+RIL_38_11,RIL_38,RIL,neuro,TechnoConcept,100.0,3,11,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,15,15,1004,1234,7,2666435
+RIL_38_12,RIL_38,RIL,neuro,TechnoConcept,100.0,3,12,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,16,16,783,999,7,2405052
+RIL_38_13,RIL_38,RIL,neuro,TechnoConcept,100.0,3,13,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,17,16,854,1082,7,2524819
+RIL_38_14,RIL_38,RIL,neuro,TechnoConcept,100.0,3,14,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,17,16,886,1127,7,2582221
+RIL_38_15,RIL_38,RIL,neuro,TechnoConcept,100.0,3,15,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,17,17,909,1064,7,2601252
+RIL_38_16,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,4,16,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,18,1271,1469,7,2798071
+RIL_38_17,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,4,17,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,18,18,1169,1406,7,2596236
+RIL_38_18,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,4,18,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,19,17,1307,1530,7,2784556
+RIL_38_19,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,4,19,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,17,1171,1505,7,2631310
+RIL_38_2,RIL_38,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,18,19,1339,1569,7,3362170
+RIL_38_20,RIL_38,RIL,neuro,MTw Awinda XSens,100.0,4,20,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,17,1272,1478,7,2703236
+RIL_38_3,RIL_38,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,18,19,1323,1494,7,3402092
+RIL_38_4,RIL_38,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,18,20,1391,1581,7,3443830
+RIL_38_5,RIL_38,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,19,18,1389,1596,7,3500014
+RIL_38_6,RIL_38,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,18,17,969,1232,7,2903734
+RIL_38_7,RIL_38,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,16,863,1143,7,2663011
+RIL_38_8,RIL_38,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,16,892,1151,7,2621905
+RIL_38_9,RIL_38,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,17,17,957,1226,7,2809118
+RIL_39_1,RIL_39,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),12.0,right,,32,31,3045,3381,7,7693396
+RIL_39_10,RIL_39,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,24,23,1867,2388,7,5346614
+RIL_39_2,RIL_39,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),12.0,right,,30,29,2954,3311,7,7923106
+RIL_39_3,RIL_39,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),12.0,right,,34,32,3244,3670,7,8605461
+RIL_39_4,RIL_39,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),12.0,right,,31,31,2877,3191,7,7508942
+RIL_39_5,RIL_39,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),12.0,right,,28,28,2685,3060,7,6926440
+RIL_39_6,RIL_39,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,18,19,2132,2359,7,4456406
+RIL_39_7,RIL_39,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,25,25,2165,2390,7,5929130
+RIL_39_8,RIL_39,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,26,26,2140,2415,7,5837901
+RIL_39_9,RIL_39,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,24,23,1802,2201,7,5294088
+RIL_4_1,RIL_4,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,68,72,9242,10880,7,23428490
+RIL_4_2,RIL_4,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,62,65,8203,9234,7,16502353
+RIL_4_3,RIL_4,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,66,68,6930,7923,7,16344316
+RIL_4_4,RIL_4,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,69,69,6323,7265,7,15826394
+RIL_4_5,RIL_4,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,80,79,8089,9644,7,19427973
+RIL_40_1,RIL_40,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,17,1347,1536,7,3468159
+RIL_40_2,RIL_40,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,16,1184,1387,7,3320711
+RIL_40_3,RIL_40,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,17,1193,1369,7,3084483
+RIL_40_4,RIL_40,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,17,1352,1555,7,3412402
+RIL_40_5,RIL_40,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,22,21,1420,1701,7,3709048
+RIL_40_6,RIL_40,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),0.0,right,,21,21,1198,1530,7,3437427
+RIL_40_7,RIL_40,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),0.0,right,,20,20,1127,1439,7,3115337
+RIL_40_8,RIL_40,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),0.0,right,,20,20,988,1240,7,2904757
+RIL_40_9,RIL_40,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),0.0,right,,20,19,1034,1353,7,2968166
+RIL_41_1,RIL_41,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,18,1401,1627,7,3307066
+RIL_41_10,RIL_41,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,17,17,1002,1217,7,2754987
+RIL_41_2,RIL_41,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,17,17,1343,1638,7,3313316
+RIL_41_3,RIL_41,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,17,1425,1598,7,3229890
+RIL_41_4,RIL_41,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,17,17,1310,1458,7,3181073
+RIL_41_5,RIL_41,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,17,16,1366,1525,7,3243388
+RIL_41_6,RIL_41,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,19,18,1193,1394,7,3163745
+RIL_41_7,RIL_41,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,17,17,959,1168,7,2736383
+RIL_41_8,RIL_41,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,17,1009,1236,7,2785230
+RIL_41_9,RIL_41,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,16,877,1078,7,2529004
+RIL_42_1,RIL_42,RIL,neuro,MTw Awinda XSens,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,left,,68,76,5634,6823,7,15379726
+RIL_42_2,RIL_42,RIL,neuro,MTw Awinda XSens,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,left,,73,77,6197,7643,7,15550399
+RIL_43_1,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,16,1063,1229,7,2384676
+RIL_43_2,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,16,982,1169,7,2339083
+RIL_43_3,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,15,952,1168,7,2278538
+RIL_43_4,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,16,910,1123,7,2219254
+RIL_43_5,RIL_43,RIL,neuro,MTw Awinda XSens,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,16,15,877,1054,7,2161091
+RIL_44_1,RIL_44,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,22,24,1856,2218,7,4811900
+RIL_44_10,RIL_44,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,27,27,1459,2001,7,4686189
+RIL_44_2,RIL_44,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,22,23,1718,2143,7,4565997
+RIL_44_3,RIL_44,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,22,22,1661,2037,7,4481764
+RIL_44_4,RIL_44,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,23,23,1130,1504,7,3899053
+RIL_44_5,RIL_44,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,22,23,1632,1962,7,4329791
+RIL_44_6,RIL_44,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,27,27,1907,2289,7,4895403
+RIL_44_7,RIL_44,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,26,28,1651,2146,7,4705338
+RIL_44_8,RIL_44,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,28,27,1545,1921,7,4489565
+RIL_44_9,RIL_44,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),8.0,,,26,25,1532,1961,7,4496743
+RIL_45_1,RIL_45,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,16,14,979,1164,7,2585856
+RIL_45_2,RIL_45,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,14,12,892,1016,7,2303726
+RIL_45_3,RIL_45,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,13,12,947,1065,7,2393104
+RIL_45_4,RIL_45,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,14,13,894,1053,7,2428693
+RIL_45_5,RIL_45,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),4.0,right,,14,13,685,876,7,2156833
+RIL_46_1,RIL_46,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,23,24,1770,1999,7,4622121
+RIL_46_10,RIL_46,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,27,27,2100,2537,7,5480393
+RIL_46_11,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,3,11,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,21,21,1168,1620,7,3745231
+RIL_46_12,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,3,12,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,21,22,1507,1844,7,3615144
+RIL_46_13,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,3,13,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,20,20,1442,1977,7,3707099
+RIL_46_14,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,3,14,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,21,21,1183,1690,7,3317967
+RIL_46_15,RIL_46,RIL,neuro,MTw Awinda XSens,100.0,3,15,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,23,21,1197,1651,7,3746753
+RIL_46_2,RIL_46,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,25,25,1861,2207,7,5056705
+RIL_46_3,RIL_46,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,25,25,1693,2187,7,4555322
+RIL_46_4,RIL_46,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,24,24,1768,2099,7,4607869
+RIL_46_5,RIL_46,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,25,23,1819,2176,7,4530466
+RIL_46_6,RIL_46,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,26,26,2285,2579,7,5852347
+RIL_46_7,RIL_46,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,21,23,2041,2614,7,4557553
+RIL_46_8,RIL_46,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,26,28,2243,2473,7,5560270
+RIL_46_9,RIL_46,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),8.0,right,,26,26,2072,2328,7,5383218
+RIL_47_1,RIL_47,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,18,17,1211,1439,7,3220954
+RIL_47_2,RIL_47,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,18,17,1106,1476,7,3148993
+RIL_47_3,RIL_47,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,16,17,1129,1384,7,3114135
+RIL_47_4,RIL_47,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,16,16,1178,1449,7,3123833
+RIL_47_5,RIL_47,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),5.0,right,,16,17,1125,1386,7,3028383
+RIL_48_1,RIL_48,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,29,29,1786,2077,7,5154351
+RIL_48_10,RIL_48,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,22,23,1364,1654,7,3830976
+RIL_48_2,RIL_48,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,28,27,1667,1984,7,4852957
+RIL_48_3,RIL_48,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,29,29,2187,2488,7,5584083
+RIL_48_4,RIL_48,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,26,27,1712,2168,7,5005346
+RIL_48_5,RIL_48,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,26,27,1798,2128,7,5081565
+RIL_48_6,RIL_48,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,22,23,1564,1829,7,4125415
+RIL_48_7,RIL_48,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,21,22,1520,1758,7,3963863
+RIL_48_8,RIL_48,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,22,23,1418,1673,7,3925864
+RIL_48_9,RIL_48,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),9.0,right,,21,22,1264,1506,7,3680083
+RIL_49_1,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,22,22,1361,1609,7,3057882
+RIL_49_2,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,24,24,1253,1544,7,3837666
+RIL_49_3,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,23,23,1230,1494,7,3014570
+RIL_49_4,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,23,24,1283,1520,7,3145755
+RIL_49_5,RIL_49,RIL,neuro,MTw Awinda XSens,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,23,23,1306,1576,7,3175658
+RIL_5_1,RIL_5,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,26,27,1906,2486,7,5163872
+RIL_5_2,RIL_5,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,25,26,1793,2141,7,4734238
+RIL_5_3,RIL_5,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,25,24,1711,2101,7,4670960
+RIL_5_4,RIL_5,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,24,25,1809,2152,7,4737887
+RIL_5_5,RIL_5,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),Not evaluated,right,,24,26,1675,2086,7,4638651
+RIL_50_1,RIL_50,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,30,30,1938,2192,7,4731679
+RIL_50_10,RIL_50,RIL,neuro,TechnoConcept,100.0,2,10,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,24,24,1156,1454,7,3559274
+RIL_50_11,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,3,11,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,23,25,1323,1582,7,3309316
+RIL_50_12,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,3,12,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,27,27,1175,1536,7,3170964
+RIL_50_13,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,3,13,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,23,25,1194,1470,7,2984409
+RIL_50_14,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,3,14,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,23,24,1263,1540,7,3096617
+RIL_50_15,RIL_50,RIL,neuro,MTw Awinda XSens,100.0,3,15,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,25,24,1168,1492,7,3077964
+RIL_50_2,RIL_50,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,30,30,1781,2072,7,4701762
+RIL_50_3,RIL_50,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,28,26,1725,2039,7,4659689
+RIL_50_4,RIL_50,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,27,26,1758,2011,7,4369419
+RIL_50_5,RIL_50,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,28,25,1885,2160,7,4561585
+RIL_50_6,RIL_50,RIL,neuro,TechnoConcept,100.0,2,6,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,27,26,1607,1900,7,4304015
+RIL_50_7,RIL_50,RIL,neuro,TechnoConcept,100.0,2,7,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,28,27,1182,1510,7,3887082
+RIL_50_8,RIL_50,RIL,neuro,TechnoConcept,100.0,2,8,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,28,27,1632,1926,7,4323081
+RIL_50_9,RIL_50,RIL,neuro,TechnoConcept,100.0,2,9,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,27,27,1672,1967,7,4472933
+RIL_51_1,RIL_51,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,21,22,1717,2166,7,4439935
+RIL_51_2,RIL_51,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,22,22,1500,1881,7,4380673
+RIL_51_3,RIL_51,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,26,27,1930,2306,7,4917351
+RIL_51_4,RIL_51,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,21,22,1509,1882,7,4208665
+RIL_51_5,RIL_51,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,25,1297,1764,7,4297914
+RIL_6_1,RIL_6,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,25,1824,2181,7,5197199
+RIL_6_2,RIL_6,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,24,1653,2078,7,4988238
+RIL_6_3,RIL_6,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,24,1649,2117,7,4874311
+RIL_6_4,RIL_6,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,24,25,2005,2534,7,5633164
+RIL_6_5,RIL_6,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),6.0,right,,23,24,1740,2072,7,4805506
+RIL_7_1,RIL_7,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,39,36,2473,3036,7,7118682
+RIL_7_2,RIL_7,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,34,32,2247,2828,7,6221607
+RIL_7_3,RIL_7,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,42,40,2542,2995,7,6060400
+RIL_7_4,RIL_7,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,31,29,1705,2387,7,5265540
+RIL_7_5,RIL_7,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),7.0,right,,35,36,1892,2688,7,6131133
+RIL_8_1,RIL_8,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,18,1056,1324,7,3282584
+RIL_8_2,RIL_8,RIL,neuro,TechnoConcept,100.0,1,2,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,17,1144,1449,7,3307553
+RIL_8_3,RIL_8,RIL,neuro,TechnoConcept,100.0,1,3,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,18,1131,1499,7,3359181
+RIL_8_4,RIL_8,RIL,neuro,TechnoConcept,100.0,1,4,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,17,17,1098,1448,7,3205965
+RIL_8_5,RIL_8,RIL,neuro,TechnoConcept,100.0,1,5,radiation-induced leukoencephalopathy,mSS (/30),2.0,right,,18,17,1068,1327,7,3159123
+RIL_9_1,RIL_9,RIL,neuro,TechnoConcept,100.0,1,1,radiation-induced leukoencephalopathy,mSS (/30),10.0,right,,58,53,1734,2426,7,8068736

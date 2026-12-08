@@ -1,0 +1,13 @@
+cohort,device,trials,packet_loss_intervals,missing_samples,zero_sensor_trials,stationary_trials,stationary_duration_s,partial_trials
+ACL,MTw Awinda XSens,60,468,516,0,60,336.81,32
+CIPN,MTw Awinda XSens,5,483,691,0,5,9.29,4
+CIPN,TechnoConcept,93,0,0,0,93,452.29,0
+CVA,TechnoConcept,128,0,0,0,125,376.3,0
+HOA,MTw Awinda XSens,74,921,1154,0,74,447.1,46
+HS,MTw Awinda XSens,261,8565,11975,0,253,1153.4,207
+HS,TechnoConcept,99,0,0,0,81,260.95,0
+KOA,MTw Awinda XSens,78,1345,3029,0,76,445.45,50
+PD,MTw Awinda XSens,25,3455,7185,0,20,49.3,23
+PD,TechnoConcept,135,0,0,0,133,555.23,0
+RIL,MTw Awinda XSens,66,7395,16169,0,61,234.46,57
+RIL,TechnoConcept,332,0,0,5,316,1388.47,0
