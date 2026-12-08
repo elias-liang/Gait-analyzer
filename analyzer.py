@@ -1,227 +1,1122 @@
-import io
-import os
+"""Core analytics engine for the Multi-IMU Clinical Gait Analysis System.
+
+Integrates:
+- Role A deliverables under `handoff_roleA/` (inventory, quality labels & summary,
+  dataset audit/unit/zero/empty JSON reports, and example multi-channel figures).
+- Role B deliverables (`gait_events.csv`, `trial_metrics.csv`, `subject_metrics.csv`).
+- Optional drop-in extras under `data_extras/` (`reference_events.csv`, `lb_trunk_features.csv`)
+  and `sample_trials/` (representative processed/raw IMU files for live waveform playback).
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
 import numpy as np
 import pandas as pd
+from scipy import stats
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+    roc_curve,
+)
+from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from signal_processor import evaluate_event_timestamps, read_tabular_flexible
+
+REPO_ROOT = Path(__file__).resolve().parent
+ROLE_A_DIR = REPO_ROOT / "handoff_roleA"
+ROLE_B_DIR = REPO_ROOT / "gait_outputs_final"
+EXTRAS_DIR = REPO_ROOT / "data_extras"
+SAMPLE_TRIALS_DIR = REPO_ROOT / "sample_trials"
+
+COHORT_LABELS = {
+    "HS": "健康对照 (HS)",
+    "HOA": "髋骨关节炎 (HOA)",
+    "KOA": "膝骨关节炎 (KOA)",
+    "ACL": "前交叉韧带损伤 (ACL)",
+    "CVA": "脑卒中 (CVA)",
+    "PD": "帕金森病 (PD)",
+    "CIPN": "化疗致周围神经病 (CIPN)",
+    "RIL": "放射性脑白质病 (RIL)",
+}
+
+GROUP_LABELS = {
+    "healthy": "健康 (healthy)",
+    "ortho": "骨科 (ortho)",
+    "neuro": "神经科 (neuro)",
+}
 
 
-def _read_csv_flexible(source):
-    """兼容本地文件路径与 Streamlit 上传对象，自动适配 UTF-8 / GBK 等编码。"""
-    if source is None:
-        return pd.DataFrame()
+def _first_existing(*candidates: Path) -> Path | None:
+    for p in candidates:
+        if p.exists():
+            return p
+    return None
 
-    if isinstance(source, (str, os.PathLike)):
-        if not os.path.exists(source):
-            return pd.DataFrame()
-        for enc in ("utf-8-sig", "utf-8", "gbk", "latin1"):
-            try:
-                df = pd.read_csv(source, encoding=enc)
-                df.columns = df.columns.astype(str).str.strip()
-                return df
-            except UnicodeDecodeError:
-                continue
-        raise ValueError(f"无法识别文件编码：{source}")
 
-    raw_bytes = source.getvalue() if hasattr(source, "getvalue") else source.read()
-    if not raw_bytes:
-        return pd.DataFrame()
-    for enc in ("utf-8-sig", "utf-8", "gbk", "latin1"):
-        try:
-            df = pd.read_csv(io.BytesIO(raw_bytes), encoding=enc)
-            df.columns = df.columns.astype(str).str.strip()
-            return df
-        except UnicodeDecodeError:
+def _read_json_safe(path: Path | None) -> dict[str, Any]:
+    if path is None or not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _discover_sample_trials() -> dict[str, dict[str, Path]]:
+    """Discover any local sample IMU signal files under `sample_trials/` or repo root."""
+    found: dict[str, dict[str, Path]] = {}
+    search_dirs = [SAMPLE_TRIALS_DIR, REPO_ROOT / "data" / "sample_trials"]
+    for base in search_dirs:
+        if not base.is_dir():
             continue
-    raise ValueError(f"无法识别上传文件编码：{getattr(source, 'name', 'uploaded.csv')}")
+        for p in sorted(base.rglob("*.txt")) + sorted(base.rglob("*.csv")):
+            name = p.name
+            if name.endswith("_processed_data.txt"):
+                tid = name.removesuffix("_processed_data.txt")
+                found.setdefault(tid, {})["processed"] = p
+            elif "_raw_data_" in name and name.endswith(".txt"):
+                tid, rest = name.split("_raw_data_", 1)
+                sensor = rest.removesuffix(".txt")
+                found.setdefault(tid, {})[f"raw_{sensor}"] = p
+            elif name.endswith(".csv"):
+                tid = p.stem
+                found.setdefault(tid, {})["csv"] = p
+        for mp in sorted(base.rglob("*_meta.json")):
+            tid = mp.name.removesuffix("_meta.json")
+            found.setdefault(tid, {})["meta"] = mp
+    return found
 
 
-def _compute_symmetry_index(df_trial, target_col):
+def _discover_example_figures() -> list[dict[str, str]]:
+    """Return Role A's verified example multi-channel waveform figures with annotations."""
+    fig_dir = ROLE_A_DIR / "examples" / "figures"
+    if not fig_dir.is_dir():
+        return []
+    descriptions = {
+        "HS_1_1_overview.png": (
+            "HS_1_1 全 4 传感器总览（processed）",
+            "健康对照基准：展示 HE/LB/LF/RF 四传感器三轴加速度与角速度；灰区为 U-turn（10.60–12.22 s），可见腰背 LB_Gyr_X 出现明显偏航转角峰，足部 Gyr_Y 叠加红(TO)/绿(HS)步态事件。",
+        ),
+        "HS_1_1_foot_gyro.png": (
+            "HS_1_1 双足矢状面角速度与步态事件",
+            "左右足 LF/RF 矢状面角速度（rad/s）周期性波形，清楚呈现摆动中峰与 TO/HS 交替节律。",
+        ),
+        "HS_1_1_aligned.png": (
+            "HS_1_1 原始多传感器时间对齐结果",
+            "基于去回绕 PacketCounter（100 Hz 公共网格）对齐 4 路 raw 传感器并标记短缺口插值位置。",
+        ),
+        "HS_1_1_LF_raw.png": (
+            "HS_1_1 左足原始信号（raw）",
+            "原始设备坐标系下的三轴 Acc/Gyr；静立段加速度模长约 9.8 m/s²，用于单位检查与丢包审计。",
+        ),
+        "HS_28_2_HE_raw.png": (
+            "HS_28_2 XSens 16位计数器回绕样例（raw HE）",
+            "XSens 起始 PacketCounter=64658，约 8.8 s 处跨过 65535 回绕，验证 loader 自动 unwrap 的必要性。",
+        ),
+        "HS_28_2_LF_aligned.png": (
+            "HS_28_2 去回绕对齐后的左足波形",
+            "unwrap + 对齐后时间轴恢复连续，无时间折返或步态周期错位。",
+        ),
+        "KOA_17_4_LF.png": (
+            "KOA_17_4 重度丢包试次（936 缺失样本）",
+            "全数据集丢包第 2 高试次（233 段缺口），展示重度丢包对 raw 连续性的影响及插值边界。",
+        ),
+        "PD_23_3_RF_aligned.png": (
+            "PD_23_3 帕金森受试者高丢包对齐波形（536 缺失样本）",
+            "帕金森病理步态叠加 177 段丢包缺口，直观体现真实临床穿戴数据中“病理变异 + 传输缺口”的耦合挑战。",
+        ),
+    }
+    items = []
+    for fname, (title, desc) in descriptions.items():
+        fpath = fig_dir / fname
+        if fpath.exists():
+            items.append({"filename": fname, "path": str(fpath), "title": title, "description": desc})
+    return items
+
+
+def _extract_step_and_coordination_tables(
+    df_events: pd.DataFrame,
+    df_quality_summary: pd.DataFrame,
+    df_quality_labels: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Build per-step rhythm series (`df_steps`) and per-trial bilateral coordination metrics (`df_coord`).
+
+    Strictly follows Role B & Role A rules:
+    - Never computes step intervals across the excluded U-turn boundary.
+    - Computes L->R and R->L step times separately to capture unilateral asymmetry (Step SI%).
+    - Computes per-foot IC/TC counts and valid physiological stance/swing durations where TC exists.
+    - Cross-references steps against packet_loss intervals from `quality_labels.csv`.
     """
-    计算左右脚时间对称性指数 SI(%) = |L - R| / (0.5 * (L + R)) * 100。
-    同时兼容两种表结构：
-    1. 宽表结构：列名中直接包含 left_*_time 和 right_*_time。
-    2. 长表结构：通过 foot / side / leg 列的值（left / right）区分左右脚，
-       自动优先选用真正分左右脚计算的跨步时间（stride_time），避免双脚合并步时相减全为 0。
-    """
-    df = df_trial.copy()
-    if "对称性指数(%)" in df.columns:
-        df = df.drop(columns=["对称性指数(%)"])
-    sym_summary = pd.DataFrame()
-    sym_col_used = None
+    if df_events is None or df_events.empty:
+        return pd.DataFrame(), pd.DataFrame()
 
-    # 方式 A：优先检查宽表左右分列
-    left_cols = [c for c in df.columns if "left" in c.lower() and "time" in c.lower()]
-    right_cols = [c for c in df.columns if "right" in c.lower() and "time" in c.lower()]
-    if left_cols and right_cols:
-        l_num = pd.to_numeric(df[left_cols[0]], errors="coerce")
-        r_num = pd.to_numeric(df[right_cols[0]], errors="coerce")
-        denom = (0.5 * (l_num + r_num)).replace(0, np.nan)
-        df["对称性指数(%)"] = ((np.abs(l_num - r_num) / denom) * 100).round(2)
-        sym_col_used = f"{left_cols[0]} vs {right_cols[0]}"
-        return df, sym_summary, sym_col_used
+    req_cols = {"trial_id", "foot", "event_type", "timestamp_s"}
+    if not req_cols.issubset(df_events.columns):
+        return pd.DataFrame(), pd.DataFrame()
 
-    # 方式 B：长表结构（通过 foot / side / leg 列区分 left / right）
-    foot_cols = [c for c in df.columns if any(k in c.lower() for k in ("foot", "side", "leg", "左右"))]
-    if foot_cols:
-        foot_col = foot_cols[0]
-        foot_norm = df[foot_col].astype(str).str.strip().str.lower()
-        side_series = np.where(
-            foot_norm.str.contains("left|^l$|左", regex=True),
-            "left",
-            np.where(foot_norm.str.contains("right|^r$|右", regex=True), "right", None),
+    ev = df_events.copy()
+    ev["timestamp_s"] = pd.to_numeric(ev["timestamp_s"], errors="coerce")
+    ev = ev.dropna(subset=["timestamp_s"]).sort_values(["trial_id", "timestamp_s"])
+
+    # U-turn bounds per trial
+    uturn_map: dict[str, tuple[float, float]] = {}
+    if df_quality_summary is not None and not df_quality_summary.empty and "uturn_start_s" in df_quality_summary.columns:
+        for row in df_quality_summary[["trial_id", "uturn_start_s", "uturn_duration_s"]].itertuples(index=False):
+            u0 = float(row.uturn_start_s) if pd.notna(row.uturn_start_s) else -1.0
+            ud = float(row.uturn_duration_s) if pd.notna(row.uturn_duration_s) else 0.0
+            if u0 >= 0 and ud > 0:
+                uturn_map[str(row.trial_id)] = (u0, u0 + ud)
+
+    # Packet-loss intervals per trial (approximate time overlay for context tagging)
+    pl_map: dict[str, list[tuple[float, float]]] = {}
+    if df_quality_labels is not None and not df_quality_labels.empty and "event_type" in df_quality_labels.columns:
+        pl_sub = df_quality_labels[df_quality_labels["event_type"] == "packet_loss"]
+        for tid, grp in pl_sub.groupby("trial_id", sort=False):
+            starts = pd.to_numeric(grp["start_time_s"], errors="coerce").to_numpy(dtype=float)
+            ends = pd.to_numeric(grp["end_time_s"], errors="coerce").to_numpy(dtype=float)
+            valid = np.isfinite(starts) & np.isfinite(ends)
+            if valid.any():
+                pl_map[str(tid)] = list(zip(starts[valid], ends[valid]))
+
+    # IC & TC counts per (trial_id, foot)
+    counts = ev.groupby(["trial_id", "foot", "event_type"]).size().unstack(fill_value=0)
+    ic_ev = ev[ev["event_type"] == "initial_contact"]
+
+    step_records: list[dict[str, Any]] = []
+    coord_records: list[dict[str, Any]] = []
+
+    for tid, grp in ic_ev.groupby("trial_id", sort=False):
+        tid_str = str(tid)
+        sub_id = str(grp["subject_id"].iloc[0]) if "subject_id" in grp.columns else ""
+        t = grp["timestamp_s"].to_numpy(dtype=float)
+        f = grp["foot"].astype(str).str.lower().to_numpy()
+
+        u0, u1 = uturn_map.get(tid_str, (-1.0, -1.0))
+        pl_intervals = pl_map.get(tid_str, [])
+        pl_starts = np.array([x[0] for x in pl_intervals], dtype=float) if pl_intervals else np.array([], dtype=float)
+        pl_ends = np.array([x[1] for x in pl_intervals], dtype=float) if pl_intervals else np.array([], dtype=float)
+
+        lr_steps: list[float] = []
+        rl_steps: list[float] = []
+        pre_steps: list[float] = []
+        post_steps: list[float] = []
+        straight_steps: list[float] = []
+        alt_ok = 0
+        alt_tot = 0
+
+        if u0 >= 0 and u1 > u0:
+            bout_specs = [
+                ("直行去程", t < u0),
+                ("转身段", (t >= u0) & (t <= u1)),
+                ("直行返程", t > u1),
+            ]
+        else:
+            bout_specs = [("直行", np.ones(len(t), dtype=bool))]
+
+        step_idx = 0
+        for bout_name, mask in bout_specs:
+            tb = t[mask]
+            fb = f[mask]
+            if len(tb) < 2:
+                continue
+            dts = np.diff(tb)
+            n_dts = len(dts)
+            for k in range(n_dts):
+                dt = float(dts[k])
+                if dt <= 0.15 or dt >= 2.8:
+                    continue
+                t0_s = float(tb[k])
+                t1_s = float(tb[k + 1])
+                f0, f1 = fb[k], fb[k + 1]
+                is_alt = f0 != f1
+
+                if bout_name != "转身段":
+                    alt_tot += 1
+                    if is_alt:
+                        alt_ok += 1
+
+                if not is_alt:
+                    continue
+
+                step_idx += 1
+                mid_s = 0.5 * (t0_s + t1_s)
+                near_turn = bool(u0 >= 0 and (abs(t1_s - u0) <= 0.8 or abs(t0_s - u1) <= 0.8))
+                is_edge = bool(bout_name != "转身段" and (k == 0 or k == n_dts - 1))
+                has_pl = bool(pl_starts.size and np.any((pl_starts <= t1_s) & (pl_ends >= t0_s)))
+
+                step_records.append(
+                    {
+                        "trial_id": tid_str,
+                        "subject_id": sub_id,
+                        "step_idx": step_idx,
+                        "start_s": round(t0_s, 3),
+                        "end_s": round(t1_s, 3),
+                        "mid_s": round(mid_s, 3),
+                        "step_time_s": round(dt, 4),
+                        "inst_cadence_spm": round(60.0 / dt, 2),
+                        "pair": "L→R" if f0 == "left" else "R→L",
+                        "bout": bout_name,
+                        "near_uturn": near_turn,
+                        "is_bout_edge": is_edge,
+                        "overlap_packet_loss": has_pl,
+                    }
+                )
+
+                if bout_name != "转身段":
+                    straight_steps.append(dt)
+                    if f0 == "left":
+                        lr_steps.append(dt)
+                    else:
+                        rl_steps.append(dt)
+                    if bout_name == "直行去程":
+                        pre_steps.append(dt)
+                    elif bout_name == "直行返程":
+                        post_steps.append(dt)
+
+        lr_mean = float(np.mean(lr_steps)) if lr_steps else np.nan
+        rl_mean = float(np.mean(rl_steps)) if rl_steps else np.nan
+        step_si = (
+            abs(lr_mean - rl_mean) / (0.5 * (lr_mean + rl_mean)) * 100.0
+            if np.isfinite(lr_mean) and np.isfinite(rl_mean) and (lr_mean + rl_mean) > 0
+            else np.nan
+        )
+        step_si_signed = (
+            (lr_mean - rl_mean) / (0.5 * (lr_mean + rl_mean)) * 100.0
+            if np.isfinite(lr_mean) and np.isfinite(rl_mean) and (lr_mean + rl_mean) > 0
+            else np.nan
+        )
+        pre_mean = float(np.mean(pre_steps)) if pre_steps else np.nan
+        post_mean = float(np.mean(post_steps)) if post_steps else np.nan
+        turn_shift = (
+            abs(post_mean - pre_mean) / pre_mean * 100.0
+            if np.isfinite(pre_mean) and np.isfinite(post_mean) and pre_mean > 0
+            else np.nan
         )
 
-        # 候选指标列：优先分脚独立的 stride_time / stance_time / swing_time，其次 step_time
-        stride_cols = [c for c in df.columns if "stride" in c.lower() and "time" in c.lower() and "cv" not in c.lower()]
-        stance_cols = [c for c in df.columns if ("stance" in c.lower() or "swing" in c.lower()) and "time" in c.lower()]
-        candidates = []
-        for col in stride_cols + stance_cols + ([target_col] if target_col else []):
-            if col and col in df.columns and col not in candidates:
-                candidates.append(col)
+        l_ic = int(counts.loc[(tid, "left"), "initial_contact"]) if (tid, "left") in counts.index and "initial_contact" in counts.columns else 0
+        r_ic = int(counts.loc[(tid, "right"), "initial_contact"]) if (tid, "right") in counts.index and "initial_contact" in counts.columns else 0
+        l_tc = int(counts.loc[(tid, "left"), "terminal_contact"]) if (tid, "left") in counts.index and "terminal_contact" in counts.columns else 0
+        r_tc = int(counts.loc[(tid, "right"), "terminal_contact"]) if (tid, "right") in counts.index and "terminal_contact" in counts.columns else 0
 
-        trial_cols = [
-            c for c in df.columns
-            if any(k in c.lower() for k in ("trial", "recording", "session")) and c != "subject_id"
+        coord_records.append(
+            {
+                "trial_id": tid_str,
+                "n_straight_steps": len(straight_steps),
+                "step_lr_mean_s": round(lr_mean, 4) if np.isfinite(lr_mean) else np.nan,
+                "step_rl_mean_s": round(rl_mean, 4) if np.isfinite(rl_mean) else np.nan,
+                "step_si_pct": round(step_si, 2) if np.isfinite(step_si) else np.nan,
+                "step_si_signed_pct": round(step_si_signed, 2) if np.isfinite(step_si_signed) else np.nan,
+                "alternation_pct": round(alt_ok / alt_tot * 100.0, 2) if alt_tot > 0 else np.nan,
+                "pre_turn_step_s": round(pre_mean, 4) if np.isfinite(pre_mean) else np.nan,
+                "post_turn_step_s": round(post_mean, 4) if np.isfinite(post_mean) else np.nan,
+                "pre_post_turn_shift_pct": round(turn_shift, 2) if np.isfinite(turn_shift) else np.nan,
+                "events_left_ic": l_ic,
+                "events_right_ic": r_ic,
+                "events_left_tc": l_tc,
+                "events_right_tc": r_tc,
+                "left_tc_ic_ratio_pct": round(l_tc / l_ic * 100.0, 1) if l_ic > 0 else np.nan,
+                "right_tc_ic_ratio_pct": round(r_tc / r_ic * 100.0, 1) if r_ic > 0 else np.nan,
+            }
+        )
+
+    return pd.DataFrame(step_records), pd.DataFrame(coord_records)
+
+
+def _pivot_trial_metrics_to_wide(df_trial_raw: pd.DataFrame) -> pd.DataFrame:
+    """Convert Role B's long-format trial_metrics (2 rows/trial) into 1 unique row per trial."""
+    df = df_trial_raw.copy()
+    df.columns = df.columns.astype(str).str.strip()
+
+    # Standardize subject_id column
+    if "subject_id" not in df.columns:
+        sub_cols = [
+            c
+            for c in df.columns
+            if any(k in c.lower() for k in ("subject", "participant", "sub_id", "patient", "受试者"))
+            and not any(ex in c.lower() for ex in ("trial", "recording", "session"))
         ]
-        group_keys = ["subject_id", trial_cols[0]] if trial_cols else ["subject_id"]
+        if sub_cols:
+            df = df.rename(columns={sub_cols[0]: "subject_id"})
+        else:
+            df["subject_id"] = "Subject_01"
+    df["subject_id"] = df["subject_id"].fillna("Unknown").astype(str)
 
-        fallback_pivoted = None
-        fallback_col = None
+    # Standardize trial_id column
+    if "trial_id" not in df.columns:
+        trial_cols = [c for c in df.columns if any(k in c.lower() for k in ("trial", "recording", "session"))]
+        if trial_cols:
+            df = df.rename(columns={trial_cols[0]: "trial_id"})
+        else:
+            df["trial_id"] = [f"Trial_{i + 1:04d}" for i in range(len(df))]
+    df["trial_id"] = df["trial_id"].astype(str)
 
-        for cand_col in candidates:
-            tmp = df[group_keys + [cand_col]].copy()
-            tmp["_side_norm"] = side_series
-            tmp[cand_col] = pd.to_numeric(tmp[cand_col], errors="coerce")
-            valid = tmp.dropna(subset=["_side_norm", cand_col])
-            if valid.empty or not {"left", "right"}.issubset(set(valid["_side_norm"].unique())):
-                continue
+    foot_cols = [c for c in df.columns if any(k in c.lower() for k in ("foot", "side", "leg", "左右"))]
+    if not foot_cols:
+        # Already wide format
+        wide = df.copy()
+        left_cols = [c for c in wide.columns if "left" in c.lower() and "time" in c.lower()]
+        right_cols = [c for c in wide.columns if "right" in c.lower() and "time" in c.lower()]
+        if left_cols and right_cols and "stride_si_pct" not in wide.columns:
+            lv = pd.to_numeric(wide[left_cols[0]], errors="coerce")
+            rv = pd.to_numeric(wide[right_cols[0]], errors="coerce")
+            denom = (0.5 * (lv + rv)).replace(0, np.nan)
+            wide["stride_si_pct"] = ((lv - rv).abs() / denom * 100.0).round(2)
+        return wide
 
-            pivoted = (
-                valid.groupby(group_keys + ["_side_norm"])[cand_col]
-                .mean()
-                .unstack("_side_norm")
-                .reset_index()
+    foot_col = foot_cols[0]
+    foot_norm = df[foot_col].astype(str).str.strip().str.lower()
+    df["_side"] = np.where(
+        foot_norm.str.contains("left|^l$|左", regex=True),
+        "left",
+        np.where(foot_norm.str.contains("right|^r$|右", regex=True), "right", "other"),
+    )
+
+    # Identify shared trial-level columns vs foot-specific columns
+    foot_specific_candidates = ["n_initial_contacts", "stride_time_mean_s", "stride_time_cv_pct"]
+    foot_specific = [c for c in foot_specific_candidates if c in df.columns]
+    shared_cols = [
+        c
+        for c in df.columns
+        if c not in set(foot_specific + [foot_col, "_side"])
+    ]
+
+    base = df.groupby("trial_id", sort=False)[shared_cols].first().reset_index(drop=True)
+    # Ensure trial_id is retained cleanly
+    if "trial_id" not in base.columns:
+        base.insert(0, "trial_id", df.groupby("trial_id", sort=False)["trial_id"].first().to_numpy())
+
+    for side in ("left", "right"):
+        sub = df[df["_side"] == side][["trial_id"] + foot_specific].drop_duplicates("trial_id")
+        rename_map = {c: f"{side}_{c}" for c in foot_specific}
+        base = base.merge(sub.rename(columns=rename_map), on="trial_id", how="left")
+
+    # Compute bilateral stride time summary & SI(%)
+    if "left_stride_time_mean_s" in base.columns and "right_stride_time_mean_s" in base.columns:
+        ls = pd.to_numeric(base["left_stride_time_mean_s"], errors="coerce")
+        rs = pd.to_numeric(base["right_stride_time_mean_s"], errors="coerce")
+        base["stride_time_mean_s"] = ((ls + rs) / 2.0).round(4)
+        denom = (0.5 * (ls + rs)).replace(0, np.nan)
+        base["stride_si_pct"] = ((ls - rs).abs() / denom * 100.0).round(2)
+        base["left_cadence_approx_spm"] = (120.0 / ls.replace(0, np.nan)).round(2)
+        base["right_cadence_approx_spm"] = (120.0 / rs.replace(0, np.nan)).round(2)
+    if "left_stride_time_cv_pct" in base.columns and "right_stride_time_cv_pct" in base.columns:
+        lcv = pd.to_numeric(base["left_stride_time_cv_pct"], errors="coerce")
+        rcv = pd.to_numeric(base["right_stride_time_cv_pct"], errors="coerce")
+        base["stride_time_cv_pct"] = ((lcv + rcv) / 2.0).round(2)
+
+    return base
+
+
+def load_base_bundle(
+    file_trial: Any = None,
+    file_events: Any = None,
+    file_compare: Any = None,
+    file_ref_events: Any = None,
+    file_lb_features: Any = None,
+) -> dict[str, Any]:
+    """Load and join all static project datasets once (designed to be wrapped in st.cache_data)."""
+    is_external = file_trial is not None
+
+    if is_external:
+        df_trial_raw = read_tabular_flexible(file_trial)
+        df_events = read_tabular_flexible(file_events)
+        df_compare = read_tabular_flexible(file_compare)
+        df_ref_events = read_tabular_flexible(file_ref_events)
+        df_lb_features = read_tabular_flexible(file_lb_features)
+        df_subject = pd.DataFrame()
+        df_inventory = pd.DataFrame()
+        df_quality_summary = pd.DataFrame()
+        df_quality_labels = pd.DataFrame()
+        df_quality_by_cohort = pd.DataFrame()
+        reports = {}
+        example_figures = []
+        sample_trials = {}
+    else:
+        trial_path = _first_existing(REPO_ROOT / "trial_metrics.csv", ROLE_B_DIR / "trial_metrics.csv")
+        events_path = _first_existing(REPO_ROOT / "gait_events.csv", ROLE_B_DIR / "gait_events.csv")
+        subj_path = _first_existing(REPO_ROOT / "subject_metrics.csv", ROLE_B_DIR / "subject_metrics.csv")
+
+        df_trial_raw = read_tabular_flexible(trial_path)
+        if df_trial_raw.empty:
+            return {"status": "error", "message": "未找到有效的 trial_metrics.csv。"}
+
+        df_events = read_tabular_flexible(events_path)
+        df_subject = read_tabular_flexible(subj_path)
+
+        # Role A metadata & quality tables
+        df_inventory = read_tabular_flexible(ROLE_A_DIR / "data" / "metadata" / "inventory.csv")
+        df_quality_summary = read_tabular_flexible(
+            ROLE_A_DIR / "data" / "processed" / "quality" / "quality_summary.csv"
+        )
+        df_quality_labels = read_tabular_flexible(
+            ROLE_A_DIR / "data" / "processed" / "quality" / "quality_labels.csv"
+        )
+        df_quality_by_cohort = read_tabular_flexible(
+            ROLE_A_DIR / "data" / "processed" / "quality" / "quality_by_cohort.csv"
+        )
+
+        # Optional drop-in extras (local or uploaded)
+        df_compare = read_tabular_flexible(file_compare or _first_existing(EXTRAS_DIR / "sensor_comparison.csv"))
+        df_ref_events = read_tabular_flexible(file_ref_events or _first_existing(EXTRAS_DIR / "reference_events.csv"))
+        df_lb_features = read_tabular_flexible(file_lb_features or _first_existing(EXTRAS_DIR / "lb_trunk_features.csv"))
+
+        reports = {
+            "audit": _read_json_safe(ROLE_A_DIR / "data" / "metadata" / "audit_report.json"),
+            "empty": _read_json_safe(ROLE_A_DIR / "data" / "metadata" / "empty_field_report.json"),
+            "zero": _read_json_safe(ROLE_A_DIR / "data" / "metadata" / "zero_sensor_report.json"),
+            "unit": _read_json_safe(ROLE_A_DIR / "data" / "metadata" / "unit_anomaly_report.json"),
+        }
+        example_figures = _discover_example_figures()
+        sample_trials = _discover_sample_trials()
+
+    # 1. Pivot trial metrics cleanly to 1 unique row per trial
+    df_master = _pivot_trial_metrics_to_wide(df_trial_raw)
+
+    # 2. Merge Role A inventory & quality summary
+    if not df_inventory.empty and "trial_id" in df_inventory.columns:
+        inv_cols = [c for c in df_inventory.columns if c not in df_master.columns or c == "trial_id"]
+        df_master = df_master.merge(df_inventory[inv_cols], on="trial_id", how="left")
+
+    if not df_quality_summary.empty and "trial_id" in df_quality_summary.columns:
+        qs_cols = [c for c in df_quality_summary.columns if c not in df_master.columns or c == "trial_id"]
+        df_master = df_master.merge(df_quality_summary[qs_cols], on="trial_id", how="left")
+
+    # Infer cohort if inventory absent
+    if "cohort" not in df_master.columns:
+        df_master["cohort"] = df_master["subject_id"].astype(str).str.split("_").str[0]
+    if "group" not in df_master.columns:
+        group_map = {
+            "HS": "healthy",
+            "HOA": "ortho",
+            "KOA": "ortho",
+            "ACL": "ortho",
+            "CVA": "neuro",
+            "PD": "neuro",
+            "CIPN": "neuro",
+            "RIL": "neuro",
+        }
+        df_master["group"] = df_master["cohort"].map(group_map).fillna("unknown")
+
+    # 3. Extract step-level series & bilateral coordination from gait_events.csv
+    df_steps, df_coord = _extract_step_and_coordination_tables(df_events, df_quality_summary, df_quality_labels)
+    if not df_coord.empty:
+        coord_cols = [c for c in df_coord.columns if c not in df_master.columns or c == "trial_id"]
+        df_master = df_master.merge(df_coord[coord_cols], on="trial_id", how="left")
+
+    # Event coverage against meta.json reference pairs (remember: gaitmap seeds N-1 strides from N HS!)
+    if {"events_left_ic", "n_left_event_pairs"}.issubset(df_master.columns):
+        l_exp = (pd.to_numeric(df_master["n_left_event_pairs"], errors="coerce") - 1).clip(lower=1)
+        r_exp = (pd.to_numeric(df_master["n_right_event_pairs"], errors="coerce") - 1).clip(lower=1)
+        df_master["left_ic_coverage_pct"] = (df_master["events_left_ic"] / l_exp * 100.0).round(2)
+        df_master["right_ic_coverage_pct"] = (df_master["events_right_ic"] / r_exp * 100.0).round(2)
+
+    # 4. Merge optional LB trunk kinematics table
+    has_lb_features = False
+    if not df_lb_features.empty and "trial_id" in df_lb_features.columns:
+        lb_cols = [c for c in df_lb_features.columns if c not in df_master.columns or c == "trial_id"]
+        df_master = df_master.merge(df_lb_features[lb_cols], on="trial_id", how="left")
+        has_lb_features = any(c.startswith("lb_") for c in df_master.columns)
+
+    # Quality strata for subgroup analysis
+    if "missing_samples_total" in df_master.columns:
+        ms = pd.to_numeric(df_master["missing_samples_total"], errors="coerce").fillna(0)
+        df_master["packet_loss_level"] = pd.cut(
+            ms,
+            bins=[-1, 0, 50, 300, 1e9],
+            labels=["无丢包 (0)", "轻度 (1–50)", "中度 (51–300)", "重度 (>300)"],
+        ).astype(str)
+    else:
+        df_master["packet_loss_level"] = "未知"
+
+    # Identify target step time column
+    step_cols = [c for c in df_master.columns if "step" in c.lower() and "time" in c.lower() and "cv" not in c.lower()]
+    target_col = "step_time_mean_s" if "step_time_mean_s" in df_master.columns else (step_cols[0] if step_cols else None)
+
+    return {
+        "status": "success",
+        "is_external": is_external,
+        "master": df_master,
+        "trial_raw": df_trial_raw,
+        "events": df_events,
+        "steps": df_steps,
+        "subject": df_subject,
+        "inventory": df_inventory,
+        "quality_summary": df_quality_summary,
+        "quality_labels": df_quality_labels,
+        "quality_by_cohort": df_quality_by_cohort,
+        "compare": df_compare,
+        "ref_events": df_ref_events,
+        "has_lb_features": has_lb_features,
+        "reports": reports,
+        "example_figures": example_figures,
+        "sample_trials": sample_trials,
+        "target_col": target_col,
+    }
+
+
+def apply_anomaly_and_split(
+    bundle: dict[str, Any],
+    mad_threshold: float = 2.5,
+    test_split: float = 0.2,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Run lightweight parameter-dependent computations:
+    1. Within-trial step-level MAD rhythm anomaly detection (`df_steps`).
+    2. Within-subject trial-level MAD anomaly detection on deduplicated trials (`df_master`).
+    3. Strictly subject-wise train/test split (`subject_id`).
+    """
+    df_master = bundle["master"].copy()
+    df_steps = bundle["steps"].copy()
+    target_col = bundle["target_col"]
+
+    # --- 1. Within-trial STEP-LEVEL rhythm anomaly detection (true segment level!) ---
+    step_anom_summary = pd.DataFrame()
+    if not df_steps.empty:
+        straight_mask = df_steps["bout"] != "转身段"
+        straight_med = df_steps[straight_mask].groupby("trial_id")["step_time_s"].median()
+        df_steps["trial_step_median_s"] = df_steps["trial_id"].map(straight_med)
+
+        # Compute MAD per trial strictly on straight-walking steps
+        abs_dev_straight = (df_steps.loc[straight_mask, "step_time_s"] - df_steps.loc[straight_mask, "trial_step_median_s"]).abs()
+        straight_mad = abs_dev_straight.groupby(df_steps.loc[straight_mask, "trial_id"]).median()
+        df_steps["trial_step_mad_s"] = df_steps["trial_id"].map(straight_mad).fillna(0.0)
+
+        # Physiological floor 0.03s prevents flagging tiny 10ms quantization jitter as anomaly
+        eff_scale = np.maximum(df_steps["trial_step_mad_s"].to_numpy(dtype=float), 0.03)
+        abs_dev = (df_steps["step_time_s"] - df_steps["trial_step_median_s"]).abs().to_numpy(dtype=float)
+        df_steps["mad_z"] = np.round(abs_dev / eff_scale, 2)
+        df_steps["is_step_anomaly"] = (df_steps["bout"] != "转身段") & (df_steps["mad_z"] > mad_threshold)
+
+        # Contextual explanation tag for every anomalous step
+        is_edge = df_steps["is_bout_edge"] if "is_bout_edge" in df_steps.columns else pd.Series(False, index=df_steps.index)
+        df_steps["anomaly_context"] = np.where(
+            ~df_steps["is_step_anomaly"],
+            "正常",
+            np.where(
+                df_steps["near_uturn"] & df_steps["overlap_packet_loss"],
+                "转身边界 + 伴随丢包",
+                np.where(
+                    df_steps["near_uturn"],
+                    "转身边界附近",
+                    np.where(
+                        is_edge,
+                        "起止加减速步",
+                        np.where(df_steps["overlap_packet_loss"], "伴随丢包区间", "稳态直行节律突变"),
+                    ),
+                ),
+            ),
+        )
+
+        step_anom_summary = (
+            df_steps.groupby("trial_id", sort=False)
+            .agg(
+                n_step_anomalies=("is_step_anomaly", "sum"),
+                max_step_mad_z=("mad_z", "max"),
             )
-            pivoted.columns.name = None
-            if "left" in pivoted.columns and "right" in pivoted.columns:
-                denom = (0.5 * (pivoted["left"] + pivoted["right"])).replace(0, np.nan)
-                pivoted["对称性指数(%)"] = ((np.abs(pivoted["left"] - pivoted["right"]) / denom) * 100).round(2)
-                valid_si = pivoted.dropna(subset=["对称性指数(%)"])
-                if not valid_si.empty:
-                    # 优先选择左右脚确实存在差异的列（不全为 0）
-                    if (valid_si["对称性指数(%)"] > 0).any():
-                        sym_summary = valid_si.copy()
-                        sym_col_used = cand_col
-                        break
-                    elif fallback_pivoted is None:
-                        fallback_pivoted = valid_si.copy()
-                        fallback_col = cand_col
+            .reset_index()
+        )
+        step_anom_summary["has_step_anomaly"] = step_anom_summary["n_step_anomalies"] > 0
+        df_master = df_master.drop(
+            columns=[c for c in ("n_step_anomalies", "max_step_mad_z", "has_step_anomaly") if c in df_master.columns]
+        ).merge(step_anom_summary, on="trial_id", how="left")
+        df_master["n_step_anomalies"] = df_master["n_step_anomalies"].fillna(0).astype(int)
+        df_master["has_step_anomaly"] = df_master["has_step_anomaly"].fillna(False).astype(bool)
+    else:
+        df_master["n_step_anomalies"] = 0
+        df_master["has_step_anomaly"] = False
 
-        if sym_summary.empty and fallback_pivoted is not None:
-            sym_summary = fallback_pivoted
-            sym_col_used = fallback_col
+    # --- 2. Within-subject TRIAL-LEVEL MAD anomaly detection (deduplicated: 1 row = 1 trial) ---
+    if target_col and target_col in df_master.columns:
+        vals = pd.to_numeric(df_master[target_col], errors="coerce")
+        sub_med = vals.groupby(df_master["subject_id"]).transform("median")
+        filled = vals.fillna(sub_med).fillna(0.0)
+        abs_dev = (filled - sub_med).abs()
+        sub_mad = abs_dev.groupby(df_master["subject_id"]).transform("median")
+        # Physiological floor 0.03s when a subject has 1–2 identical trials
+        eff_thr = mad_threshold * np.maximum(sub_mad.to_numpy(dtype=float), 0.03)
+        df_master["subject_step_median_s"] = sub_med.round(4)
+        df_master["trial_mad_z"] = (abs_dev / np.maximum(sub_mad, 0.03)).round(2)
+        df_master["is_trial_anomaly"] = abs_dev.to_numpy(dtype=float) > eff_thr
+    else:
+        df_master["is_trial_anomaly"] = False
 
-        if not sym_summary.empty:
-            df = df.merge(sym_summary[group_keys + ["对称性指数(%)"]], on=group_keys, how="left")
+    # --- 3. Subject-wise train/test split (zero subject leakage) ---
+    unique_subjects = sorted(df_master["subject_id"].dropna().astype(str).unique().tolist())
+    if len(unique_subjects) > 1:
+        num_test = max(1, min(len(unique_subjects) - 1, int(round(len(unique_subjects) * test_split))))
+        rng = np.random.default_rng(seed)
+        test_subjects = sorted([str(s) for s in rng.choice(unique_subjects, size=num_test, replace=False)])
+        train_subjects = [s for s in unique_subjects if s not in set(test_subjects)]
+    else:
+        test_subjects = []
+        train_subjects = unique_subjects
 
-    return df, sym_summary, sym_col_used
+    df_master["split"] = np.where(df_master["subject_id"].isin(test_subjects), "test", "train")
+
+    return {
+        "master": df_master,
+        "steps": df_steps,
+        "train_subjects": train_subjects,
+        "test_subjects": test_subjects,
+        "train_trials": int((df_master["split"] == "train").sum()),
+        "test_trials": int((df_master["split"] == "test").sum()),
+    }
+
+
+def run_subject_split_classification(
+    df_master: pd.DataFrame,
+    task: str = "healthy_vs_pathological",
+    model_type: str = "rf",
+    n_splits: int = 5,
+) -> dict[str, Any]:
+    """Run strictly subject-grouped holdout + GroupKFold classification & sensor ablation.
+
+    Tasks:
+    - 'healthy_vs_pathological': HS (0) vs ortho+neuro (1)
+    - 'healthy_vs_cva': HS (0) vs CVA stroke (1)
+    - 'healthy_vs_pd': HS (0) vs PD Parkinson's (1)
+    - 'three_group': healthy vs ortho vs neuro (multi-class)
+    """
+    if df_master.empty or "group" not in df_master.columns:
+        return {"available": False, "message": "缺少队列/分组字段（group / cohort），无法进行分类评估。"}
+
+    df = df_master.copy()
+    is_binary = True
+    if task == "healthy_vs_pathological":
+        df = df[df["group"].isin(["healthy", "ortho", "neuro"])].copy()
+        y = (df["group"] != "healthy").astype(int).to_numpy()
+        class_names = ["健康 (HS)", "病理步态 (Ortho+Neuro)"]
+    elif task == "healthy_vs_cva":
+        df = df[df["cohort"].isin(["HS", "CVA"])].copy()
+        y = (df["cohort"] == "CVA").astype(int).to_numpy()
+        class_names = ["健康 (HS)", "脑卒中 (CVA)"]
+    elif task == "healthy_vs_pd":
+        df = df[df["cohort"].isin(["HS", "PD"])].copy()
+        y = (df["cohort"] == "PD").astype(int).to_numpy()
+        class_names = ["健康 (HS)", "帕金森 (PD)"]
+    elif task == "three_group":
+        is_binary = False
+        df = df[df["group"].isin(["healthy", "ortho", "neuro"])].copy()
+        label_map = {"healthy": 0, "ortho": 1, "neuro": 2}
+        y = df["group"].map(label_map).to_numpy(dtype=int)
+        class_names = ["健康 (healthy)", "骨科 (ortho)", "神经科 (neuro)"]
+    else:
+        return {"available": False, "message": f"未知任务：{task}"}
+
+    if len(df) < 20 or len(np.unique(y)) < 2 or df["subject_id"].nunique() < 5:
+        return {"available": False, "message": "当前任务有效受试者或类别样本不足，无法执行受试者级评估。"}
+
+    # Define strictly nested sensor-combination feature sets
+    lf_cols = [
+        c
+        for c in ("left_stride_time_mean_s", "left_stride_time_cv_pct", "left_cadence_approx_spm", "left_n_initial_contacts")
+        if c in df.columns
+    ]
+    rf_cols = [
+        c
+        for c in ("right_stride_time_mean_s", "right_stride_time_cv_pct", "right_cadence_approx_spm", "right_n_initial_contacts")
+        if c in df.columns
+    ]
+    both_extra = [
+        c
+        for c in ("cadence_spm", "step_time_mean_s", "step_time_cv_pct", "stride_si_pct", "step_si_pct", "alternation_pct")
+        if c in df.columns
+    ]
+    both_cols = list(dict.fromkeys(lf_cols + rf_cols + both_extra))
+    ctx_extra = [c for c in ("uturn_duration_s", "stationary_duration_s", "pre_post_turn_shift_pct") if c in df.columns]
+    ctx_cols = list(dict.fromkeys(both_cols + ctx_extra))
+    lb_extra = [c for c in df.columns if c.startswith("lb_")]
+    lb_cols = list(dict.fromkeys(ctx_cols + lb_extra)) if lb_extra else []
+
+    sensor_configs: list[tuple[str, list[str]]] = []
+    if lf_cols:
+        sensor_configs.append(("单脚 - 左脚 (LF)", lf_cols))
+    if rf_cols:
+        sensor_configs.append(("单脚 - 右脚 (RF)", rf_cols))
+    if len(both_cols) > max(len(lf_cols), len(rf_cols)):
+        sensor_configs.append(("双脚 (LF + RF)", both_cols))
+    if len(ctx_cols) > len(both_cols):
+        sensor_configs.append(("双脚 + 转身/静立上下文", ctx_cols))
+    if lb_cols:
+        sensor_configs.append(("双脚 + 腰背 IMU (LF + RF + LB)", lb_cols))
+
+    if not sensor_configs:
+        return {"available": False, "message": "未找到可用于建模的步态特征列。"}
+
+    def _make_clf():
+        if model_type == "logreg":
+            return make_pipeline(StandardScaler(), LogisticRegression(max_iter=800, class_weight="balanced", random_state=42))
+        return RandomForestClassifier(
+            n_estimators=120,
+            max_depth=6,
+            min_samples_leaf=3,
+            class_weight="balanced",
+            random_state=42,
+            n_jobs=-1,
+        )
+
+    groups = df["subject_id"].to_numpy()
+    k = min(n_splits, int(df["subject_id"].nunique()))
+    gkf = GroupKFold(n_splits=k)
+
+    # 1. Nested 5-Fold GroupKFold Sensor Ablation
+    ablation_rows: list[dict[str, Any]] = []
+    best_cfg_name, best_cols = sensor_configs[-1]
+    for cfg_name, cols in sensor_configs:
+        X_df = df[cols].apply(pd.to_numeric, errors="coerce")
+        X = X_df.fillna(X_df.median()).fillna(0.0).to_numpy(dtype=float)
+
+        accs, f1s, precs, recs, aucs = [], [], [], [], []
+        for tr, te in gkf.split(X, y, groups):
+            if len(np.unique(y[tr])) < 2 or len(np.unique(y[te])) < 2:
+                continue
+            clf = _make_clf()
+            clf.fit(X[tr], y[tr])
+            pred = clf.predict(X[te])
+            accs.append(accuracy_score(y[te], pred))
+            avg_mode = "binary" if is_binary else "macro"
+            f1s.append(f1_score(y[te], pred, average=avg_mode, zero_division=0))
+            precs.append(precision_score(y[te], pred, average=avg_mode, zero_division=0))
+            recs.append(recall_score(y[te], pred, average=avg_mode, zero_division=0))
+            if is_binary:
+                prob = clf.predict_proba(X[te])[:, 1]
+                aucs.append(roc_auc_score(y[te], prob))
+            else:
+                prob = clf.predict_proba(X[te])
+                aucs.append(roc_auc_score(y[te], prob, multi_class="ovr", average="macro"))
+
+        ablation_rows.append(
+            {
+                "传感器配置": cfg_name,
+                "特征数": len(cols),
+                "ROC-AUC (均值)": round(float(np.mean(aucs)), 4) if aucs else np.nan,
+                "ROC-AUC (标准差)": round(float(np.std(aucs)), 4) if aucs else np.nan,
+                "F1-Score": round(float(np.mean(f1s)), 4) if f1s else np.nan,
+                "Precision": round(float(np.mean(precs)), 4) if precs else np.nan,
+                "Recall": round(float(np.mean(recs)), 4) if recs else np.nan,
+                "Accuracy": round(float(np.mean(accs)), 4) if accs else np.nan,
+            }
+        )
+
+    ablation_df = pd.DataFrame(ablation_rows)
+    if not ablation_df.empty and len(ablation_df) >= 2:
+        single_mask = ablation_df["传感器配置"].str.startswith("单脚")
+        base_auc = float(ablation_df.loc[single_mask, "ROC-AUC (均值)"].mean()) if single_mask.any() else float(ablation_df["ROC-AUC (均值)"].iloc[0])
+        base_f1 = float(ablation_df.loc[single_mask, "F1-Score"].mean()) if single_mask.any() else float(ablation_df["F1-Score"].iloc[0])
+        ablation_df["相对单脚 ΔAUC"] = (ablation_df["ROC-AUC (均值)"] - base_auc).round(4)
+        ablation_df["相对单脚 ΔF1"] = (ablation_df["F1-Score"] - base_f1).round(4)
+
+    # 2. Holdout Subject-Split Evaluation using the sidebar train/test split on full feature set
+    holdout: dict[str, Any] = {"available": False}
+    tr_mask = (df["split"] == "train").to_numpy()
+    te_mask = (df["split"] == "test").to_numpy()
+    if tr_mask.any() and te_mask.any() and len(np.unique(y[tr_mask])) >= 2 and len(np.unique(y[te_mask])) >= 2:
+        X_full_df = df[best_cols].apply(pd.to_numeric, errors="coerce")
+        meds = X_full_df.iloc[tr_mask].median()
+        X_tr = X_full_df.iloc[tr_mask].fillna(meds).fillna(0.0).to_numpy(dtype=float)
+        X_te = X_full_df.iloc[te_mask].fillna(meds).fillna(0.0).to_numpy(dtype=float)
+
+        clf = _make_clf()
+        clf.fit(X_tr, y[tr_mask])
+        y_pred = clf.predict(X_te)
+        y_te = y[te_mask]
+        avg_mode = "binary" if is_binary else "macro"
+
+        roc_data = None
+        if is_binary:
+            y_prob = clf.predict_proba(X_te)[:, 1]
+            auc_val = float(roc_auc_score(y_te, y_prob))
+            fpr, tpr, _ = roc_curve(y_te, y_prob)
+            roc_data = {"fpr": fpr, "tpr": tpr, "auc": auc_val}
+        else:
+            y_prob = clf.predict_proba(X_te)
+            auc_val = float(roc_auc_score(y_te, y_prob, multi_class="ovr", average="macro"))
+
+        cm = confusion_matrix(y_te, y_pred)
+
+        # Feature importances / coefficients
+        if model_type == "rf":
+            imp_vals = clf.feature_importances_
+        else:
+            coefs = clf.named_steps["logisticregression"].coef_
+            imp_vals = np.mean(np.abs(coefs), axis=0)
+        feat_imp = pd.DataFrame({"特征": best_cols, "重要性": np.round(imp_vals, 4)}).sort_values("重要性", ascending=False)
+
+        # Quality-stratified performance on held-out test trials
+        te_df = df.iloc[te_mask].copy()
+        te_df["y_true"] = y_te
+        te_df["y_pred"] = y_pred
+        te_df["correct"] = (y_te == y_pred)
+
+        subgroup_rows = []
+        if "packet_loss_level" in te_df.columns:
+            for lvl, grp in te_df.groupby("packet_loss_level", sort=False):
+                subgroup_rows.append(
+                    {
+                        "分析维度": "丢包等级",
+                        "子群体": str(lvl),
+                        "测试试次数": len(grp),
+                        "准确率": round(float(grp["correct"].mean()), 4),
+                    }
+                )
+        if "cohort" in te_df.columns:
+            for coh, grp in te_df.groupby("cohort", sort=False):
+                subgroup_rows.append(
+                    {
+                        "分析维度": "临床队列",
+                        "子群体": COHORT_LABELS.get(str(coh), str(coh)),
+                        "测试试次数": len(grp),
+                        "准确率": round(float(grp["correct"].mean()), 4),
+                    }
+                )
+        if "n_stationary_intervals" in te_df.columns:
+            has_st = pd.to_numeric(te_df["n_stationary_intervals"], errors="coerce").fillna(0) > 0
+            for label, sub in [("含静止段", te_df[has_st]), ("无静止段", te_df[~has_st])]:
+                if len(sub) > 0:
+                    subgroup_rows.append(
+                        {
+                            "分析维度": "静止片段",
+                            "子群体": label,
+                            "测试试次数": len(sub),
+                            "准确率": round(float(sub["correct"].mean()), 4),
+                        }
+                    )
+
+        holdout = {
+            "available": True,
+            "config_used": best_cfg_name,
+            "train_subjects": int(df.iloc[tr_mask]["subject_id"].nunique()),
+            "test_subjects": int(df.iloc[te_mask]["subject_id"].nunique()),
+            "train_trials": int(tr_mask.sum()),
+            "test_trials": int(te_mask.sum()),
+            "accuracy": round(float(accuracy_score(y_te, y_pred)), 4),
+            "precision": round(float(precision_score(y_te, y_pred, average=avg_mode, zero_division=0)), 4),
+            "recall": round(float(recall_score(y_te, y_pred, average=avg_mode, zero_division=0)), 4),
+            "f1": round(float(f1_score(y_te, y_pred, average=avg_mode, zero_division=0)), 4),
+            "auc": round(auc_val, 4),
+            "cm": cm,
+            "class_names": class_names,
+            "roc": roc_data,
+            "feature_importance": feat_imp,
+            "subgroup_df": pd.DataFrame(subgroup_rows),
+        }
+
+    return {
+        "available": True,
+        "task": task,
+        "is_binary": is_binary,
+        "n_folds": k,
+        "ablation_df": ablation_df,
+        "holdout": holdout,
+        "has_lb_features": bool(lb_cols),
+    }
+
+
+def evaluate_event_detection_consistency(
+    df_master: pd.DataFrame,
+    df_events: pd.DataFrame,
+    df_ref_events: pd.DataFrame | None = None,
+    tol_s: float = 0.10,
+) -> dict[str, Any]:
+    """Evaluate gait event detection consistency across all 1,356 trials.
+
+    1. Always computes count-level IC coverage vs meta.json (`n_left/right_event_pairs - 1`)
+       and TC/IC detection rate stratified by device, packet-loss level, and cohort.
+    2. When `df_ref_events` (from `scripts/extract_dataset_extras.py`) is available,
+       computes exact timestamp-level IC & TC MAE (ms), RMSE (ms), Bias (ms), Precision, Recall, F1.
+    """
+    out: dict[str, Any] = {"available": False}
+    if df_master.empty:
+        return out
+
+    needed = {"left_ic_coverage_pct", "right_ic_coverage_pct", "left_tc_ic_ratio_pct", "right_tc_ic_ratio_pct"}
+    if needed.issubset(df_master.columns):
+        m = df_master.copy()
+        m["ic_coverage_pct"] = (m["left_ic_coverage_pct"] + m["right_ic_coverage_pct"]) / 2.0
+        m["tc_ic_ratio_pct"] = (m["left_tc_ic_ratio_pct"] + m["right_tc_ic_ratio_pct"]) / 2.0
+
+        by_device = (
+            m.groupby("device", dropna=False)
+            .agg(
+                试次数=("trial_id", "count"),
+                IC覆盖率均值=("ic_coverage_pct", "mean"),
+                TC检出比均值=("tc_ic_ratio_pct", "mean"),
+                平均缺失样本=("missing_samples_total", "mean") if "missing_samples_total" in m.columns else ("trial_id", "count"),
+            )
+            .reset_index()
+            .round(2)
+            if "device" in m.columns
+            else pd.DataFrame()
+        )
+
+        by_pl = (
+            m.groupby("packet_loss_level", dropna=False)
+            .agg(
+                试次数=("trial_id", "count"),
+                IC覆盖率均值=("ic_coverage_pct", "mean"),
+                TC检出比均值=("tc_ic_ratio_pct", "mean"),
+                步时CV均值=("step_time_cv_pct", "mean") if "step_time_cv_pct" in m.columns else ("ic_coverage_pct", "mean"),
+            )
+            .reset_index()
+            .round(2)
+        )
+
+        by_cohort = (
+            m.groupby("cohort", dropna=False)
+            .agg(
+                试次数=("trial_id", "count"),
+                IC覆盖率均值=("ic_coverage_pct", "mean"),
+                TC检出比均值=("tc_ic_ratio_pct", "mean"),
+            )
+            .reset_index()
+            .round(2)
+        )
+
+        out["available"] = True
+        out["summary"] = {
+            "n_trials": len(m),
+            "ic_coverage_mean_pct": round(float(m["ic_coverage_pct"].mean()), 2),
+            "tc_ic_ratio_mean_pct": round(float(m["tc_ic_ratio_pct"].mean()), 2),
+            "low_tc_trials": int((m["tc_ic_ratio_pct"] < 25.0).sum()),
+        }
+        out["by_device"] = by_device
+        out["by_packet_loss"] = by_pl
+        out["by_cohort"] = by_cohort
+
+    # Exact timestamp-level evaluation if reference_events.csv is present
+    out["timestamp_eval"] = pd.DataFrame()
+    if (
+        df_ref_events is not None
+        and not df_ref_events.empty
+        and df_events is not None
+        and not df_events.empty
+        and {"trial_id", "foot", "event_type", "timestamp_s"}.issubset(df_ref_events.columns)
+    ):
+        eval_rows = []
+        for etype in ("initial_contact", "terminal_contact"):
+            pred_sub = df_events[df_events["event_type"] == etype]
+            ref_sub = df_ref_events[df_ref_events["event_type"] == etype]
+            if ref_sub.empty:
+                continue
+            pred_grp = {k: g["timestamp_s"].to_numpy(dtype=float) for k, g in pred_sub.groupby(["trial_id", "foot"])}
+            all_errs = []
+            tot_tp = tot_fp = tot_fn = 0
+            for key, g in ref_sub.groupby(["trial_id", "foot"]):
+                ref_t = g["timestamp_s"].to_numpy(dtype=float)
+                pred_t = pred_grp.get(key, np.array([], dtype=float))
+                res = evaluate_event_timestamps(pred_t, ref_t, tol_s=tol_s)
+                tot_tp += res["n_matched"]
+                tot_fn += res["n_missed"]
+                tot_fp += res["n_extra"]
+                if res["errors_ms"].size:
+                    all_errs.append(res["errors_ms"])
+            errs_cat = np.concatenate(all_errs) if all_errs else np.array([], dtype=float)
+            prec = tot_tp / (tot_tp + tot_fp) if (tot_tp + tot_fp) else 0.0
+            rec = tot_tp / (tot_tp + tot_fn) if (tot_tp + tot_fn) else 0.0
+            f1 = 2 * prec * rec / (prec + rec) if (prec + rec) else 0.0
+            eval_rows.append(
+                {
+                    "事件类型": etype,
+                    "参考事件总数": tot_tp + tot_fn,
+                    "检出事件总数": tot_tp + tot_fp,
+                    "匹配数": tot_tp,
+                    "Precision": round(prec, 4),
+                    "Recall": round(rec, 4),
+                    "F1-Score": round(f1, 4),
+                    "MAE (ms)": round(float(np.mean(np.abs(errs_cat))), 2) if errs_cat.size else np.nan,
+                    "RMSE (ms)": round(float(np.sqrt(np.mean(errs_cat ** 2))), 2) if errs_cat.size else np.nan,
+                    "Bias (ms)": round(float(np.mean(errs_cat)), 2) if errs_cat.size else np.nan,
+                }
+            )
+        out["timestamp_eval"] = pd.DataFrame(eval_rows)
+
+    return out
+
+
+def compute_turning_rhythm_correlations(df_master: pd.DataFrame) -> pd.DataFrame:
+    """Quantify Spearman & Pearson correlations between U-turn duration / trunk amplitude and gait rhythm."""
+    if df_master.empty or "uturn_duration_s" not in df_master.columns:
+        return pd.DataFrame()
+
+    x_candidates = [("uturn_duration_s", "转身用时 (s)")]
+    for col, label in (
+        ("lb_acc_rms_m_s2", "腰背躯干 Acc RMS (m/s²)"),
+        ("lb_gyr_rms_rad_s", "腰背躯干 Gyr RMS (rad/s)"),
+        ("lb_uturn_yaw_peak_rad_s", "转身腰背峰值偏航角速度 (rad/s)"),
+    ):
+        if col in df_master.columns:
+            x_candidates.append((col, label))
+
+    y_candidates = [
+        ("cadence_spm", "步频 (steps/min)"),
+        ("step_time_mean_s", "平均步时 (s)"),
+        ("step_time_cv_pct", "步时变异性 CV (%)"),
+        ("step_si_pct", "左右步时对称指数 Step SI (%)"),
+        ("pre_post_turn_shift_pct", "转身前后程步时偏移 (%)"),
+    ]
+
+    rows = []
+    for xcol, xlabel in x_candidates:
+        for ycol, ylabel in y_candidates:
+            if ycol not in df_master.columns:
+                continue
+            sub = df_master[[xcol, ycol]].apply(pd.to_numeric, errors="coerce").dropna()
+            if len(sub) < 10:
+                continue
+            rho, p_s = stats.spearmanr(sub[xcol], sub[ycol])
+            r_p, p_p = stats.pearsonr(sub[xcol], sub[ycol])
+            rows.append(
+                {
+                    "转身/躯干指标": xlabel,
+                    "步态节律指标": ylabel,
+                    "样本量": len(sub),
+                    "Spearman ρ": round(float(rho), 3),
+                    "Spearman p": f"{p_s:.2e}" if p_s < 0.001 else f"{p_s:.4f}",
+                    "Pearson r": round(float(r_p), 3),
+                    "显著性": "*** (p<0.001)" if p_s < 0.001 else ("** (p<0.01)" if p_s < 0.01 else ("* (p<0.05)" if p_s < 0.05 else "不显著")),
+                }
+            )
+    return pd.DataFrame(rows)
 
 
 def get_dashboard_data(
-    mad_threshold=2.5,
-    test_split=0.2,
-    file_trial=None,
-    file_events=None,
-    file_raw=None,
-    file_compare=None,
-):
+    mad_threshold: float = 2.5,
+    test_split: float = 0.2,
+    file_trial: Any = None,
+    file_events: Any = None,
+    file_raw: Any = None,
+    file_compare: Any = None,
+) -> dict[str, Any]:
+    """Legacy-compatible entry point returning the upgraded analytics payload."""
     try:
-        # ================= 1. 数据加载模块 =================
-        if file_trial is not None:
-            df_trial = _read_csv_flexible(file_trial)
-            df_events = _read_csv_flexible(file_events)
-            df_raw = _read_csv_flexible(file_raw)
-            df_compare = _read_csv_flexible(file_compare)
-            df_subject = pd.DataFrame()
-        else:
-            df_trial = _read_csv_flexible("trial_metrics.csv")
-            if df_trial.empty:
-                return {"status": "error", "message": "未找到有效的 trial_metrics.csv，请确认文件存在或切换为外部导入模式。"}
-            df_events = _read_csv_flexible("gait_events.csv")
-            df_raw = _read_csv_flexible("raw_imu_signals.csv")
-            df_subject = _read_csv_flexible("subject_metrics.csv")
-            df_compare = pd.DataFrame()
-
-        # ================= 2. 精确识别 subject_id（优先保留已有 subject_id，避免重名或误抓 trial_id） =================
-        if "subject_id" not in df_trial.columns:
-            sub_cols = [
-                c for c in df_trial.columns
-                if any(k in c.lower() for k in ("subject", "participant", "sub_id", "patient", "受试者"))
-                and not any(ex in c.lower() for ex in ("trial", "recording", "session"))
-            ]
-            if sub_cols:
-                df_trial = df_trial.rename(columns={sub_cols[0]: "subject_id"})
-            else:
-                df_trial["subject_id"] = "Subject_01"
-
-        df_trial["subject_id"] = df_trial["subject_id"].fillna("Unknown").astype(str)
-
-        # ================= 3. 步态参数、按受试者分组异常检测与对称性 =================
-        step_time_cols = [col for col in df_trial.columns if "step" in col.lower() and "time" in col.lower()]
-        target_col = step_time_cols[0] if step_time_cols else None
-        symmetry_summary = pd.DataFrame()
-        symmetry_source_col = None
-
-        if target_col:
-            df_trial[target_col] = pd.to_numeric(df_trial[target_col], errors="coerce")
-
-            # 使用 groupby().transform() 替代 groupby().apply()，彻底兼容 pandas 2.x / 3.x，不会丢失 subject_id 列
-            raw_med = df_trial.groupby("subject_id")[target_col].transform("median")
-            filled = df_trial[target_col].fillna(raw_med).fillna(0.0)
-
-            df_trial["_tmp_filled"] = filled
-            group_med = df_trial.groupby("subject_id")["_tmp_filled"].transform("median")
-            df_trial["_tmp_abs_dev"] = (filled - group_med).abs()
-            group_mad = df_trial.groupby("subject_id")["_tmp_abs_dev"].transform("median")
-
-            threshold = np.where(group_mad > 1e-9, mad_threshold * group_mad, 0.1)
-            df_trial["受试者基线中位数"] = group_med.round(4)
-            df_trial["是否异常"] = (filled - group_med).abs() > threshold
-            df_trial = df_trial.drop(columns=["_tmp_filled", "_tmp_abs_dev"])
-
-            # 左右对称性计算（自动优先使用分脚独立的 stride_time_mean_s）
-            df_trial, symmetry_summary, symmetry_source_col = _compute_symmetry_index(df_trial, target_col)
-        else:
-            df_trial["是否异常"] = False
-
-        # ================= 4. 按受试者整组划分训练/测试集 =================
-        unique_subjects = [str(s) for s in df_trial["subject_id"].dropna().unique()]
-        if len(unique_subjects) > 1:
-            num_test = max(1, min(len(unique_subjects) - 1, int(round(len(unique_subjects) * test_split))))
-            rng = np.random.default_rng(42)
-            test_subjects = [str(s) for s in rng.choice(unique_subjects, size=num_test, replace=False)]
-            train_subjects = [s for s in unique_subjects if s not in test_subjects]
-        else:
-            test_subjects = []
-            train_subjects = unique_subjects
-
-        df_test = df_trial[df_trial["subject_id"].isin(test_subjects)]
-        df_train = df_trial[df_trial["subject_id"].isin(train_subjects)]
-
+        bundle = load_base_bundle(
+            file_trial=file_trial,
+            file_events=file_events,
+            file_compare=file_compare,
+        )
+        if bundle["status"] != "success":
+            return bundle
+        dyn = apply_anomaly_and_split(bundle, mad_threshold=mad_threshold, test_split=test_split)
+        df_raw = read_tabular_flexible(file_raw) if file_raw is not None else pd.DataFrame()
         return {
-            "status": "success",
-            "events": df_events,
-            "trial": df_trial,
+            **bundle,
+            **dyn,
+            "trial": dyn["master"],
             "raw": df_raw,
-            "subject": df_subject,
-            "compare": df_compare,
-            "symmetry_summary": symmetry_summary,
-            "symmetry_source_col": symmetry_source_col,
-            "target_col": target_col,
-            "train_subjects": train_subjects,
-            "test_subjects": test_subjects,
-            "train_count": len(df_train),
-            "test_count": len(df_test),
+            "train_count": dyn["train_trials"],
+            "test_count": dyn["test_trials"],
         }
-
     except Exception as e:
-        return {"status": "error", "message": f"解析出错: {str(e)}"}
+        return {"status": "error", "message": f"解析出错: {e}"}
