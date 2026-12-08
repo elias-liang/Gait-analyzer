@@ -43,14 +43,17 @@ Gait-analyzer/
    - 严格按 `subject_id` 分组划分（`GroupKFold` / Holdout，训练与测试受试者零重叠）：健康 vs 病理步态 5-Fold 随机森林 **ROC-AUC = 0.845 / F1 = 0.822**（Holdout AUC = 0.912）；健康 vs 脑卒中 CVA 5-Fold **ROC-AUC = 0.946–0.955**。
    - 步态事件一致性审计揭示关键跨数据集边界：`IC` 覆盖率达 **99.83%**，但 `TC/IC` 检出比在 XSens 仅 **65.2%**、在 `HS` 仅 **59.1%**，反映出直接将 `rad/s` 标准化轴数据输入面向 `deg/s` 设计的 `gaitmap` 算法时必须严格校准单位与坐标系。
    - 对 **缺失（5 例全零 HE + 419 例尾部空列）**、**丢包（XSens 22,632 段 / 40,719 帧，0.703% 缺失率 vs 论文 0.72%；TechnoConcept 0%）**、**转身（1,356 段，0.76–17.99 s）**、**静止（2,109 段，59 试次无静立段）** 进行独立统计与影响拆解。
-5. **多传感器收益对比与转身-节律关联（进阶要求 1 & 2）**
-   - 5-Fold `GroupKFold` 嵌套消融验证：**单脚 LF（AUC 0.823, F1 0.796） / 单脚 RF（AUC 0.818, F1 0.787） → 双脚 LF+RF（AUC 0.834, F1 0.816，且解锁双脚 Step SI） → 双脚 + 转身/静立上下文（AUC 0.845, F1 0.822）**。
-   - 转身用时与步行节律高度相关（N = 1,356）：`uturn_duration_s` vs `step_time_cv_pct` **Spearman ρ = +0.474（p = 5.43×10⁻⁷⁷）**，vs `cadence_spm` **ρ = −0.437（p = 1.82×10⁻⁶⁴）**，vs `step_si_pct` **ρ = +0.240（p = 3.71×10⁻¹⁹）**。
+5. **多传感器收益对比与转身-躯干-节律关联（进阶要求 1 & 2）**
+   - 5-Fold `GroupKFold` 嵌套消融验证（已接入真实腰背 `LB` 躯干运动学特征）：
+     - **帕金森病（HS vs PD）**：单脚 LF（AUC 0.811, F1 0.543） / 单脚 RF（AUC 0.815, F1 0.585） → 双脚 LF+RF（AUC 0.844） → 双脚 + 转身/静立（AUC 0.882） → **双脚 + 腰背 IMU（AUC 0.902, +8.9%；F1 0.713, +14.9%）**；
+     - **脑卒中（HS vs CVA）**：单脚（AUC 0.923–0.927） → 双脚（0.935） → **双脚 + 腰背 IMU（AUC 0.965, Holdout AUC 0.988）**；
+     - **全队列病理筛查（HS vs Ortho+Neuro）**：单脚（AUC 0.817–0.824, F1 0.787–0.800） → **双脚 + 腰背 IMU（AUC 0.844, F1 0.829, Holdout AUC 0.915）**。
+   - 转身用时、躯干运动幅度与步行节律高度相关（N = 1,356）：`lb_acc_rms_m_s2` vs `step_time_cv_pct` **Spearman ρ = −0.482（p = 5.94×10⁻⁸⁰）**，`uturn_duration_s` vs `step_time_cv_pct` **ρ = +0.474（p = 5.43×10⁻⁷⁷）**，`lb_uturn_yaw_peak_rad_s` vs `cadence_spm` **ρ = +0.427（p = 3.14×10⁻⁶¹）**。
    - 内置**三 IMU（LF + RF + LB）自采原型工作台**：支持上传多次重复测量文件，自动完成单位对齐检查、腰背偏航角速度转身检测、躯干运动幅度（Acc/Gyr RMS）与节律变化分析、重复测量一致性计算及带原始曲线支撑的 Markdown 报告导出。
 
 ---
 
-## 三、本地运行与补充特征提取
+## 三、本地运行与扩展数据说明
 
 ### 1. 启动 Streamlit 网页系统
 ```bash
@@ -58,17 +61,11 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-### 2. （推荐）从本地完整数据集一键提取 3 项轻量补充产物（总计约 10–15 MB）
-若本地已下载完整的 Clinical Gait Signals 原始目录（约 4.67 GiB），可运行以下脚本一次性生成轻量补充文件，直接提交到仓库或在侧边栏上传即可解锁**全量毫秒级事件误差 MAE/RMSE/F1**、**真实腰背 `LB` 通道 5 档传感器消融**以及**云端内置 6 试次实时交互原始波形回看**：
-
-```bash
-python scripts/extract_dataset_extras.py --data-root /path/to/clinical_gait_signals/data
-```
-
-将自动产出：
-- `data_extras/reference_events.csv`（约 2.5 MB）：官方 `meta.json` 全量 1,356 试次的 `[toe_off, heel_strike]` 时间戳；
-- `data_extras/lb_trunk_features.csv`（约 250 KB）：全量 1,356 试次的腰背 `LB` 躯干运动幅度（FreeAcc/Gyr RMS）与转身偏航峰值/转角特征；
-- `sample_trials/`（约 8–10 MB）：6 个代表性试次（`HS_1_1`、`HS_28_2`、`KOA_17_4`、`PD_23_3`、`CVA_1_1`、`RIL_12_1`）的 `processed` / `raw_LF` / `meta`。
+### 2. 已内置的补充特征与样例波形
+仓库已内置由 `scripts/extract_dataset_extras.py` 提取的轻量补充产物，开箱即用：
+- `data_extras/reference_events.csv`：官方 `meta.json` 全量 1,356 试次的 110,442 条 `[toe_off, heel_strike]` 时间戳；
+- `data_extras/lb_trunk_features.csv`：全量 1,356 试次的腰背 `LB` 躯干运动幅度（FreeAcc/Gyr RMS）与转身偏航峰值/转角特征；
+- `sample_trials/`：6 个代表性试次（`HS_1_1`、`HS_28_2`、`KOA_17_4`、`PD_23_3`、`CVA_1_1`、`RIL_12_1`）的 `processed` / `raw_LF` / `meta`。
 
 ---
 
