@@ -1,0 +1,143 @@
+{
+  "subject": "KOA_17",
+  "age": 56,
+  "gender": "F",
+  "height": 1.7,
+  "weight": 75.0,
+  "BMI": 26.0,
+  "laterality": "right",
+  "group": "ortho",
+  "pathology": "knee osteoarthritis",
+  "pathologyKey": "KOA",
+  "clinicalDeficitSide": "right",
+  "evaluationScoreName": "WOMAC (/100)",
+  "evaluationScoreValue": 55.0,
+  "session": 2,
+  "daysSinceFirstSession": 55,
+  "trial": 4,
+  "freq": 100.0,
+  "sensor": "MTw Awinda XSens",
+  "protocol": "8.5m - uturn - 8.5m",
+  "TUG": "Not evaluated",
+  "visualGaitAssessment": 2.0,
+  "uturnBoundaries": [
+    1423,
+    1758
+  ],
+  "leftGaitEvents": [
+    [
+      480,
+      518
+    ],
+    [
+      618,
+      666
+    ],
+    [
+      740,
+      790
+    ],
+    [
+      871,
+      919
+    ],
+    [
+      1003,
+      1050
+    ],
+    [
+      1132,
+      1177
+    ],
+    [
+      1264,
+      1309
+    ],
+    [
+      1409,
+      1460
+    ],
+    [
+      1610,
+      1648
+    ],
+    [
+      1734,
+      1778
+    ],
+    [
+      1865,
+      1909
+    ],
+    [
+      1993,
+      2034
+    ],
+    [
+      2118,
+      2163
+    ],
+    [
+      2250,
+      2296
+    ]
+  ],
+  "rightGaitEvents": [
+    [
+      541,
+      595
+    ],
+    [
+      680,
+      723
+    ],
+    [
+      807,
+      854
+    ],
+    [
+      938,
+      984
+    ],
+    [
+      1068,
+      1113
+    ],
+    [
+      1196,
+      1234
+    ],
+    [
+      1329,
+      1381
+    ],
+    [
+      1530,
+      1576
+    ],
+    [
+      1667,
+      1712
+    ],
+    [
+      1795,
+      1847
+    ],
+    [
+      1924,
+      1973
+    ],
+    [
+      2050,
+      2098
+    ],
+    [
+      2181,
+      2231
+    ],
+    [
+      2315,
+      2367
+    ]
+  ]
+}
