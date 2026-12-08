@@ -47,9 +47,12 @@ st.markdown(
 
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
+    header[data-testid="stHeader"] {
+        background: transparent !important;
+    }
 
     .block-container {
-        padding-top: 1.5rem;
+        padding-top: 3.8rem !important;
         padding-bottom: 2.5rem;
         max-width: 1400px;
     }
@@ -64,7 +67,7 @@ st.markdown(
         letter-spacing: -0.025em;
         color: #0F172A;
         margin: 0 0 0.25rem 0;
-        line-height: 1.25;
+        line-height: 1.3;
     }
     .app-subtitle {
         font-size: 0.90rem;
@@ -116,6 +119,9 @@ st.markdown(
     }
     div[data-testid="stMetricDelta"] {
         font-size: 0.78rem !important;
+    }
+    div[data-testid="stMetricDelta"] svg {
+        display: none !important;
     }
 
     /* 顶部标签页 */
@@ -969,11 +975,11 @@ with tab4:
     else:
         ev_cnts = df_qlabels["event_type"].value_counts().to_dict()
         q1, q2, q3, q4, q5 = st.columns(5)
-        q1.metric("丢包区间", f"{ev_cnts.get('packet_loss', 0):,}")
-        q2.metric("静止区间", f"{ev_cnts.get('stationary', 0):,}")
-        q3.metric("转身区间", f"{ev_cnts.get('uturn', 0):,}")
-        q4.metric("尾部部分缺失", f"{ev_cnts.get('processed_partial', 0):,}")
-        q5.metric("全零传感器", f"{ev_cnts.get('sensor_zero', 0):,}")
+        q1.metric("丢包区间", f"{ev_cnts.get('packet_loss', 0):,}", delta="总缺失率 0.70% · 多为单帧", delta_color="off")
+        q2.metric("静止区间", f"{ev_cnts.get('stationary', 0):,}", delta=f"覆盖 {int((df_qsum['n_stationary_intervals'] > 0).sum()):,} 次试次", delta_color="off")
+        q3.metric("转身区间", f"{ev_cnts.get('uturn', 0):,}", delta="全部 1,356 次试次", delta_color="off")
+        q4.metric("尾部部分缺失", f"{ev_cnts.get('processed_partial', 0):,}", delta="0 事件落入尾部", delta_color="off")
+        q5.metric("全零传感器", f"{ev_cnts.get('sensor_zero', 0):,}", delta="仅 RIL_12 头部 HE", delta_color="off")
 
         st.markdown("<div style='height: 0.4rem'></div>", unsafe_allow_html=True)
         st_miss, st_pl, st_turn, st_stat = st.tabs(["缺失异常", "丢包", "转身", "静止"])
