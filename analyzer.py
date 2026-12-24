@@ -566,14 +566,364 @@ def load_base_bundle(
     }
 
 
+def run_pdrkf_on_bout(
+    step_times: np.ndarray,
+    pairs_sign: np.ndarray,
+    pl_flags: np.ndarray,
+    z_thresh: float = 2.5,
+    huber_c: float = 1.6,
+    gamma_pl: float = 5.5,
+    q_mu: float = 4.5e-5,
+    q_delta: float = 3.0e-5,
+) -> dict[str, np.ndarray]:
+    """Phase-Decoupled, Packet-Loss-Aware Redescending Huber-Kalman Filter (PD-RKF) + Dual CUSUM.
+
+    State x_k = [mu_k, delta_k]^T tracks slowly varying mean step-time baseline (mu_k) and
+    dynamic bilateral half-step asymmetry (delta_k = 0.5 * (T_{L->R} - T_{R->L})) simultaneously.
+    Observation: t_k = [1, s_k] x_k + eps_k, Var(eps_k) = sigma0^2 * (1 + gamma_pl * pl_k),
+    eliminating hemiplegic bimodal variance masking and suppressing packet-loss false alarms.
+    """
+    n = len(step_times)
+    if n == 0:
+        empty = np.array([], dtype=float)
+        return {
+            "mu": empty,
+            "delta": empty,
+            "pred": empty,
+            "resid": empty,
+            "z_score": empty,
+            "dyn_si_pct": empty,
+            "is_point_abn": np.array([], dtype=bool),
+            "is_seg_abn": np.array([], dtype=bool),
+            "cusum_stat": empty,
+        }
+
+    lr_vals = step_times[pairs_sign > 0]
+    rl_vals = step_times[pairs_sign < 0]
+    if lr_vals.size and rl_vals.size:
+        m_lr, m_rl = float(np.median(lr_vals)), float(np.median(rl_vals))
+        mu_cur, de_cur = 0.5 * (m_lr + m_rl), 0.5 * (m_lr - m_rl)
+        devs = np.concatenate([np.abs(lr_vals - m_lr), np.abs(rl_vals - m_rl)])
+    else:
+        mu_cur, de_cur = float(np.median(step_times)), 0.0
+        devs = np.abs(step_times - mu_cur)
+
+    # Phase-decoupled robust noise scale (1.4826 * MAD_split, 26 ms quantization floor)
+    sigma0 = max(float(np.median(devs)) * 1.4826 if devs.size else 0.028, 0.026)
+    r_base = sigma0 * sigma0
+
+    p00 = p11 = r_base * 0.35
+    p01 = 0.0
+    mu_f = np.empty(n, dtype=float)
+    de_f = np.empty(n, dtype=float)
+    p00_f = np.empty(n, dtype=float)
+    p01_f = np.empty(n, dtype=float)
+    p11_f = np.empty(n, dtype=float)
+    pred = np.empty(n, dtype=float)
+    resid = np.empty(n, dtype=float)
+    z_score = np.empty(n, dtype=float)
+
+    for k in range(n):
+        pp00 = p00 + q_mu
+        pp01 = p01
+        pp11 = p11 + q_delta
+        sk = float(pairs_sign[k])
+        y_hat = mu_cur + sk * de_cur
+        hph = pp00 + 2.0 * sk * pp01 + pp11
+        r_k = r_base * (1.0 + gamma_pl * float(pl_flags[k]))
+        s_k = hph + r_k
+        e_k = float(step_times[k]) - y_hat
+        z_k = e_k / (s_k ** 0.5 if s_k > 1e-12 else 1e-6)
+
+        pred[k] = y_hat
+        resid[k] = e_k
+        z_score[k] = z_k
+
+        # Redescending M-estimator weighting prevents freezing spikes or sustained bouts from pulling baseline
+        az = abs(z_k)
+        w_h = 1.0 if az <= huber_c else (huber_c / az) ** 2
+        r_eff = r_k / (w_h if w_h > 1e-3 else 1e-3)
+        inv_s = 1.0 / max(hph + r_eff, 1e-12)
+        a0 = pp00 + sk * pp01
+        a1 = pp01 + sk * pp11
+        k0 = a0 * inv_s
+        k1 = a1 * inv_s
+
+        mu_cur += k0 * e_k
+        de_cur += k1 * e_k
+        p00 = max(pp00 - k0 * a0, 1e-9)
+        p01 = pp01 - k0 * a1
+        p11 = max(pp11 - k1 * a1, 1e-9)
+
+        mu_f[k] = mu_cur
+        de_f[k] = de_cur
+        p00_f[k] = p00
+        p01_f[k] = p01
+        p11_f[k] = p11
+
+    # Scalar 2x2 RTS backward smoothing for clean offline state trajectories
+    mu_s = mu_f.copy()
+    de_s = de_f.copy()
+    for k in range(n - 2, -1, -1):
+        a = p00_f[k] + q_mu
+        b = p01_f[k]
+        d = p11_f[k] + q_delta
+        det = a * d - b * b
+        if det > 1e-18:
+            inv_det = 1.0 / det
+            ia, ib, id_ = d * inv_det, -b * inv_det, a * inv_det
+            g00 = p00_f[k] * ia + p01_f[k] * ib
+            g01 = p00_f[k] * ib + p01_f[k] * id_
+            g10 = p01_f[k] * ia + p11_f[k] * ib
+            g11 = p01_f[k] * ib + p11_f[k] * id_
+            dmu = mu_s[k + 1] - mu_f[k]
+            dde = de_s[k + 1] - de_f[k]
+            mu_s[k] = mu_f[k] + g00 * dmu + g01 * dde
+            de_s[k] = de_f[k] + g10 * dmu + g11 * dde
+
+    dyn_si = np.where(mu_s > 0.05, 2.0 * np.abs(de_s) / mu_s * 100.0, np.nan)
+    is_point = np.abs(z_score) > z_thresh
+
+    # Non-bleeding sustained segment detection (Winsorized two-sided CUSUM + 3-step variance burst)
+    is_seg = np.zeros(n, dtype=bool)
+    cusum_stat = np.zeros(n, dtype=float)
+    k_ref = 0.65
+    h_mean = max(2.6, 1.10 * z_thresh)
+    cp = cn = 0.0
+    sp = sn = 0
+    for k in range(n):
+        zk = 0.0 if pl_flags[k] > 0.5 else float(np.clip(z_score[k], -2.3, 2.3))
+        if zk > 0.35:
+            cp = max(0.0, cp + zk - k_ref)
+            if cp == 0.0:
+                sp = k + 1
+        else:
+            cp = 0.0
+            sp = k + 1
+        if zk < -0.35:
+            cn = max(0.0, cn - zk - k_ref)
+            if cn == 0.0:
+                sn = k + 1
+        else:
+            cn = 0.0
+            sn = k + 1
+        cusum_stat[k] = max(cp, cn) / h_mean
+        if cp >= h_mean and (k - sp + 1) >= 3:
+            is_seg[sp : k + 1] = True
+        if cn >= h_mean and (k - sn + 1) >= 3:
+            is_seg[sn : k + 1] = True
+
+    if n >= 3:
+        z_clip = np.where(pl_flags > 0.5, 0.0, np.clip(np.abs(z_score), 0.0, 2.6))
+        burst_thr = max(1.50, 0.62 * z_thresh)
+        for k in range(n - 2):
+            w3 = z_clip[k : k + 3]
+            if float(np.mean(w3)) >= burst_thr and int((w3 >= 1.30).sum()) >= 2 and float(np.min(w3)) >= 0.80:
+                is_seg[k : k + 3] = True
+                cusum_stat[k : k + 3] = np.maximum(cusum_stat[k : k + 3], float(np.mean(w3)) / burst_thr)
+
+    return {
+        "mu": mu_s,
+        "delta": de_s,
+        "pred": pred,
+        "resid": resid,
+        "z_score": z_score,
+        "dyn_si_pct": dyn_si,
+        "is_point_abn": is_point,
+        "is_seg_abn": is_seg,
+        "cusum_stat": cusum_stat,
+    }
+
+
+def apply_pdrkf_to_steps(df_steps: pd.DataFrame, z_thresh: float = 2.5) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Apply PD-RKF + Dual CUSUM to all straight walking bouts and compute per-trial Poincare SD1/SD2."""
+    df = df_steps.copy()
+    n = len(df)
+    if n == 0:
+        return df, pd.DataFrame()
+
+    mu_arr = np.full(n, np.nan)
+    delta_arr = np.full(n, np.nan)
+    pred_arr = np.full(n, np.nan)
+    resid_arr = np.full(n, np.nan)
+    z_arr = np.full(n, np.nan)
+    si_arr = np.full(n, np.nan)
+    pt_arr = np.zeros(n, dtype=bool)
+    seg_arr = np.zeros(n, dtype=bool)
+    cs_arr = np.full(n, np.nan)
+
+    straight_mask = (df["bout"] != "转身段").to_numpy()
+    pos_s = np.flatnonzero(straight_mask)
+    ps_all = np.where(df["pair"].to_numpy() == "L→R", 1.0, -1.0)
+    pl_all = df["overlap_packet_loss"].to_numpy(dtype=float) if "overlap_packet_loss" in df.columns else np.zeros(n)
+    st_all = df["step_time_s"].to_numpy(dtype=float)
+
+    sub_df = df.iloc[pos_s]
+    for _, grp_idx in sub_df.groupby(["trial_id", "bout"], sort=False).indices.items():
+        oi = pos_s[grp_idx]
+        r = run_pdrkf_on_bout(st_all[oi], ps_all[oi], pl_all[oi], z_thresh=z_thresh)
+        mu_arr[oi] = r["mu"]
+        delta_arr[oi] = r["delta"]
+        pred_arr[oi] = r["pred"]
+        resid_arr[oi] = r["resid"]
+        z_arr[oi] = r["z_score"]
+        si_arr[oi] = r["dyn_si_pct"]
+        pt_arr[oi] = r["is_point_abn"]
+        seg_arr[oi] = r["is_seg_abn"]
+        cs_arr[oi] = r["cusum_stat"]
+
+    df["pdrkf_mu_s"] = np.round(mu_arr, 4)
+    df["pdrkf_delta_s"] = np.round(delta_arr, 4)
+    df["pdrkf_pred_s"] = np.round(pred_arr, 4)
+    df["pdrkf_resid_s"] = np.round(resid_arr, 4)
+    df["pdrkf_z"] = np.round(z_arr, 2)
+    df["pdrkf_dyn_si_pct"] = np.round(si_arr, 2)
+    df["pdrkf_point_abn"] = pt_arr
+    df["pdrkf_seg_abn"] = seg_arr
+    df["pdrkf_is_anomaly"] = pt_arr | seg_arr
+    df["pdrkf_cusum_ratio"] = np.round(cs_arr, 2)
+    df["pdrkf_anomaly_type"] = np.where(
+        pt_arr & seg_arr,
+        "突变 + 持续失稳片段",
+        np.where(pt_arr, "单步节律突变", np.where(seg_arr, "持续失稳片段", "正常")),
+    )
+
+    is_edge = df["is_bout_edge"] if "is_bout_edge" in df.columns else pd.Series(False, index=df.index)
+    df["pdrkf_context"] = np.where(
+        ~df["pdrkf_is_anomaly"],
+        "正常",
+        np.where(
+            df["near_uturn"] & df["overlap_packet_loss"],
+            "转身边界 + 伴随丢包",
+            np.where(
+                df["near_uturn"],
+                "转身边界附近",
+                np.where(
+                    is_edge,
+                    "起止加减速步",
+                    np.where(
+                        df["overlap_packet_loss"],
+                        "伴随丢包区间",
+                        np.where(seg_arr & ~pt_arr, "稳态持续失稳片段", "稳态直行节律突变"),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+    trial_rows: list[dict[str, Any]] = []
+    for tid, grp_idx in sub_df.groupby("trial_id", sort=False).indices.items():
+        oi = pos_s[grp_idx]
+        rv = resid_arr[oi]
+        rv = rv[np.isfinite(rv)]
+        if rv.size >= 4:
+            sd1 = float(np.sqrt(0.5 * np.var(np.diff(rv), ddof=1)))
+            sd2 = float(np.sqrt(0.5 * np.var(rv[:-1] + rv[1:], ddof=1)))
+            innov_rms = float(np.sqrt(np.mean(rv ** 2)))
+        else:
+            sd1 = sd2 = innov_rms = np.nan
+        dsi = si_arr[oi]
+        dsi = dsi[np.isfinite(dsi)]
+        dyn_si_std = float(np.std(dsi, ddof=1)) if dsi.size >= 3 else np.nan
+        trial_rows.append(
+            {
+                "trial_id": tid,
+                "poincare_sd1_ms": round(sd1 * 1000.0, 2) if np.isfinite(sd1) else np.nan,
+                "poincare_sd2_ms": round(sd2 * 1000.0, 2) if np.isfinite(sd2) else np.nan,
+                "pdrkf_innov_rms_ms": round(innov_rms * 1000.0, 2) if np.isfinite(innov_rms) else np.nan,
+                "pdrkf_dyn_si_std": round(dyn_si_std, 2) if np.isfinite(dyn_si_std) else np.nan,
+                "pdrkf_n_anomalies": int((pt_arr[oi] | seg_arr[oi]).sum()),
+                "pdrkf_n_point_abn": int(pt_arr[oi].sum()),
+                "pdrkf_n_seg_abn": int(seg_arr[oi].sum()),
+            }
+        )
+    return df, pd.DataFrame(trial_rows)
+
+
+def run_pdrkf_synthetic_benchmark(z_thresh: float = 2.5, n_trials: int = 120, seed: int = 2026) -> pd.DataFrame:
+    """Controlled 4-scenario synthetic ground-truth benchmark comparing single-median MAD vs PD-RKF + CUSUM."""
+    rng = np.random.default_rng(seed)
+    scenarios = [
+        ("偏瘫双峰 (SI=30%) + 单步冻结", "f1"),
+        ("缓慢疲劳减速 (+15% 斜坡，无突变)", "fpr"),
+        ("连续 5 步亚阈值失稳片段 (+14%)", "f1"),
+        ("伴随丢包时间戳抖动 + 真实突变", "f1"),
+    ]
+    rows: list[dict[str, Any]] = []
+    for sc_idx, (sc_name, metric_kind) in enumerate(scenarios):
+        tp_o = fp_o = fn_o = tp_n = fp_n = fn_n = 0
+        n_steps_tot = n_trials * 32
+        for _ in range(n_trials):
+            n_s = 32
+            signs = np.where(np.arange(n_s) % 2 == 0, 1.0, -1.0)
+            pl = np.zeros(n_s, dtype=float)
+            gt = np.zeros(n_s, dtype=bool)
+            base = 0.55 + rng.normal(0.0, 0.018, n_s)
+            if sc_idx == 0:
+                base += 0.085 * signs
+                base[[11, 23]] += 0.16
+                gt[[11, 23]] = True
+            elif sc_idx == 1:
+                base += np.linspace(0.0, 0.10, n_s)
+            elif sc_idx == 2:
+                base[14:19] += 0.075 + rng.normal(0.0, 0.025, 5)
+                gt[14:19] = True
+            elif sc_idx == 3:
+                pl[[8, 20]] = 1.0
+                base[[8, 20]] += rng.choice([-1.0, 1.0], 2) * 0.11
+                base[15] += 0.15
+                gt[15] = True
+
+            med = float(np.median(base))
+            mad = max(float(np.median(np.abs(base - med))), 0.03)
+            pred_old = (np.abs(base - med) / mad) > z_thresh
+            res = run_pdrkf_on_bout(base, signs, pl, z_thresh=z_thresh)
+            pred_new = res["is_point_abn"] | res["is_seg_abn"]
+
+            tp_o += int((pred_old & gt).sum())
+            fp_o += int((pred_old & ~gt).sum())
+            fn_o += int((~pred_old & gt).sum())
+            tp_n += int((pred_new & gt).sum())
+            fp_n += int((pred_new & ~gt).sum())
+            fn_n += int((~pred_new & gt).sum())
+
+        if metric_kind == "fpr":
+            fpr_o = round(fp_o / n_steps_tot * 100.0, 2)
+            fpr_n = round(fp_n / n_steps_tot * 100.0, 2)
+            rows.append(
+                {
+                    "测试场景": sc_name,
+                    "评价指标": "误报率 (越低越好)",
+                    "基线单峰 MAD": f"{fpr_o:.2f}%",
+                    "PD-RKF + CUSUM": f"{fpr_n:.2f}%",
+                    "基线数值": fpr_o,
+                    "优化数值": fpr_n,
+                }
+            )
+        else:
+            f1_o = round(2 * tp_o / max(2 * tp_o + fp_o + fn_o, 1), 3)
+            f1_n = round(2 * tp_n / max(2 * tp_n + fp_n + fn_n, 1), 3)
+            rows.append(
+                {
+                    "测试场景": sc_name,
+                    "评价指标": "F1-Score (越高越好)",
+                    "基线单峰 MAD": f"{f1_o:.3f}",
+                    "PD-RKF + CUSUM": f"{f1_n:.3f}",
+                    "基线数值": f1_o,
+                    "优化数值": f1_n,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
 def apply_anomaly_and_split(
     bundle: dict[str, Any],
     mad_threshold: float = 2.5,
     test_split: float = 0.2,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Run lightweight parameter-dependent computations:
-    1. Within-trial step-level MAD rhythm anomaly detection (`df_steps`).
+    """Run parameter-dependent computations:
+    1. Within-trial step-level baseline MAD AND upgraded PD-RKF + Dual CUSUM rhythm anomaly detection (`df_steps`).
     2. Within-subject trial-level MAD anomaly detection on deduplicated trials (`df_master`).
     3. Strictly subject-wise train/test split (`subject_id`).
     """
@@ -581,8 +931,7 @@ def apply_anomaly_and_split(
     df_steps = bundle["steps"].copy()
     target_col = bundle["target_col"]
 
-    # --- 1. Within-trial STEP-LEVEL rhythm anomaly detection (true segment level!) ---
-    step_anom_summary = pd.DataFrame()
+    # --- 1. Within-trial STEP-LEVEL rhythm anomaly detection (Baseline MAD + Upgraded PD-RKF) ---
     if not df_steps.empty:
         straight_mask = df_steps["bout"] != "转身段"
         straight_med = df_steps[straight_mask].groupby("trial_id")["step_time_s"].median()
@@ -599,7 +948,7 @@ def apply_anomaly_and_split(
         df_steps["mad_z"] = np.round(abs_dev / eff_scale, 2)
         df_steps["is_step_anomaly"] = (df_steps["bout"] != "转身段") & (df_steps["mad_z"] > mad_threshold)
 
-        # Contextual explanation tag for every anomalous step
+        # Contextual explanation tag for every anomalous step (Baseline MAD)
         is_edge = df_steps["is_bout_edge"] if "is_bout_edge" in df_steps.columns else pd.Series(False, index=df_steps.index)
         df_steps["anomaly_context"] = np.where(
             ~df_steps["is_step_anomaly"],
@@ -619,6 +968,9 @@ def apply_anomaly_and_split(
             ),
         )
 
+        # Upgraded Phase-Decoupled, Packet-Loss-Aware Huber-Kalman + Dual CUSUM + Poincare SD1/SD2
+        df_steps, pdrkf_trial = apply_pdrkf_to_steps(df_steps, z_thresh=mad_threshold)
+
         step_anom_summary = (
             df_steps.groupby("trial_id", sort=False)
             .agg(
@@ -628,14 +980,21 @@ def apply_anomaly_and_split(
             .reset_index()
         )
         step_anom_summary["has_step_anomaly"] = step_anom_summary["n_step_anomalies"] > 0
-        df_master = df_master.drop(
-            columns=[c for c in ("n_step_anomalies", "max_step_mad_z", "has_step_anomaly") if c in df_master.columns]
-        ).merge(step_anom_summary, on="trial_id", how="left")
+        if not pdrkf_trial.empty:
+            step_anom_summary = step_anom_summary.merge(pdrkf_trial, on="trial_id", how="left")
+
+        drop_cols = [c for c in step_anom_summary.columns if c != "trial_id" and c in df_master.columns]
+        df_master = df_master.drop(columns=drop_cols).merge(step_anom_summary, on="trial_id", how="left")
         df_master["n_step_anomalies"] = df_master["n_step_anomalies"].fillna(0).astype(int)
         df_master["has_step_anomaly"] = df_master["has_step_anomaly"].fillna(False).astype(bool)
+        if "pdrkf_n_anomalies" in df_master.columns:
+            df_master["pdrkf_n_anomalies"] = df_master["pdrkf_n_anomalies"].fillna(0).astype(int)
+            df_master["pdrkf_n_point_abn"] = df_master["pdrkf_n_point_abn"].fillna(0).astype(int)
+            df_master["pdrkf_n_seg_abn"] = df_master["pdrkf_n_seg_abn"].fillna(0).astype(int)
     else:
         df_master["n_step_anomalies"] = 0
         df_master["has_step_anomaly"] = False
+        df_master["pdrkf_n_anomalies"] = 0
 
     # --- 2. Within-subject TRIAL-LEVEL MAD anomaly detection (deduplicated: 1 row = 1 trial) ---
     if target_col and target_col in df_master.columns:

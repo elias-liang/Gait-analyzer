@@ -8,12 +8,8 @@ font = "sans serif"
 borderColor = "#E3E8EF"
 baseRadius = "10px"
 showWidgetBorder = true
-showSidebarBorder = true
+showSidebarBorder = false
 dataframeHeaderBackgroundColor = "#F5F7FA"
-
-[theme.sidebar]
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F5F9"
 
 [client]
 toolbarMode = "minimal"

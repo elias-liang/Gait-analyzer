@@ -18,22 +18,27 @@ from analyzer import (
     compute_turning_rhythm_correlations,
     evaluate_event_detection_consistency,
     load_base_bundle,
+    run_pdrkf_synthetic_benchmark,
     run_subject_split_classification,
 )
 from signal_processor import (
     analyze_prototype_trial,
+    benchmark_event_detectors_on_samples,
+    build_packet_loss_mask,
+    detect_coupled_gait_events,
     detect_foot_events_gyro,
     evaluate_event_timestamps,
     inspect_imu_signal,
     make_prototype_template_csv,
     read_tabular_flexible,
+    simulate_event_stress_test,
 )
 
 # ================= 1. 页面配置与视觉设计系统 =================
 st.set_page_config(
     page_title="Multi-IMU 步态分析系统",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 st.markdown(
@@ -48,77 +53,67 @@ html, body, [class*="css"], .stApp, button, input, textarea {
 footer {visibility: hidden;}
 header[data-testid="stHeader"] { background: transparent !important; }
 
-/* 顶部保留足够留白，避免被 Streamlit Cloud 固定顶栏遮挡 */
+/* 隐藏左侧侧边栏及展开按钮，主画布全宽展示 */
+section[data-testid="stSidebar"],
+div[data-testid="collapsedControl"],
+div[data-testid="stSidebarCollapsedControl"],
+button[data-testid="stExpandSidebarButton"] {
+    display: none !important;
+}
+
+/* 顶部保留留白避免被 Streamlit Cloud 顶栏遮挡 */
 .block-container {
     padding-top: 3.8rem !important;
-    padding-bottom: 3rem;
+    padding-bottom: 2.8rem;
     max-width: 1440px;
 }
 
-/* ---------- 首屏 Hero ---------- */
+/* ---------- 精简首屏 Hero ---------- */
 .hero {
-    position: relative;
     background-color: #FFFFFF;
     background-image:
-        radial-gradient(900px 280px at 100% 0%, rgba(15, 82, 186, 0.075), rgba(15, 82, 186, 0) 70%),
-        radial-gradient(700px 220px at 0% 100%, rgba(13, 148, 136, 0.05), rgba(13, 148, 136, 0) 70%);
+        radial-gradient(840px 220px at 100% 0%, rgba(15, 82, 186, 0.065), rgba(15, 82, 186, 0) 70%),
+        radial-gradient(640px 180px at 0% 100%, rgba(13, 148, 136, 0.04), rgba(13, 148, 136, 0) 70%);
     border: 1px solid #E3E8EF;
-    border-radius: 18px;
-    padding: 1.7rem 2rem 0 2rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px -22px rgba(15, 23, 42, 0.22);
-    margin-bottom: 1.25rem;
-    overflow: hidden;
-}
-.hero-eyebrow {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #0F52BA;
-    margin-bottom: 0.6rem;
+    border-radius: 16px;
+    padding: 1.3rem 1.8rem 0 1.8rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 30px -22px rgba(15, 23, 42, 0.20);
+    margin-bottom: 0.85rem;
 }
 .hero-title {
-    font-size: 2.05rem;
+    font-size: 1.88rem;
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     color: #0B1324;
     line-height: 1.25;
     margin: 0;
 }
-.hero-sub {
-    font-size: 0.96rem;
-    color: #5B6B82;
-    margin-top: 0.55rem;
-    max-width: 820px;
-    line-height: 1.65;
-}
 .hero-stats {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    margin-top: 1.45rem;
+    margin-top: 1.05rem;
     border-top: 1px solid #EDF1F6;
 }
 .hero-stat {
-    padding: 1.05rem 1.25rem 1.2rem 1.25rem;
+    padding: 0.82rem 1.15rem 0.92rem 1.15rem;
     border-left: 1px solid #EDF1F6;
 }
 .hero-stat:first-child { border-left: none; padding-left: 0; }
 .hs-label { font-size: 0.78rem; color: #64748B; font-weight: 500; }
 .hs-value {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
     font-weight: 650;
     color: #0B1324;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    margin-top: 0.2rem;
+    margin-top: 0.14rem;
     line-height: 1.2;
 }
-.hs-value small { font-size: 0.88rem; font-weight: 500; color: #64748B; margin-left: 0.15rem; letter-spacing: 0; }
-.hs-note { font-size: 0.76rem; color: #94A3B8; margin-top: 0.2rem; }
+.hs-value small { font-size: 0.86rem; font-weight: 500; color: #64748B; margin-left: 0.15rem; letter-spacing: 0; }
 @media (max-width: 960px) {
     .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero-stat { border-left: none; padding-left: 0; }
-    .hero-title { font-size: 1.6rem; }
+    .hero-title { font-size: 1.5rem; }
 }
 
 /* ---------- 分段式导航标签 ---------- */
@@ -129,18 +124,18 @@ div[data-testid="stTabs"] [role="tablist"] {
     border-radius: 12px;
     width: fit-content;
     max-width: 100%;
-    margin-bottom: 1.05rem;
+    margin-bottom: 1.0rem;
 }
 div[data-testid="stTabs"] [role="tablist"]::after { display: none !important; }
 div[data-testid="stTabs"] [data-testid="stTab"] {
-    padding: 0 1.1rem;
-    height: 2.4rem;
+    padding: 0 1.02rem;
+    height: 2.35rem;
     border-radius: 9px;
     color: #475569;
     font-weight: 500;
     transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
-div[data-testid="stTabs"] [data-testid="stTab"] p { font-size: 0.93rem; font-weight: inherit; }
+div[data-testid="stTabs"] [data-testid="stTab"] p { font-size: 0.92rem; font-weight: inherit; }
 div[data-testid="stTabs"] [data-testid="stTab"][data-hovered] { color: #0F172A; background: rgba(255, 255, 255, 0.55); }
 div[data-testid="stTabs"] [data-testid="stTab"][data-selected] {
     color: #0F52BA;
@@ -155,7 +150,7 @@ div[class*="st-key-card_"] {
     background: #FFFFFF;
     border: 1px solid #E3E8EF !important;
     border-radius: 16px !important;
-    padding: 1.2rem 1.35rem 1.05rem 1.35rem !important;
+    padding: 1.15rem 1.35rem 1.0rem 1.35rem !important;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 10px 28px -20px rgba(15, 23, 42, 0.18);
 }
 .card-head {
@@ -163,98 +158,70 @@ div[class*="st-key-card_"] {
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
 }
 .card-title { font-size: 1.04rem; font-weight: 650; color: #0B1324; letter-spacing: -0.01em; line-height: 1.4; }
-.card-cap { font-size: 0.8rem; color: #7A8AA0; margin-top: 0.15rem; line-height: 1.5; }
+.card-cap { font-size: 0.8rem; color: #7A8AA0; margin-top: 0.12rem; line-height: 1.45; }
 .card-stat { text-align: right; white-space: nowrap; }
 .card-stat-v {
-    font-size: 1.45rem;
+    font-size: 1.42rem;
     font-weight: 700;
     color: #0F52BA;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
 }
-.card-stat-l { font-size: 0.74rem; color: #7A8AA0; margin-top: 0.1rem; }
-.sub-title { font-size: 0.92rem; font-weight: 600; color: #1E293B; margin: 0.6rem 0 0.4rem 0; }
+.card-stat-l { font-size: 0.74rem; color: #7A8AA0; margin-top: 0.08rem; }
+.sub-title { font-size: 0.92rem; font-weight: 600; color: #1E293B; margin: 0.55rem 0 0.35rem 0; }
 
-/* ---------- 流程列表 ---------- */
-.flow-row {
+/* ---------- 算法增益条目 ---------- */
+.gain-row {
     display: grid;
-    grid-template-columns: 2.4rem 1fr;
-    gap: 0.4rem;
-    padding: 0.85rem 0;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.78rem 0;
     border-top: 1px solid #EEF2F7;
 }
-.flow-row:first-of-type { border-top: none; }
-.flow-idx { font-size: 0.82rem; font-weight: 600; color: #0F52BA; font-variant-numeric: tabular-nums; padding-top: 0.08rem; }
-.flow-name { font-size: 0.95rem; font-weight: 600; color: #0B1324; }
-.flow-desc { font-size: 0.82rem; color: #64748B; margin-top: 0.18rem; line-height: 1.55; }
-.flow-desc b { color: #0F172A; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gain-row:first-of-type { border-top: none; }
+.gain-name { font-size: 0.93rem; font-weight: 600; color: #0B1324; }
+.gain-desc { font-size: 0.8rem; color: #64748B; margin-top: 0.12rem; }
+.gain-num {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0F52BA;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+.gain-sub { font-size: 0.73rem; color: #0D9488; font-weight: 600; text-align: right; }
 
 /* ---------- 指标卡 ---------- */
 div[data-testid="stMetric"] {
     background-color: #FFFFFF;
     border: 1px solid #E3E8EF;
     border-radius: 12px;
-    padding: 0.85rem 1.05rem;
-    min-height: 94px;
+    padding: 0.82rem 1.0rem;
+    min-height: 88px;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035);
 }
 div[class*="st-key-card_"] div[data-testid="stMetric"] {
     background-color: #F7F9FC;
     border: 1px solid #EEF2F7;
     box-shadow: none;
-    min-height: 86px;
+    min-height: 82px;
 }
-div[data-testid="stMetricLabel"] p { font-size: 0.79rem !important; font-weight: 500 !important; color: #64748B !important; }
+div[data-testid="stMetricLabel"] p { font-size: 0.78rem !important; font-weight: 500 !important; color: #64748B !important; }
 div[data-testid="stMetricValue"] {
-    font-size: 1.42rem !important;
+    font-size: 1.38rem !important;
     font-weight: 650 !important;
     color: #0B1324 !important;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.015em;
 }
-div[data-testid="stMetricDelta"] { font-size: 0.76rem !important; }
+div[data-testid="stMetricDelta"] { font-size: 0.75rem !important; }
 div[data-testid="stMetricDelta"] svg { display: none !important; }
 div[data-testid="stMetricDelta"] div { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
-
-/* ---------- 侧边栏 ---------- */
-section[data-testid="stSidebar"] { background-color: #FFFFFF; }
-section[data-testid="stSidebar"] .block-container { padding-top: 1.4rem; }
-.sb-brand {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.1rem 0 1.05rem 0;
-    border-bottom: 1px solid #EEF2F7;
-    margin-bottom: 0.4rem;
-}
-.sb-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: #0F52BA;
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 0.86rem;
-    letter-spacing: -0.02em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 10px -4px rgba(15, 82, 186, 0.55);
-}
-.sb-name { font-weight: 650; color: #0B1324; font-size: 0.96rem; line-height: 1.25; }
-.sb-sub { font-size: 0.74rem; color: #7A8AA0; margin-top: 0.1rem; }
-.sb-group {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #94A3B8;
-    margin: 1.15rem 0 0.35rem 0;
-}
 
 /* ---------- 控件、折叠区与表格 ---------- */
 .stButton > button, .stDownloadButton > button {
@@ -265,10 +232,10 @@ section[data-testid="stSidebar"] .block-container { padding-top: 1.4rem; }
 }
 div[data-testid="stExpander"] details {
     background-color: #FFFFFF;
-    border: 1px solid #E8EDF3;
+    border: 1px solid #E3E8EF;
     border-radius: 12px;
 }
-div[data-testid="stExpander"] summary p { font-size: 0.88rem; font-weight: 500; color: #334155; }
+div[data-testid="stExpander"] summary p { font-size: 0.88rem; font-weight: 550; color: #334155; }
 div[data-testid="stDataFrame"] { border-radius: 10px; overflow: hidden; }
 div[data-testid="stWidgetLabel"] p { font-size: 0.82rem; color: #475569; font-weight: 500; }
 </style>
@@ -357,6 +324,15 @@ TASK_MAP = {
 
 MODEL_OPTIONS = {"RandomForest": "rf", "LogisticRegression": "logreg"}
 
+SAMPLE_LABELS = {
+    "CVA_1_1": "CVA_1_1 · 脑卒中",
+    "RIL_12_1": "RIL_12_1 · 脑白质病",
+    "KOA_17_4": "KOA_17_4 · 重度丢包",
+    "PD_23_3": "PD_23_3 · 帕金森病",
+    "HS_1_1": "HS_1_1 · 健康对照",
+    "HS_28_2": "HS_28_2 · 计数器回绕",
+}
+
 
 def _style_fig(fig: go.Figure, height: int = 380, title: str | None = None, show_legend: bool = True) -> go.Figure:
     """Apply clean, projector-legible styling to any Plotly figure."""
@@ -364,7 +340,7 @@ def _style_fig(fig: go.Figure, height: int = 380, title: str | None = None, show
         dict(
             orientation="h",
             yanchor="top",
-            y=-0.26,
+            y=-0.24,
             xanchor="center",
             x=0.5,
             bgcolor="rgba(255,255,255,0)",
@@ -392,7 +368,7 @@ def _style_fig(fig: go.Figure, height: int = 380, title: str | None = None, show
             size=12.5,
             color="#334155",
         ),
-        margin=dict(l=48, r=20, t=46 if title else 34, b=84 if (title and show_legend) else 42),
+        margin=dict(l=48, r=20, t=44 if title else 34, b=78 if (title and show_legend) else 42),
         showlegend=show_legend,
         hoverlabel=dict(bgcolor="#FFFFFF", bordercolor="#CBD5E1", font=dict(color="#0F172A", size=12.5)),
         legend=legend_cfg,
@@ -408,7 +384,7 @@ def _style_fig(fig: go.Figure, height: int = 380, title: str | None = None, show
 
 
 def _card(key: str):
-    """Elevated white surface for one chart/control group (single nesting level)."""
+    """Elevated white surface for one chart/control group."""
     return st.container(border=True, key=f"card_{key}")
 
 
@@ -428,7 +404,7 @@ def _sub(title: str) -> None:
     st.markdown(f'<div class="sub-title">{title}</div>', unsafe_allow_html=True)
 
 
-def _gap(rem: float = 0.9) -> None:
+def _gap(rem: float = 0.75) -> None:
     st.markdown(f"<div style='height: {rem}rem'></div>", unsafe_allow_html=True)
 
 
@@ -436,24 +412,20 @@ def _prog(fmt: str = "%.3f", lo: float = 0.0, hi: float = 1.0):
     return st.column_config.ProgressColumn(format=fmt, min_value=lo, max_value=hi)
 
 
-def _render_hero(stats: list[tuple[str, str, str, str]] | None = None) -> None:
-    """Flagship header: eyebrow, title, one-line positioning and a hairline-divided KPI strip."""
-    stats_html = ""
+def _render_hero(stats: list[tuple[str, str, str]] | None = None) -> None:
+    """Compact header with title and crisp KPI strip (no redundant sub-captions)."""
     if stats:
         cells = "".join(
             f'<div class="hero-stat"><div class="hs-label">{lbl}</div>'
-            f'<div class="hs-value">{val}<small>{unit}</small></div>'
-            f'<div class="hs-note">{note}</div></div>'
-            for lbl, val, unit, note in stats
+            f'<div class="hs-value">{val}<small>{unit}</small></div></div>'
+            for lbl, val, unit in stats
         )
         stats_html = f'<div class="hero-stats">{cells}</div>'
     else:
-        stats_html = "<div style='height: 1.6rem'></div>"
+        stats_html = "<div style='height: 1.2rem'></div>"
     st.markdown(
         '<div class="hero">'
-        '<div class="hero-eyebrow">Clinical Gait Signals · Multi-IMU Gait Analytics</div>'
         '<div class="hero-title">Multi-IMU 步态分析与异常片段提示系统</div>'
-        '<div class="hero-sub">头部、腰背与双足四位置 IMU 同步采集，贯通数据审计、步态事件检测、节律异常提示与受试者级评估。</div>'
         f"{stats_html}"
         "</div>",
         unsafe_allow_html=True,
@@ -464,6 +436,18 @@ def _render_hero(stats: list[tuple[str, str, str, str]] | None = None) -> None:
 @st.cache_data(show_spinner="正在加载步态数据...")
 def _cached_default_bundle() -> dict[str, Any]:
     return load_base_bundle()
+
+
+@st.cache_data(show_spinner="正在运行节律异常分析...")
+def _cached_dynamic_bundle(
+    _bundle: dict[str, Any],
+    mad_threshold: float,
+    test_split: float,
+    seed: int,
+    data_sig: str = "default",
+) -> dict[str, Any]:
+    _ = data_sig
+    return apply_anomaly_and_split(_bundle, mad_threshold=mad_threshold, test_split=test_split, seed=seed)
 
 
 @st.cache_data(show_spinner="正在运行受试者级评估...")
@@ -501,6 +485,37 @@ def _cached_event_eval(
 
 
 @st.cache_data(show_spinner=False)
+def _cached_sample_event_benchmark(
+    _sample_trials: dict[str, dict[str, Path]],
+    _df_ref_events: pd.DataFrame,
+    tol_s: float = 0.10,
+    data_sig: str = "default",
+) -> dict[str, Any]:
+    _ = data_sig
+    return benchmark_event_detectors_on_samples(_sample_trials, _df_ref_events, tol_s=tol_s)
+
+
+@st.cache_data(show_spinner=False)
+def _cached_stress_test(
+    path_str: str,
+    trial_id: str,
+    _df_ref_events: pd.DataFrame,
+    mode: str,
+    target_foot: str = "RF",
+) -> pd.DataFrame:
+    df = read_tabular_flexible(path_str)
+    insp = inspect_imu_signal(df, default_fs=100.0, filename=Path(path_str).name)
+    if not insp.get("available"):
+        return pd.DataFrame()
+    return simulate_event_stress_test(df, insp["t_sec"], _df_ref_events, trial_id, fs=insp["fs"], mode=mode, target_foot=target_foot)
+
+
+@st.cache_data(show_spinner=False)
+def _cached_pdrkf_synthetic(z_thresh: float) -> pd.DataFrame:
+    return run_pdrkf_synthetic_benchmark(z_thresh=z_thresh, n_trials=120, seed=2026)
+
+
+@st.cache_data(show_spinner=False)
 def _cached_read_signal(path_str: str) -> pd.DataFrame:
     return read_tabular_flexible(path_str)
 
@@ -512,8 +527,9 @@ def _render_interactive_waveform(
     df_ref_events: pd.DataFrame,
     df_events: pd.DataFrame,
     key_prefix: str,
+    detector_mode: str = "coupled",
 ) -> None:
-    """Render clean multi-channel IMU waveform with overlays and optional details."""
+    """Render clean multi-channel IMU waveform with event overlays (coupled Viterbi or baseline)."""
     insp = inspect_imu_signal(df_sig, default_fs=100.0, filename=sig_name)
     if not insp["available"]:
         st.warning("信号文件为空。")
@@ -529,6 +545,30 @@ def _render_interactive_waveform(
     sg = insp["sensor_groups"]
     avail_sensors = list(sg.keys())
     t_sec = insp["t_sec"]
+    pl_mask = build_packet_loss_mask(insp, len(df_sig))
+
+    coupled_ev: dict[str, Any] = {}
+    if detector_mode == "coupled":
+        coupled_ev = detect_coupled_gait_events(
+            df_sig,
+            t_sec,
+            fs=insp["fs"],
+            pl_mask=pl_mask,
+            sensor_groups=sg,
+            force_positive_swing=insp["is_official_processed"],
+        )
+
+    def _get_foot_det(fc: str) -> dict[str, np.ndarray]:
+        if detector_mode == "coupled" and coupled_ev.get("available") and fc in coupled_ev:
+            return coupled_ev[fc]
+        gcols = sg[fc]["Gyr"]
+        sag_col = next((c for c in gcols if c.lower().endswith("_y")), gcols[0])
+        return detect_foot_events_gyro(
+            t_sec,
+            pd.to_numeric(df_sig[sag_col], errors="coerce").to_numpy(dtype=float),
+            fs=insp["fs"],
+            force_positive_swing=insp["is_official_processed"],
+        )
 
     if avail_sensors:
         c1, c2, c3, c4 = st.columns([1.35, 1.3, 1.5, 0.95], vertical_alignment="bottom")
@@ -599,20 +639,13 @@ def _render_interactive_waveform(
                         )
 
                 if show_events and s in ("LF", "RF") and sg[s].get("Gyr"):
-                    gcols = sg[s]["Gyr"]
-                    sag_col = next((c for c in gcols if c.lower().endswith("_y")), gcols[0])
-                    det = detect_foot_events_gyro(
-                        t_sec,
-                        pd.to_numeric(df_sig[sag_col], errors="coerce").to_numpy(dtype=float),
-                        fs=insp["fs"],
-                        force_positive_swing=insp["is_official_processed"],
-                    )
+                    det = _get_foot_det(s)
                     for ic_t in det["ic_s"]:
                         if t_win[0] <= ic_t <= t_win[1]:
-                            fig.add_vline(x=ic_t, line_color="#0D9488", line_width=1, opacity=0.55, row=r_idx, col=1)
+                            fig.add_vline(x=ic_t, line_color="#0D9488", line_width=1.1, opacity=0.6, row=r_idx, col=1)
                     for tc_t in det["tc_s"]:
                         if t_win[0] <= tc_t <= t_win[1]:
-                            fig.add_vline(x=tc_t, line_color="#E11D48", line_width=1, line_dash="dot", opacity=0.45, row=r_idx, col=1)
+                            fig.add_vline(x=tc_t, line_color="#E11D48", line_width=1.0, line_dash="dot", opacity=0.48, row=r_idx, col=1)
 
             _style_fig(fig, height=max(330, 215 * len(chosen_sensors)))
             fig.update_xaxes(title_text="时间 (s)", row=len(chosen_sensors), col=1)
@@ -628,14 +661,7 @@ def _render_interactive_waveform(
                     for fc, side in (("LF", "left"), ("RF", "right")):
                         if fc not in sg or not sg[fc].get("Gyr"):
                             continue
-                        gcols = sg[fc]["Gyr"]
-                        sag_col = next((c for c in gcols if c.lower().endswith("_y")), gcols[0])
-                        det = detect_foot_events_gyro(
-                            t_sec,
-                            pd.to_numeric(df_sig[sag_col], errors="coerce").to_numpy(dtype=float),
-                            fs=insp["fs"],
-                            force_positive_swing=insp["is_official_processed"],
-                        )
+                        det = _get_foot_det(fc)
                         for etype, k in (("initial_contact", "ic_s"), ("terminal_contact", "tc_s")):
                             rt = ev_match[(ev_match["foot"] == side) & (ev_match["event_type"] == etype)]["timestamp_s"].to_numpy(dtype=float)
                             if rt.size:
@@ -676,54 +702,69 @@ def _render_interactive_waveform(
                 st.caption("未检出异常片段。")
 
 
-# ================= 4. 侧边栏 =================
-st.sidebar.markdown(
-    '<div class="sb-brand"><div class="sb-mark">GA</div>'
-    '<div><div class="sb-name">Gait Analyzer</div><div class="sb-sub">Multi-IMU 临床步态分析</div></div></div>',
-    unsafe_allow_html=True,
-)
-st.sidebar.markdown('<div class="sb-group">分析参数</div>', unsafe_allow_html=True)
-mad_slider = st.sidebar.slider("节律异常阈值 (MAD 倍数)", 1.5, 4.5, 2.5, 0.1)
-split_slider = st.sidebar.slider("测试集受试者比例", 0.10, 0.40, 0.20, 0.05)
-seed_input = st.sidebar.number_input("随机划分种子", min_value=0, max_value=9999, value=42, step=1)
+# ================= 4. 数据预加载与中心化参数/数据源面板 =================
+# 参数默认值在 session_state 中统一管理，不再占用左侧栏空间
+mad_slider = float(st.session_state.get("cfg_mad", 2.5))
+split_slider = float(st.session_state.get("cfg_split", 0.20))
+seed_input = int(st.session_state.get("cfg_seed", 42))
+data_mode = str(st.session_state.get("cfg_mode", "内置数据集"))
 
-st.sidebar.markdown('<div class="sb-group">数据源</div>', unsafe_allow_html=True)
-data_mode = st.sidebar.segmented_control(
-    "数据模式", ["内置数据集", "导入外部 CSV"], default="内置数据集", required=True, label_visibility="collapsed", key="sb_mode"
-) or "内置数据集"
+file_trial = file_events = file_compare = file_raw_upload = None
 
-file_trial = file_events = file_compare = None
-file_raw_upload = None
+# 顶部占位先渲染 Hero（拿到动态数字后再填），参数配置折叠条整合在中间板块
+hero_slot = st.empty()
 
-if data_mode == "导入外部 CSV":
-    file_trial = st.sidebar.file_uploader("Trial 指标表 (CSV)", type=["csv", "txt"])
-    file_events = st.sidebar.file_uploader("步态事件表 (CSV, 可选)", type=["csv", "txt"])
-    file_compare = st.sidebar.file_uploader("传感器对比表 (CSV, 可选)", type=["csv", "txt"])
-else:
-    with st.sidebar.expander("上传自定义文件", expanded=False):
-        file_raw_upload = st.file_uploader("多通道 IMU 文件 (TXT/CSV)", type=["txt", "csv"], key="sb_raw")
-        file_compare = st.file_uploader("传感器对比表 (CSV)", type=["csv"], key="sb_cmp")
+with st.expander("参数配置与外部数据", expanded=False):
+    cfg_l, cfg_r = st.columns([1.65, 1.35], gap="large")
+    with cfg_l:
+        p1, p2, p3 = st.columns([1.25, 1.25, 0.9])
+        with p1:
+            mad_slider = st.slider("节律异常阈值 (Z / MAD)", 1.5, 4.5, mad_slider, 0.1, key="cfg_mad")
+        with p2:
+            split_slider = st.slider("测试集受试者比例", 0.10, 0.40, split_slider, 0.05, key="cfg_split")
+        with p3:
+            seed_input = int(st.number_input("随机划分种子", min_value=0, max_value=9999, value=seed_input, step=1, key="cfg_seed"))
+    with cfg_r:
+        data_mode = st.segmented_control(
+            "数据源", ["内置数据集", "导入外部 CSV"], default=data_mode, required=True, key="cfg_mode"
+        ) or "内置数据集"
+        if data_mode == "导入外部 CSV":
+            u1, u2, u3 = st.columns(3)
+            with u1:
+                file_trial = st.file_uploader("Trial 指标表 (CSV)", type=["csv", "txt"], key="up_trial")
+            with u2:
+                file_events = st.file_uploader("步态事件表 (可选)", type=["csv", "txt"], key="up_ev")
+            with u3:
+                file_compare = st.file_uploader("传感器对比表 (可选)", type=["csv", "txt"], key="up_cmp_ext")
+        else:
+            u1, u2 = st.columns(2)
+            with u1:
+                file_raw_upload = st.file_uploader("自定义多通道 IMU (TXT/CSV)", type=["txt", "csv"], key="up_raw")
+            with u2:
+                file_compare = st.file_uploader("传感器对比表 (CSV)", type=["csv"], key="up_cmp")
 
 # ================= 5. 加载与预处理 =================
 if data_mode == "导入外部 CSV":
     if file_trial is None:
-        _render_hero()
-        st.info("请在左侧上传 Trial 指标表，或切换至内置数据集。")
+        with hero_slot:
+            _render_hero()
+        st.info("请展开上方「参数配置与外部数据」上传 Trial 指标表，或切换回内置数据集。")
         st.stop()
     bundle = load_base_bundle(file_trial=file_trial, file_events=file_events, file_compare=file_compare)
 else:
     bundle = load_base_bundle(file_compare=file_compare) if file_compare is not None else _cached_default_bundle()
 
 if bundle.get("status") != "success":
-    _render_hero()
+    with hero_slot:
+        _render_hero()
     st.error(f"数据加载失败：{bundle.get('message', '未知错误')}")
     st.stop()
 
-dyn = apply_anomaly_and_split(bundle, mad_threshold=mad_slider, test_split=split_slider, seed=int(seed_input))
+data_sig = f"{data_mode}:{len(bundle['master'])}:{len(bundle['events'])}:{getattr(file_trial, 'name', '')}"
+dyn = _cached_dynamic_bundle(bundle, mad_threshold=mad_slider, test_split=split_slider, seed=seed_input, data_sig=data_sig)
 df_master: pd.DataFrame = dyn["master"]
 df_steps: pd.DataFrame = dyn["steps"]
 df_events: pd.DataFrame = bundle["events"]
-data_sig = f"{data_mode}:{len(df_master)}:{len(df_events)}:{getattr(file_trial, 'name', '')}"
 df_ref_events: pd.DataFrame = bundle["ref_events"]
 df_qlabels: pd.DataFrame = bundle["quality_labels"]
 df_qsum: pd.DataFrame = bundle["quality_summary"]
@@ -733,12 +774,13 @@ sample_trials: dict[str, dict[str, Path]] = bundle.get("sample_trials", {})
 cohort_order = [c for c in ("HS", "ACL", "HOA", "KOA", "CIPN", "PD", "RIL", "CVA") if c in set(df_master["cohort"])]
 cohort_group = df_master.groupby("cohort")["group"].first().to_dict() if "group" in df_master.columns else {}
 
-n_step_abn = int(df_steps["is_step_anomaly"].sum()) if not df_steps.empty else 0
-n_steady_abn = int((df_steps["anomaly_context"] == "稳态直行节律突变").sum()) if not df_steps.empty else 0
+n_step_abn = int(df_steps["pdrkf_is_anomaly"].sum()) if ("pdrkf_is_anomaly" in df_steps.columns and not df_steps.empty) else (
+    int(df_steps["is_step_anomaly"].sum()) if not df_steps.empty else 0
+)
 
 
 def _ablation(task_key: str, model_key: str) -> dict[str, Any]:
-    """Shared cached entry so the overview and the multi-sensor tab hit the same cache slot."""
+    """Shared cached entry so overview and multi-sensor tab hit the same cache slot."""
     return _cached_classification(
         df_master,
         task_key,
@@ -751,20 +793,21 @@ def _ablation(task_key: str, model_key: str) -> dict[str, Any]:
     )
 
 
-# ================= 6. 首屏 Hero 与核心指标 =================
-_render_hero(
-    [
-        ("独立试次", f"{len(df_master):,}", "", "100 Hz · 4 位置 IMU"),
-        ("受试者", f"{df_master['subject_id'].nunique():,}", "人", f"{len(cohort_order)} 个临床队列"),
-        ("步态事件", f"{len(df_events):,}", "", "IC 着地 / TC 离地"),
-        ("节律异常步", f"{n_step_abn:,}", "", f"稳态直行突变 {n_steady_abn:,}"),
-        ("训练 / 测试受试者", f"{len(dyn['train_subjects'])} / {len(dyn['test_subjects'])}", "", f"{dyn['train_trials']:,} / {dyn['test_trials']:,} 试次"),
-    ]
-)
+# ================= 6. 填充精简首屏 Hero =================
+with hero_slot:
+    _render_hero(
+        [
+            ("独立试次", f"{len(df_master):,}", ""),
+            ("受试者", f"{df_master['subject_id'].nunique():,}", "人"),
+            ("步态事件", f"{len(df_events):,}", ""),
+            ("节律异常步", f"{n_step_abn:,}", ""),
+            ("训练 / 测试", f"{len(dyn['train_subjects'])} / {len(dyn['test_subjects'])}", "人"),
+        ]
+    )
 
-# ================= 7. 分段式导航 =================
-tab0, tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
-    ["项目总览", "信号回看", "节律异常", "步态参数", "特殊片段", "模型评估", "多传感器对比", "数据导出"]
+# ================= 7. 分段式全宽导航 =================
+tab0, tab_alg, tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+    ["项目总览", "算法对比", "信号回看", "节律异常", "步态参数", "特殊片段", "模型评估", "多传感器对比", "数据导出"]
 )
 
 
@@ -803,14 +846,14 @@ with tab0:
                         hovertemplate="%{y} · AUC %{x:.3f}<extra></extra>",
                     )
                 )
-                _style_fig(fig_g, height=320, show_legend=False)
+                _style_fig(fig_g, height=305, show_legend=False)
                 lo = max(0.4, float(ab0["ROC-AUC (均值)"].min()) - 0.12)
                 fig_g.update_xaxes(range=[lo, 1.0], showgrid=True, gridcolor="#EEF2F6", title_text="ROC-AUC")
                 fig_g.update_yaxes(autorange="reversed", showgrid=False, tickfont=dict(size=13, color="#1E293B"))
-                fig_g.update_layout(margin=dict(l=8, r=36, t=12, b=40), bargap=0.36)
+                fig_g.update_layout(margin=dict(l=8, r=36, t=10, b=38), bargap=0.36)
                 st.plotly_chart(fig_g, width="stretch", config=PLOT_CFG, key="t0_gain_chart")
             else:
-                _card_head("多传感器组合收益", "当前数据不足以运行组合对比。")
+                _card_head("多传感器组合收益")
 
     with ov_r:
         with _card("ov_si"):
@@ -820,7 +863,7 @@ with tab0:
                 top_c = str(si_mean.idxmax())
                 _card_head(
                     "左右步时不对称（Step SI）",
-                    f"异侧步时 L→R vs R→L · 健康对照均值 {hs_si0:.1f}%",
+                    f"异侧步时 L→R vs R→L · 健康均值 {hs_si0:.1f}%",
                     f"{float(si_mean.max()):.1f}%",
                     f"最高队列 · {COHORT_LABELS.get(top_c, top_c)}",
                 )
@@ -838,9 +881,9 @@ with tab0:
                         hovertemplate="%{customdata} · Step SI %{y:.2f}%<extra></extra>",
                     )
                 )
-                _style_fig(fig_si0, height=320, show_legend=False)
+                _style_fig(fig_si0, height=305, show_legend=False)
                 fig_si0.update_yaxes(title_text="Step SI (%)", range=[0, float(si_mean.max()) * 1.22])
-                fig_si0.update_layout(margin=dict(l=48, r=12, t=12, b=40), bargap=0.38)
+                fig_si0.update_layout(margin=dict(l=48, r=12, t=10, b=38), bargap=0.38)
                 st.plotly_chart(fig_si0, width="stretch", config=PLOT_CFG, key="t0_si_chart")
 
     _gap(0.6)
@@ -848,7 +891,7 @@ with tab0:
 
     with ov_l2:
         with _card("ov_profile"):
-            _card_head("临床队列步态画像", "格内数字为队列均值 · 颜色为相对健康对照的 Z 分数（红偏高 / 蓝偏低）")
+            _card_head("临床队列步态画像", "格内为队列均值 · 颜色为相对健康对照的 Z 分数")
             prof_specs = [
                 ("cadence_spm", "步频 (步/分)", "{:.0f}"),
                 ("step_time_cv_pct", "步时变异 CV (%)", "{:.1f}"),
@@ -884,30 +927,447 @@ with tab0:
                         hovertemplate="%{x} · %{y}<br>均值 %{text} · Z = %{z:.2f}<extra></extra>",
                     )
                 )
-                _style_fig(fig_hm, height=320, show_legend=False)
+                _style_fig(fig_hm, height=305, show_legend=False)
                 fig_hm.update_yaxes(autorange="reversed", showgrid=False, tickfont=dict(size=12.5, color="#1E293B"))
                 fig_hm.update_xaxes(side="top", tickfont=dict(size=13, color="#1E293B"), linecolor="rgba(0,0,0,0)")
-                fig_hm.update_layout(margin=dict(l=8, r=8, t=30, b=8))
+                fig_hm.update_layout(margin=dict(l=8, r=8, t=28, b=8))
                 st.plotly_chart(fig_hm, width="stretch", config=PLOT_CFG, key="t0_profile_chart")
 
     with ov_r2:
-        with _card("ov_flow"):
-            audit_n = reports.get("audit", {}).get("summary", {}).get("file_count", 9492)
-            _card_head("分析流程", "从原始信号到受试者级结论")
-            flow_items = [
-                ("01", "数据审计", f"<b>{audit_n:,}</b> 个文件 · 单位、丢包、计数器回绕、全零与尾部空值核查"),
-                ("02", "步态事件检测", f"<b>{len(df_events):,}</b> 个 IC / TC 事件 · 与参考时间戳逐一匹配评估"),
-                ("03", "节律异常提示", f"<b>{n_step_abn:,}</b> 个异常步 · 区分转身边界、起止步、丢包与稳态突变"),
-                ("04", "受试者级评估", "GroupKFold 受试者不重叠 · 单脚 → 双脚 → 双脚 + 腰背 组合对比"),
-            ]
+        with _card("ov_algo_summary"):
+            ev_bm = _cached_sample_event_benchmark(sample_trials, df_ref_events, tol_s=0.10, data_sig=data_sig)
+            _card_head("核心算法优化增益", "详见「算法对比」页")
+            gain_items = []
+            if ev_bm.get("available"):
+                s_ev = ev_bm["summary"]
+                gain_items.append(
+                    (
+                        "耦合 Viterbi 事件检测 · IC F1",
+                        "步频自适应 + 多通道 ZUPT/冲击 + 双足-腰背解码",
+                        f"{s_ev['ic_f1_base']:.3f} → {s_ev['ic_f1_opt']:.3f}",
+                        f"+{s_ev['ic_f1_opt'] - s_ev['ic_f1_base']:.3f} F1",
+                    )
+                )
+                gain_items.append(
+                    (
+                        "着地 / 离地时间戳误差 · MAE",
+                        "消除单轴寻峰 ±40 ms 偏置与患侧退化",
+                        f"{s_ev['ic_mae_base']:.1f} → {s_ev['ic_mae_opt']:.1f} ms",
+                        f"误差降低 {(1 - s_ev['ic_mae_opt'] / max(s_ev['ic_mae_base'], 1e-6)) * 100:.0f}%",
+                    )
+                )
+            if not df_steps.empty and "pdrkf_is_anomaly" in df_steps.columns and "step_si_pct" in df_master.columns:
+                sc_ov = df_steps[df_steps["bout"] != "转身段"].merge(df_master[["trial_id", "cohort", "step_si_pct"]], on="trial_id", how="left")
+                hi_cva = sc_ov[(sc_ov["cohort"] == "CVA") & (sc_ov["step_si_pct"] > 20)]
+                hs_ov = sc_ov[sc_ov["cohort"] == "HS"]
+                if not hi_cva.empty and not hs_ov.empty:
+                    old_cva = float(hi_cva["is_step_anomaly"].mean() * 100)
+                    new_cva = float(hi_cva["pdrkf_is_anomaly"].mean() * 100)
+                    old_hs = float(hs_ov["is_step_anomaly"].mean() * 100)
+                    new_hs = float(hs_ov["pdrkf_is_anomaly"].mean() * 100)
+                    gain_items.append(
+                        (
+                            "PD-RKF 破解脑卒中方差掩蔽",
+                            "重度偏瘫 (SI>20%) 真实异常步检出率",
+                            f"{old_cva:.1f}% → {new_cva:.1f}%",
+                            f"提升 {new_cva / max(old_cva, 0.1):.1f}×",
+                        )
+                    )
+                    gain_items.append(
+                        (
+                            "健康对照稳态噪点抑制",
+                            "相位解耦 + 丢包异方差降权",
+                            f"{old_hs:.1f}% → {new_hs:.1f}%",
+                            f"误报下降 {(1 - new_hs / max(old_hs, 0.1)) * 100:.0f}%",
+                        )
+                    )
             st.markdown(
                 "".join(
-                    f'<div class="flow-row"><div class="flow-idx">{i}</div>'
-                    f'<div><div class="flow-name">{n}</div><div class="flow-desc">{d}</div></div></div>'
-                    for i, n, d in flow_items
+                    f'<div class="gain-row"><div><div class="gain-name">{nm}</div><div class="gain-desc">{ds}</div></div>'
+                    f'<div><div class="gain-num">{val}</div><div class="gain-sub">{sub}</div></div></div>'
+                    for nm, ds, val, sub in gain_items
                 ),
                 unsafe_allow_html=True,
             )
+
+
+# ==============================================================================
+# TAB 1 (NEW): 算法对比与可视化（方向一 + 方向二）
+# ==============================================================================
+with tab_alg:
+    # ---------- 方向一：步态事件检测对比 ----------
+    with _card("alg_d1"):
+        ev_bm = _cached_sample_event_benchmark(sample_trials, df_ref_events, tol_s=0.10, data_sig=data_sig)
+        if ev_bm.get("available"):
+            s_ev = ev_bm["summary"]
+            _card_head(
+                "方向一：步态事件检测对比（基线单轴寻峰 vs 双足-腰背耦合 Viterbi）",
+                "融合步频自适应、角加速度、FreeAcc 冲击、ZUPT 零速边沿与双足反相/腰背耦合解码（±100 ms）",
+                f"{s_ev['ic_f1_opt']:.3f}",
+                f"平均 IC F1 · 基线 {s_ev['ic_f1_base']:.3f}",
+            )
+            a1, a2, a3, a4 = st.columns(4)
+            a1.metric("平均 IC F1", f"{s_ev['ic_f1_opt']:.3f}", delta=f"基线 {s_ev['ic_f1_base']:.3f} (+{s_ev['ic_f1_opt'] - s_ev['ic_f1_base']:.3f})", delta_color="off")
+            a2.metric("平均 TC F1", f"{s_ev['tc_f1_opt']:.3f}", delta=f"基线 {s_ev['tc_f1_base']:.3f} (+{s_ev['tc_f1_opt'] - s_ev['tc_f1_base']:.3f})", delta_color="off")
+            a3.metric("平均 IC MAE", f"{s_ev['ic_mae_opt']:.1f} ms", delta=f"基线 {s_ev['ic_mae_base']:.1f} ms (−{(1 - s_ev['ic_mae_opt']/max(s_ev['ic_mae_base'],1e-6))*100:.0f}%)", delta_color="off")
+            a4.metric("平均 TC MAE", f"{s_ev['tc_mae_opt']:.1f} ms", delta=f"基线 {s_ev['tc_mae_base']:.1f} ms (−{(1 - s_ev['tc_mae_opt']/max(s_ev['tc_mae_base'],1e-6))*100:.0f}%)", delta_color="off")
+
+            _gap(0.35)
+            d1_l, d1_r = st.columns([1.05, 1.2], gap="medium")
+            with d1_l:
+                det_df = ev_bm["detail_df"].copy()
+                ic_only = det_df[det_df["事件"] == "IC 着地"].copy()
+                ic_only["对象"] = ic_only["试次"] + " " + ic_only["足别"].str.slice(-2)
+                ic_melt = ic_only.melt(id_vars="对象", value_vars=["基线 F1", "优化 F1"], var_name="算法", value_name="F1")
+                ic_melt["算法"] = ic_melt["算法"].replace({"基线 F1": "基线单轴寻峰", "优化 F1": "耦合 Viterbi"})
+                fig_d1_bar = px.bar(
+                    ic_melt,
+                    x="对象",
+                    y="F1",
+                    color="算法",
+                    barmode="group",
+                    color_discrete_sequence=["#CBD5E1", "#0F52BA"],
+                    range_y=[0.2, 1.13],
+                )
+                fig_d1_bar.for_each_trace(
+                    lambda tr: tr.update(
+                        text=[f"{v:.2f}" for v in tr.y],
+                        textposition="outside",
+                        textfont=dict(size=10.5, color="#0F52BA"),
+                        cliponaxis=False,
+                    )
+                    if tr.name == "耦合 Viterbi"
+                    else tr.update(text=None)
+                )
+                _style_fig(fig_d1_bar, height=360, title="6 试次 × 双足 IC 着地 F1 对比")
+                fig_d1_bar.update_xaxes(title_text="", tickangle=-28, tickfont=dict(size=11))
+                st.plotly_chart(fig_d1_bar, width="stretch", config=PLOT_CFG, key="alg_d1_bar")
+
+            with d1_r:
+                pref_tids = [t for t in ("CVA_1_1", "RIL_12_1", "KOA_17_4", "PD_23_3", "HS_1_1", "HS_28_2") if t in sample_trials and "processed" in sample_trials[t]]
+                wc1, wc2 = st.columns([1.7, 1.0], vertical_alignment="bottom")
+                with wc1:
+                    sel_d1_tid = st.selectbox("波形对照试次", pref_tids, index=0, format_func=lambda x: SAMPLE_LABELS.get(x, x), key="alg_d1_tid")
+                with wc2:
+                    default_foot = "RF" if sel_d1_tid in ("CVA_1_1", "KOA_17_4") else "LF"
+                    sel_d1_foot = st.segmented_control("足别", ["LF", "RF"], default=default_foot, required=True, key=f"alg_d1_ft_{sel_d1_tid}") or default_foot
+
+                df_d1 = _cached_read_signal(str(sample_trials[sel_d1_tid]["processed"]))
+                insp_d1 = inspect_imu_signal(df_d1, default_fs=100.0, filename=sample_trials[sel_d1_tid]["processed"].name)
+                t_d1 = insp_d1["t_sec"]
+                pl_d1 = build_packet_loss_mask(insp_d1, len(df_d1))
+                coup_d1 = detect_coupled_gait_events(df_d1, t_d1, fs=insp_d1["fs"], pl_mask=pl_d1, sensor_groups=insp_d1["sensor_groups"], force_positive_swing=True)
+                gy_col = coup_d1[sel_d1_foot]["channel"]
+                gy_d1 = pd.to_numeric(df_d1[gy_col], errors="coerce").to_numpy(dtype=float)
+                base_d1 = detect_foot_events_gyro(t_d1, gy_d1, fs=insp_d1["fs"], force_positive_swing=True)
+
+                side_str = "left" if sel_d1_foot == "LF" else "right"
+                ev_r1 = df_ref_events[(df_ref_events["trial_id"] == sel_d1_tid) & (df_ref_events["foot"] == side_str)]
+                ref_ic = ev_r1[ev_r1["event_type"] == "initial_contact"]["timestamp_s"].to_numpy(dtype=float)
+
+                # Zoom to clean 8-second walking window around first 6 strides
+                t_start = max(0.0, float(ref_ic[0]) - 0.6) if ref_ic.size else 2.0
+                t_end = min(float(t_d1[-1]), t_start + 8.5)
+                wm = (t_d1 >= t_start) & (t_d1 <= t_end)
+                fig_d1_w = go.Figure()
+                fig_d1_w.add_trace(
+                    go.Scatter(x=t_d1[wm], y=gy_d1[wm], mode="lines", name=f"{sel_d1_foot} 矢状面角速度", line=dict(color="#64748B", width=1.6))
+                )
+                for r_t in ref_ic[(ref_ic >= t_start) & (ref_ic <= t_end)]:
+                    fig_d1_w.add_vline(x=float(r_t), line_color="#94A3B8", line_dash="dash", line_width=1.1, opacity=0.75)
+
+                b_in = base_d1["ic_s"][(base_d1["ic_s"] >= t_start) & (base_d1["ic_s"] <= t_end)]
+                c_in = coup_d1[sel_d1_foot]["ic_s"][(coup_d1[sel_d1_foot]["ic_s"] >= t_start) & (coup_d1[sel_d1_foot]["ic_s"] <= t_end)]
+                if b_in.size:
+                    fig_d1_w.add_trace(
+                        go.Scatter(x=b_in, y=np.interp(b_in, t_d1, gy_d1), mode="markers", name="基线 IC", marker=dict(symbol="x", size=10, color="#EA580C", line=dict(width=2)))
+                    )
+                if c_in.size:
+                    fig_d1_w.add_trace(
+                        go.Scatter(x=c_in, y=np.interp(c_in, t_d1, gy_d1), mode="markers", name="耦合 Viterbi IC", marker=dict(symbol="circle", size=9.5, color="#0D9488", line=dict(width=1.4, color="#FFFFFF")))
+                    )
+                rb_1 = evaluate_event_timestamps(base_d1["ic_s"], ref_ic, tol_s=0.10)
+                rc_1 = evaluate_event_timestamps(coup_d1[sel_d1_foot]["ic_s"], ref_ic, tol_s=0.10)
+                _style_fig(fig_d1_w, height=320, title=f"{sel_d1_tid} {sel_d1_foot} · 灰虚线=参考 IC（F1: {rb_1['f1']:.2f} → {rc_1['f1']:.2f}）")
+                fig_d1_w.update_xaxes(title_text="时间 (s)")
+                fig_d1_w.update_yaxes(title_text="rad/s")
+                fig_d1_w.update_layout(
+                    legend=dict(orientation="h", yanchor="top", y=-0.32, xanchor="center", x=0.5),
+                    margin=dict(l=48, r=16, t=44, b=88),
+                )
+                st.plotly_chart(fig_d1_w, width="stretch", config=PLOT_CFG, key="alg_d1_wave")
+
+            _gap(0.35)
+            st_l, st_r = st.columns([1.0, 1.15], gap="medium")
+            with st_l:
+                stress_mode = st.segmented_control(
+                    "鲁棒性压力测试（HS_1_1 右足注入扰动）",
+                    ["患侧幅值衰减", "突发丢包注入"],
+                    default="患侧幅值衰减",
+                    required=True,
+                    key="alg_stress_mode",
+                ) or "患侧幅值衰减"
+                if "HS_1_1" in sample_trials and "processed" in sample_trials["HS_1_1"]:
+                    m_key = "attenuation" if stress_mode == "患侧幅值衰减" else "packet_loss"
+                    st_df = _cached_stress_test(str(sample_trials["HS_1_1"]["processed"]), "HS_1_1", df_ref_events, m_key, "RF")
+                    if not st_df.empty:
+                        fig_st_d1 = go.Figure()
+                        fig_st_d1.add_trace(go.Scatter(x=st_df["扰动强度 (%)"], y=st_df["耦合 Viterbi IC F1"], mode="lines+markers", name="耦合 IC", line=dict(color="#0F52BA", width=2.5), marker=dict(size=7)))
+                        fig_st_d1.add_trace(go.Scatter(x=st_df["扰动强度 (%)"], y=st_df["耦合 Viterbi TC F1"], mode="lines+markers", name="耦合 TC", line=dict(color="#0D9488", width=2.2, dash="dot"), marker=dict(size=6)))
+                        fig_st_d1.add_trace(go.Scatter(x=st_df["扰动强度 (%)"], y=st_df["基线 IC F1"], mode="lines+markers", name="基线 IC", line=dict(color="#94A3B8", width=2.0), marker=dict(size=6, symbol="x")))
+                        fig_st_d1.add_trace(go.Scatter(x=st_df["扰动强度 (%)"], y=st_df["基线 TC F1"], mode="lines+markers", name="基线 TC", line=dict(color="#EA580C", width=1.8, dash="dash"), marker=dict(size=6, symbol="x")))
+                        _style_fig(fig_st_d1, height=300)
+                        fig_st_d1.update_xaxes(title_text="右足幅值衰减比例 (%)" if m_key == "attenuation" else "右足突发丢包率 (%)")
+                        fig_st_d1.update_yaxes(title_text="F1-Score", range=[0.4, 1.06])
+                        fig_st_d1.update_layout(
+                            legend=dict(orientation="h", yanchor="top", y=-0.26, xanchor="center", x=0.5),
+                            margin=dict(l=48, r=16, t=18, b=76),
+                        )
+                        st.plotly_chart(fig_st_d1, width="stretch", config=PLOT_CFG, key="alg_d1_stress")
+
+            with st_r:
+                _sub("6 试次全量事件检测摘要（按试次均值，±100 ms）")
+                trial_sum = (
+                    ev_bm["detail_df"]
+                    .groupby("试次", sort=False)
+                    .agg(
+                        基线F1=("基线 F1", "mean"),
+                        优化F1=("优化 F1", "mean"),
+                        基线MAE=("基线 MAE (ms)", "mean"),
+                        优化MAE=("优化 MAE (ms)", "mean"),
+                    )
+                    .round({"基线F1": 3, "优化F1": 3, "基线MAE": 1, "优化MAE": 1})
+                    .reset_index()
+                    .rename(columns={"基线F1": "基线 F1", "优化F1": "优化 F1", "基线MAE": "基线 MAE (ms)", "优化MAE": "优化 MAE (ms)"})
+                )
+                st.dataframe(
+                    trial_sum,
+                    width="stretch",
+                    hide_index=True,
+                    column_config={
+                        "基线 F1": _prog("%.3f"),
+                        "优化 F1": _prog("%.3f"),
+                        "基线 MAE (ms)": st.column_config.NumberColumn(format="%.1f"),
+                        "优化 MAE (ms)": st.column_config.NumberColumn(format="%.1f"),
+                    },
+                )
+                with st.expander("展开 24 组逐足 × 逐事件完整明细表", expanded=False):
+                    st.dataframe(
+                        ev_bm["detail_df"],
+                        width="stretch",
+                        hide_index=True,
+                        column_config={
+                            "基线 F1": _prog("%.3f"),
+                            "优化 F1": _prog("%.3f"),
+                            "ΔF1": st.column_config.NumberColumn(format="%+.3f"),
+                            "基线 MAE (ms)": st.column_config.NumberColumn(format="%.1f"),
+                            "优化 MAE (ms)": st.column_config.NumberColumn(format="%.1f"),
+                            "ΔMAE (ms)": st.column_config.NumberColumn(format="%+.1f"),
+                        },
+                    )
+        else:
+            _card_head("方向一：步态事件检测对比", "当前模式未包含内置参考事件与原始样例。")
+
+    _gap(0.65)
+
+    # ---------- 方向二：节律异常检测对比 ----------
+    with _card("alg_d2"):
+        if not df_steps.empty and "pdrkf_is_anomaly" in df_steps.columns:
+            sc_d2 = df_steps[df_steps["bout"] != "转身段"].merge(
+                df_master[["trial_id", "cohort", "step_si_pct"]], on="trial_id", how="left"
+            )
+            hi_cva = sc_d2[(sc_d2["cohort"] == "CVA") & (sc_d2["step_si_pct"] > 20)]
+            hs_d2 = sc_d2[sc_d2["cohort"] == "HS"]
+            syn_df = _cached_pdrkf_synthetic(mad_slider)
+
+            old_cva_r = float(hi_cva["is_step_anomaly"].mean() * 100) if not hi_cva.empty else np.nan
+            new_cva_r = float(hi_cva["pdrkf_is_anomaly"].mean() * 100) if not hi_cva.empty else np.nan
+            old_hs_r = float(hs_d2["is_step_anomaly"].mean() * 100) if not hs_d2.empty else np.nan
+            new_hs_r = float(hs_d2["pdrkf_is_anomaly"].mean() * 100) if not hs_d2.empty else np.nan
+
+            _card_head(
+                "方向二：节律异常检测对比（基线单峰 MAD vs 相位解耦鲁棒卡尔曼 PD-RKF + CUSUM）",
+                "联合估计动态基线 μ_k 与左右偏置 δ_k，引入丢包异方差降权与双边 CUSUM 片段检测（N = 47,864 步）",
+                f"{new_cva_r:.1f}% vs {old_cva_r:.1f}%" if pd.notna(new_cva_r) else None,
+                "重度脑卒中 (SI>20%) 检出率",
+            )
+
+            k_d1, k_d2, k_d3, k_d4 = st.columns(4)
+            k_d1.metric("重度脑卒中检出率", f"{new_cva_r:.2f}%" if pd.notna(new_cva_r) else "-", delta=f"基线 MAD {old_cva_r:.2f}%（破解掩蔽）" if pd.notna(old_cva_r) else None, delta_color="off")
+            k_d2.metric("健康对照异常率", f"{new_hs_r:.2f}%" if pd.notna(new_hs_r) else "-", delta=f"基线 MAD {old_hs_r:.2f}%（降低噪点）" if pd.notna(old_hs_r) else None, delta_color="off")
+            if not syn_df.empty:
+                k_d3.metric("偏瘫双峰+冻结 F1", str(syn_df.iloc[0]["PD-RKF + CUSUM"]), delta=f"基线 MAD {syn_df.iloc[0]['基线单峰 MAD']}", delta_color="off")
+                k_d4.metric("丢包抗干扰 F1", str(syn_df.iloc[3]["PD-RKF + CUSUM"]), delta=f"基线 MAD {syn_df.iloc[3]['基线单峰 MAD']}", delta_color="off")
+
+            _gap(0.35)
+            c2_l, c2_r = st.columns([1.2, 1.0], gap="medium")
+            with c2_l:
+                coh_rows = []
+                for coh in cohort_order:
+                    sub = sc_d2[sc_d2["cohort"] == coh]
+                    coh_rows.append({"队列": coh, "基线单峰 MAD": sub["is_step_anomaly"].mean() * 100, "PD-RKF + CUSUM": sub["pdrkf_is_anomaly"].mean() * 100})
+                if not hi_cva.empty:
+                    coh_rows.append({"队列": "CVA(SI>20%)", "基线单峰 MAD": old_cva_r, "PD-RKF + CUSUM": new_cva_r})
+                coh_cmp = pd.DataFrame(coh_rows).melt(id_vars="队列", var_name="算法", value_name="异常步占比 (%)")
+                fig_d2_coh = px.bar(
+                    coh_cmp,
+                    x="队列",
+                    y="异常步占比 (%)",
+                    color="算法",
+                    barmode="group",
+                    text_auto=".1f",
+                    color_discrete_sequence=["#CBD5E1", "#0F52BA"],
+                )
+                fig_d2_coh.update_traces(textposition="outside", textfont=dict(size=10.5, color="#334155"), cliponaxis=False)
+                _style_fig(fig_d2_coh, height=340, title="全库各队列异常步占比（重度 CVA 破解双峰掩蔽）")
+                fig_d2_coh.update_xaxes(title_text="")
+                fig_d2_coh.update_yaxes(range=[0, float(coh_cmp["异常步占比 (%)"].max()) * 1.25])
+                st.plotly_chart(fig_d2_coh, width="stretch", config=PLOT_CFG, key="alg_d2_coh")
+
+            with c2_r:
+                _sub("4 场景可控仿真真值基准测试（120 次/场景）")
+                if not syn_df.empty:
+                    syn_disp = syn_df[["测试场景", "评价指标", "基线单峰 MAD", "PD-RKF + CUSUM"]].rename(
+                        columns={"基线单峰 MAD": "基线 MAD", "PD-RKF + CUSUM": "优化 PD-RKF"}
+                    )
+                    st.dataframe(syn_disp, width="stretch", hide_index=True)
+                    f1_syn = syn_df[syn_df["评价指标"].str.contains("F1")].copy()
+                    f1_m = f1_syn.melt(id_vars="测试场景", value_vars=["基线数值", "优化数值"], var_name="算法", value_name="F1")
+                    f1_m["算法"] = f1_m["算法"].replace({"基线数值": "基线 MAD", "优化数值": "优化 PD-RKF"})
+                    short_sc = {
+                        "偏瘫双峰 (SI=30%) + 单步冻结": "偏瘫双峰 + 冻结",
+                        "连续 5 步亚阈值失稳片段 (+14%)": "持续失稳片段",
+                        "伴随丢包时间戳抖动 + 真实突变": "丢包抗干扰",
+                    }
+                    f1_m["简称"] = f1_m["测试场景"].map(lambda x: short_sc.get(x, x))
+                    fig_syn = px.bar(
+                        f1_m,
+                        x="简称",
+                        y="F1",
+                        color="算法",
+                        barmode="group",
+                        text_auto=".2f",
+                        color_discrete_sequence=["#CBD5E1", "#0D9488"],
+                        range_y=[0, 1.15],
+                    )
+                    fig_syn.update_traces(textposition="outside", textfont=dict(size=10.5, color="#334155"), cliponaxis=False)
+                    _style_fig(fig_syn, height=205)
+                    fig_syn.update_xaxes(title_text="")
+                    st.plotly_chart(fig_syn, width="stretch", config=PLOT_CFG, key="alg_d2_syn")
+
+            _gap(0.35)
+            demo_opts = [t for t in ("CVA_1_1", "PD_23_3", "KOA_17_4", "HS_1_1") if t in set(df_steps["trial_id"])]
+            sel_d2_tid = st.segmented_control(
+                "单试次解耦诊断与 Poincaré 相空间",
+                demo_opts,
+                default=demo_opts[0] if demo_opts else None,
+                required=True,
+                format_func=lambda x: SAMPLE_LABELS.get(x, x),
+                key="alg_d2_tid",
+            ) or (demo_opts[0] if demo_opts else str(df_steps["trial_id"].iloc[0]))
+
+            ts_d2 = df_steps[df_steps["trial_id"] == sel_d2_tid].sort_values("start_s")
+            ts_str = ts_d2[ts_d2["bout"] != "转身段"]
+            t_info_d2 = df_master[df_master["trial_id"] == sel_d2_tid].iloc[0]
+
+            d2_bl, d2_br = st.columns([1.4, 1.0], gap="medium")
+            with d2_bl:
+                fig_trk = make_subplots(
+                    rows=2,
+                    cols=1,
+                    shared_xaxes=True,
+                    row_heights=[0.64, 0.36],
+                    vertical_spacing=0.09,
+                    subplot_titles=(f"{sel_d2_tid} · 相位解耦动态基线与异常对比", "逐周期动态 Step SI 演化轨迹 (%)"),
+                )
+                fig_trk.add_trace(
+                    go.Scatter(x=ts_d2["mid_s"], y=ts_d2["step_time_s"], mode="lines+markers", name="实测步时", line=dict(color="#94A3B8", width=1.4), marker=dict(size=5.5, color="#64748B")),
+                    row=1, col=1,
+                )
+                fig_trk.add_trace(
+                    go.Scatter(x=ts_str["mid_s"], y=ts_str["pdrkf_pred_s"], mode="lines", name="PD-RKF 相位预测", line=dict(color="#0F52BA", width=2.0)),
+                    row=1, col=1,
+                )
+                # Baseline MAD alerts vs PD-RKF alerts
+                old_pts = ts_str[ts_str["is_step_anomaly"]]
+                new_pts = ts_str[ts_str["pdrkf_point_abn"]]
+                new_seg = ts_str[ts_str["pdrkf_seg_abn"] & ~ts_str["pdrkf_point_abn"]]
+                if not old_pts.empty:
+                    fig_trk.add_trace(
+                        go.Scatter(x=old_pts["mid_s"], y=old_pts["step_time_s"], mode="markers", name="基线 MAD 报警", marker=dict(symbol="x", size=10, color="#EA580C", line=dict(width=2))),
+                        row=1, col=1,
+                    )
+                if not new_pts.empty:
+                    fig_trk.add_trace(
+                        go.Scatter(x=new_pts["mid_s"], y=new_pts["step_time_s"], mode="markers", name="PD-RKF 单步突变", marker=dict(symbol="diamond", size=10, color="#E11D48", line=dict(width=1.2, color="#FFFFFF"))),
+                        row=1, col=1,
+                    )
+                if not new_seg.empty:
+                    fig_trk.add_trace(
+                        go.Scatter(x=new_seg["mid_s"], y=new_seg["step_time_s"], mode="markers", name="CUSUM 持续失稳", marker=dict(symbol="square", size=9, color="#7C3AED", line=dict(width=1.2, color="#FFFFFF"))),
+                        row=1, col=1,
+                    )
+                fig_trk.add_trace(
+                    go.Scatter(
+                        x=ts_str["mid_s"],
+                        y=ts_str["pdrkf_dyn_si_pct"],
+                        mode="lines+markers",
+                        name="动态 Step SI",
+                        line=dict(color="#0D9488", width=2.1),
+                        marker=dict(size=4.5, color="#0D9488"),
+                        fill="tozeroy",
+                        fillcolor="rgba(13, 148, 136, 0.08)",
+                        showlegend=False,
+                    ),
+                    row=2, col=1,
+                )
+                _style_fig(fig_trk, height=420)
+                fig_trk.update_layout(
+                    legend=dict(orientation="h", yanchor="bottom", y=1.08, xanchor="left", x=0.0),
+                    margin=dict(l=48, r=16, t=68, b=42),
+                )
+                fig_trk.update_yaxes(title_text="步时 (s)", row=1, col=1)
+                fig_trk.update_yaxes(title_text="动态 SI (%)", row=2, col=1)
+                fig_trk.update_xaxes(title_text="时间 (s)", row=2, col=1)
+                for ann in fig_trk.layout.annotations:
+                    ann.font = dict(size=12.5, color="#1E293B")
+                st.plotly_chart(fig_trk, width="stretch", config=PLOT_CFG, key="alg_d2_track")
+
+            with d2_br:
+                rv = ts_str["pdrkf_resid_s"].dropna().to_numpy(dtype=float) * 1000.0
+                ab_f = ts_str.loc[ts_str["pdrkf_resid_s"].notna(), "pdrkf_is_anomaly"].to_numpy(dtype=bool)
+                fig_pc = go.Figure()
+                if rv.size >= 4:
+                    rx, ry = rv[:-1], rv[1:]
+                    ab_pair = ab_f[:-1] | ab_f[1:]
+                    sd1 = float(t_info_d2.get("poincare_sd1_ms", np.nan))
+                    sd2 = float(t_info_d2.get("poincare_sd2_ms", np.nan))
+                    # 95% confidence ellipse rotated 45 deg
+                    if np.isfinite(sd1) and np.isfinite(sd2) and sd1 > 0 and sd2 > 0:
+                        th = np.linspace(0, 2 * np.pi, 100)
+                        u_e = 1.96 * sd2 * np.cos(th)
+                        v_e = 1.96 * sd1 * np.sin(th)
+                        ex = (u_e - v_e) / np.sqrt(2.0)
+                        ey = (u_e + v_e) / np.sqrt(2.0)
+                        fig_pc.add_trace(
+                            go.Scatter(x=ex, y=ey, mode="lines", name="95% 稳态吸引子", line=dict(color="#94A3B8", dash="dash", width=1.4), fill="toself", fillcolor="rgba(15, 82, 186, 0.05)")
+                        )
+                    fig_pc.add_trace(
+                        go.Scatter(x=rx[~ab_pair], y=ry[~ab_pair], mode="markers", name="稳态步", marker=dict(size=7.5, color="#0F52BA", opacity=0.78))
+                    )
+                    if ab_pair.any():
+                        fig_pc.add_trace(
+                            go.Scatter(x=rx[ab_pair], y=ry[ab_pair], mode="markers", name="异常离群步", marker=dict(size=10, symbol="diamond", color="#E11D48", line=dict(width=1.2, color="#FFFFFF")))
+                        )
+                    pc_title = f"Poincaré 解耦残差相图（SD1={sd1:.1f} · SD2={sd2:.1f} ms）" if np.isfinite(sd1) else "Poincaré 解耦残差相图"
+                else:
+                    pc_title = "Poincaré 解耦残差相图"
+                _style_fig(fig_pc, height=400, title=pc_title)
+                fig_pc.update_xaxes(title_text="当前步残差 eₖ (ms)", zeroline=True, zerolinecolor="#CBD5E1")
+                fig_pc.update_yaxes(title_text="下一步残差 eₖ₊₁ (ms)", zeroline=True, zerolinecolor="#CBD5E1")
+                st.plotly_chart(fig_pc, width="stretch", config=PLOT_CFG, key="alg_d2_poincare")
+        else:
+            _card_head("方向二：节律异常检测对比", "当前数据缺少逐周期步态序列。")
 
 
 # ==============================================================================
@@ -915,11 +1375,20 @@ with tab0:
 # ==============================================================================
 with tab1:
     with _card("t1_wave"):
-        _card_head("多通道 IMU 波形回看", "阴影：转身 / 静止 / 丢包片段 · 竖线：IC 着地（实线）与 TC 离地（虚线）")
+        _card_head("多通道 IMU 波形回看")
 
         live_df = pd.DataFrame()
         live_name = ""
         live_tid = None
+
+        t1_alg = st.segmented_control(
+            "事件检测算法",
+            ["耦合 Viterbi (优化)", "单轴寻峰 (基线)"],
+            default="耦合 Viterbi (优化)",
+            required=True,
+            key="t1_alg_mode",
+        ) or "耦合 Viterbi (优化)"
+        det_mode_t1 = "coupled" if "Viterbi" in t1_alg else "baseline"
 
         if file_raw_upload is not None:
             live_df = read_tabular_flexible(file_raw_upload)
@@ -929,14 +1398,6 @@ with tab1:
                     live_tid = live_name.removesuffix(suf)
                     break
         elif sample_trials:
-            sample_labels = {
-                "HS_1_1": "HS_1_1 · 健康对照",
-                "HS_28_2": "HS_28_2 · 计数器回绕",
-                "KOA_17_4": "KOA_17_4 · 重度丢包",
-                "PD_23_3": "PD_23_3 · 帕金森病",
-                "CVA_1_1": "CVA_1_1 · 脑卒中",
-                "RIL_12_1": "RIL_12_1 · 头部全零",
-            }
             pref_order = ["HS_1_1", "PD_23_3", "CVA_1_1", "KOA_17_4", "HS_28_2", "RIL_12_1"]
             tids = [t for t in pref_order if t in sample_trials] + sorted(t for t in sample_trials if t not in pref_order)
             sel_s = st.segmented_control(
@@ -944,7 +1405,7 @@ with tab1:
                 tids,
                 default=tids[0],
                 required=True,
-                format_func=lambda x: sample_labels.get(x, x),
+                format_func=lambda x: SAMPLE_LABELS.get(x, x),
                 key="t1_trial",
             ) or tids[0]
             sfiles = sample_trials[sel_s]
@@ -963,7 +1424,7 @@ with tab1:
             live_tid = sel_s
 
         if not live_df.empty:
-            _render_interactive_waveform(live_df, live_name, live_tid, df_ref_events, df_events, key_prefix="t1")
+            _render_interactive_waveform(live_df, live_name, live_tid, df_ref_events, df_events, key_prefix="t1", detector_mode=det_mode_t1)
 
     audit_sum = reports.get("audit", {}).get("summary", {})
     empty_proc = reports.get("empty", {}).get("processed_summary", {})
@@ -973,7 +1434,7 @@ with tab1:
     if audit_sum:
         _gap(0.6)
         with _card("t1_audit"):
-            _card_head("全数据集审计概览", "全部原始与标准化文件的单位、采样率、偏置与缺失核查结果")
+            _card_head("全数据集审计概览")
             a1, a2, a3, a4, a5 = st.columns(5)
             a1.metric("文件总数", f"{audit_sum.get('file_count', 9492):,}")
             a2.metric("采样率", "100 Hz")
@@ -1016,24 +1477,35 @@ def _apply_quick_pick() -> None:
 with tab2:
     if df_steps.empty:
         sel_subject = str(df_master["subject_id"].iloc[0])
+        t2_engine = "PD-RKF + CUSUM (优化)"
     else:
         with _card("t2_rhythm"):
-            _card_head("单次试次逐周期节律分析", "基于试次内中位数与 MAD 的稳健阈值，自动标注并归因异常步")
+            _card_head("单次试次逐周期节律分析")
 
             all_tids = set(df_master["trial_id"])
-            quick_opts = [t for t in ("HS_1_1", "PD_23_3", "KOA_17_4", "CVA_1_1") if t in all_tids]
-            quick_labels = {"HS_1_1": "HS_1_1 · 健康对照", "PD_23_3": "PD_23_3 · 帕金森病", "KOA_17_4": "KOA_17_4 · 重度丢包", "CVA_1_1": "CVA_1_1 · 脑卒中"}
-            if quick_opts:
-                st.segmented_control(
-                    "典型试次快速定位",
-                    quick_opts,
-                    format_func=lambda x: quick_labels.get(x, x),
-                    key="t2_quick",
-                    on_change=_apply_quick_pick,
-                )
+            quick_opts = [t for t in ("CVA_1_1", "PD_23_3", "KOA_17_4", "HS_1_1") if t in all_tids]
+            qc1, qc2 = st.columns([2.2, 1.2], vertical_alignment="bottom")
+            with qc1:
+                if quick_opts:
+                    st.segmented_control(
+                        "典型试次快速定位",
+                        quick_opts,
+                        format_func=lambda x: SAMPLE_LABELS.get(x, x),
+                        key="t2_quick",
+                        on_change=_apply_quick_pick,
+                    )
+            with qc2:
+                t2_engine = st.segmented_control(
+                    "异常检测引擎",
+                    ["PD-RKF + CUSUM (优化)", "单峰 MAD (基线)"],
+                    default="PD-RKF + CUSUM (优化)",
+                    required=True,
+                    key="t2_engine",
+                ) or "PD-RKF + CUSUM (优化)"
+            use_pdrkf = ("PD-RKF" in t2_engine) and ("pdrkf_is_anomaly" in df_steps.columns)
 
             cohorts_avail = sorted(df_master["cohort"].dropna().astype(str).unique().tolist())
-            default_tid = st.session_state.get("selected_trial_id", "PD_23_3" if "PD_23_3" in all_tids else str(df_master["trial_id"].iloc[0]))
+            default_tid = st.session_state.get("selected_trial_id", "CVA_1_1" if "CVA_1_1" in all_tids else str(df_master["trial_id"].iloc[0]))
             if default_tid not in all_tids:
                 default_tid = str(df_master["trial_id"].iloc[0])
             default_row = df_master[df_master["trial_id"] == default_tid].iloc[0]
@@ -1074,78 +1546,124 @@ with tab2:
             tm2.metric("平均步频", f"{t_info.get('cadence_spm', np.nan):.1f} 步/分" if pd.notna(t_info.get("cadence_spm")) else "-")
             tm3.metric("步时变异 CV", f"{t_info.get('step_time_cv_pct', np.nan):.1f}%" if pd.notna(t_info.get("step_time_cv_pct")) else "-")
             tm4.metric("步时对称 Step SI", f"{t_info.get('step_si_pct', np.nan):.1f}%" if pd.notna(t_info.get("step_si_pct")) else "-")
-            tm5.metric("转身用时", f"{t_info.get('uturn_duration_s', np.nan):.2f} s" if pd.notna(t_info.get("uturn_duration_s")) else "-")
+            if use_pdrkf and pd.notna(t_info.get("poincare_sd1_ms")):
+                tm5.metric("Poincaré SD1", f"{t_info.get('poincare_sd1_ms'):.1f} ms")
+            else:
+                tm5.metric("转身用时", f"{t_info.get('uturn_duration_s', np.nan):.2f} s" if pd.notna(t_info.get("uturn_duration_s")) else "-")
 
             if not t_steps.empty:
+                sub2_title = "逐周期动态 Step SI (%)" if use_pdrkf else "瞬时步频 (步/分)"
+                top_title = f"{sel_trial} · {'PD-RKF 相位解耦与 CUSUM 片段' if use_pdrkf else '单峰 MAD 逐周期步时'}（阈值 = {mad_slider:.1f}×）"
                 fig_step = make_subplots(
                     rows=2,
                     cols=1,
                     shared_xaxes=True,
                     row_heights=[0.64, 0.36],
                     vertical_spacing=0.08,
-                    subplot_titles=(f"{sel_trial} · 逐周期步时（MAD = {mad_slider:.1f}×）", "瞬时步频"),
+                    subplot_titles=(top_title, sub2_title),
                 )
 
-                med_val = float(t_steps["trial_step_median_s"].iloc[0])
-                eff_scale = max(float(t_steps["trial_step_mad_s"].iloc[0]), 0.03)
-                upper_thr = med_val + mad_slider * eff_scale
-                lower_thr = max(0.0, med_val - mad_slider * eff_scale)
+                abn_col = "pdrkf_is_anomaly" if use_pdrkf else "is_step_anomaly"
+                ctx_col = "pdrkf_context" if use_pdrkf else "anomaly_context"
+                score_col = "pdrkf_z" if use_pdrkf else "mad_z"
 
                 fig_step.add_trace(
                     go.Scatter(
                         x=t_steps["mid_s"],
                         y=t_steps["step_time_s"],
                         mode="lines+markers",
-                        name="步时",
-                        line=dict(color="#1D4ED8", width=2.2, shape="spline", smoothing=0.4),
-                        marker=dict(size=6, color="#1D4ED8"),
-                        customdata=np.stack([t_steps["pair"], t_steps["bout"], t_steps["mad_z"], t_steps["anomaly_context"]], axis=-1),
-                        hovertemplate="t=%{x:.2f}s · 步时 %{y:.3f}s (%{customdata[0]})<br>阶段: %{customdata[1]} · MAD %{customdata[2]}× · %{customdata[3]}<extra></extra>",
+                        name="实测步时",
+                        line=dict(color="#1D4ED8" if not use_pdrkf else "#64748B", width=2.0 if not use_pdrkf else 1.6),
+                        marker=dict(size=6, color="#1D4ED8" if not use_pdrkf else "#475569"),
+                        customdata=np.stack([t_steps["pair"], t_steps["bout"], t_steps[score_col], t_steps[ctx_col]], axis=-1),
+                        hovertemplate="t=%{x:.2f}s · 步时 %{y:.3f}s (%{customdata[0]})<br>阶段: %{customdata[1]} · 得分 %{customdata[2]} · %{customdata[3]}<extra></extra>",
                     ),
-                    row=1,
-                    col=1,
+                    row=1, col=1,
                 )
 
-                fig_step.add_hrect(y0=lower_thr, y1=upper_thr, fillcolor="rgba(29, 78, 216, 0.05)", line_width=0, row=1, col=1)
-                fig_step.add_hline(y=med_val, line_dash="dash", line_color="#94A3B8", opacity=0.8, row=1, col=1)
-                fig_step.add_hline(y=upper_thr, line_dash="dot", line_color="#E11D48", opacity=0.5, row=1, col=1)
-                fig_step.add_hline(y=lower_thr, line_dash="dot", line_color="#E11D48", opacity=0.5, row=1, col=1)
+                if use_pdrkf:
+                    t_str = t_steps[t_steps["bout"] != "转身段"]
+                    fig_step.add_trace(
+                        go.Scatter(
+                            x=t_str["mid_s"],
+                            y=t_str["pdrkf_pred_s"],
+                            mode="lines",
+                            name="PD-RKF 相位预测",
+                            line=dict(color="#0F52BA", width=2.2),
+                        ),
+                        row=1, col=1,
+                    )
+                    # Highlight sustained CUSUM instability segments
+                    seg_rows = t_str[t_str["pdrkf_seg_abn"]]
+                    if not seg_rows.empty:
+                        for _, srow in seg_rows.iterrows():
+                            fig_step.add_vrect(
+                                x0=float(srow["start_s"]),
+                                x1=float(srow["end_s"]),
+                                fillcolor="rgba(124, 58, 237, 0.13)",
+                                line_width=0,
+                                row=1, col=1,
+                            )
+                else:
+                    med_val = float(t_steps["trial_step_median_s"].iloc[0])
+                    eff_scale = max(float(t_steps["trial_step_mad_s"].iloc[0]), 0.03)
+                    upper_thr = med_val + mad_slider * eff_scale
+                    lower_thr = max(0.0, med_val - mad_slider * eff_scale)
+                    fig_step.add_hrect(y0=lower_thr, y1=upper_thr, fillcolor="rgba(29, 78, 216, 0.05)", line_width=0, row=1, col=1)
+                    fig_step.add_hline(y=med_val, line_dash="dash", line_color="#94A3B8", opacity=0.8, row=1, col=1)
+                    fig_step.add_hline(y=upper_thr, line_dash="dot", line_color="#E11D48", opacity=0.5, row=1, col=1)
+                    fig_step.add_hline(y=lower_thr, line_dash="dot", line_color="#E11D48", opacity=0.5, row=1, col=1)
 
-                abn_steps = t_steps[t_steps["is_step_anomaly"]]
+                abn_steps = t_steps[t_steps[abn_col]]
                 ctx_palette = {
                     "稳态直行节律突变": "#E11D48",
+                    "稳态持续失稳片段": "#7C3AED",
                     "转身边界附近": "#D97706",
                     "起止加减速步": "#0284C7",
-                    "伴随丢包区间": "#7C3AED",
+                    "伴随丢包区间": "#9333EA",
                     "转身边界 + 伴随丢包": "#BE123C",
                 }
-                for ctx_name, grp in abn_steps.groupby("anomaly_context"):
+                for ctx_name, grp in abn_steps.groupby(ctx_col):
                     fig_step.add_trace(
                         go.Scatter(
                             x=grp["mid_s"],
                             y=grp["step_time_s"],
                             mode="markers",
                             name=ctx_name,
-                            marker=dict(size=11, color=ctx_palette.get(ctx_name, "#E11D48"), symbol="diamond", line=dict(width=1.4, color="#FFFFFF")),
+                            marker=dict(size=10.5, color=ctx_palette.get(ctx_name, "#E11D48"), symbol="diamond", line=dict(width=1.4, color="#FFFFFF")),
                         ),
-                        row=1,
-                        col=1,
+                        row=1, col=1,
                     )
 
-                fig_step.add_trace(
-                    go.Scatter(
-                        x=t_steps["mid_s"],
-                        y=t_steps["inst_cadence_spm"],
-                        mode="lines+markers",
-                        line=dict(color="#0D9488", width=1.9, shape="spline", smoothing=0.4),
-                        marker=dict(size=5, color="#0D9488"),
-                        fill="tozeroy",
-                        fillcolor="rgba(13, 148, 136, 0.06)",
-                        showlegend=False,
-                    ),
-                    row=2,
-                    col=1,
-                )
+                if use_pdrkf:
+                    t_str = t_steps[t_steps["bout"] != "转身段"]
+                    fig_step.add_trace(
+                        go.Scatter(
+                            x=t_str["mid_s"],
+                            y=t_str["pdrkf_dyn_si_pct"],
+                            mode="lines+markers",
+                            line=dict(color="#0D9488", width=2.0),
+                            marker=dict(size=5, color="#0D9488"),
+                            fill="tozeroy",
+                            fillcolor="rgba(13, 148, 136, 0.07)",
+                            showlegend=False,
+                        ),
+                        row=2, col=1,
+                    )
+                else:
+                    fig_step.add_trace(
+                        go.Scatter(
+                            x=t_steps["mid_s"],
+                            y=t_steps["inst_cadence_spm"],
+                            mode="lines+markers",
+                            line=dict(color="#0D9488", width=1.9, shape="spline", smoothing=0.4),
+                            marker=dict(size=5, color="#0D9488"),
+                            fill="tozeroy",
+                            fillcolor="rgba(13, 148, 136, 0.06)",
+                            showlegend=False,
+                        ),
+                        row=2, col=1,
+                    )
 
                 if not t_qlabels.empty:
                     for etype, rgba in (("uturn", "rgba(217, 119, 6, 0.16)"), ("stationary", "rgba(148, 163, 184, 0.14)")):
@@ -1156,58 +1674,52 @@ with tab2:
                                     x1=float(qrow["end_time_s"]),
                                     fillcolor=rgba,
                                     line_width=0,
-                                    row=r_i,
-                                    col=1,
+                                    row=r_i, col=1,
                                 )
 
                 _style_fig(fig_step, height=500)
-                cad_vals = pd.to_numeric(t_steps["inst_cadence_spm"], errors="coerce").dropna()
-                if not cad_vals.empty:
-                    fig_step.update_yaxes(range=[max(0.0, float(cad_vals.min()) * 0.85), float(cad_vals.max()) * 1.08], row=2, col=1)
+                fig_step.update_layout(
+                    legend=dict(orientation="h", yanchor="bottom", y=1.08, xanchor="left", x=0.0),
+                    margin=dict(l=48, r=20, t=72, b=44),
+                )
+                if not use_pdrkf:
+                    cad_vals = pd.to_numeric(t_steps["inst_cadence_spm"], errors="coerce").dropna()
+                    if not cad_vals.empty:
+                        fig_step.update_yaxes(range=[max(0.0, float(cad_vals.min()) * 0.85), float(cad_vals.max()) * 1.08], row=2, col=1)
                 fig_step.update_yaxes(title_text="步时 (s)", row=1, col=1)
-                fig_step.update_yaxes(title_text="步频 (步/分)", row=2, col=1)
+                fig_step.update_yaxes(title_text="动态 SI (%)" if use_pdrkf else "步频 (步/分)", row=2, col=1)
                 fig_step.update_xaxes(title_text="时间 (s)", row=2, col=1)
                 for ann in fig_step.layout.annotations:
                     ann.font = dict(size=13, color="#1E293B")
                 st.plotly_chart(fig_step, width="stretch", config=PLOT_CFG, key="t2_step_chart")
 
                 if not abn_steps.empty:
-                    show_cols = ["step_idx", "start_s", "end_s", "pair", "bout", "step_time_s", "trial_step_median_s", "mad_z", "anomaly_context"]
+                    if use_pdrkf:
+                        show_cols = ["step_idx", "start_s", "end_s", "pair", "bout", "step_time_s", "pdrkf_pred_s", "pdrkf_z", "pdrkf_anomaly_type", "pdrkf_context"]
+                        rename_m = {
+                            "step_idx": "步序号", "start_s": "起始 (s)", "end_s": "结束 (s)", "pair": "交替", "bout": "阶段",
+                            "step_time_s": "步时 (s)", "pdrkf_pred_s": "预测基线 (s)", "pdrkf_z": "标准化新息 Z",
+                            "pdrkf_anomaly_type": "异常形态", "pdrkf_context": "异常归因",
+                        }
+                    else:
+                        show_cols = ["step_idx", "start_s", "end_s", "pair", "bout", "step_time_s", "trial_step_median_s", "mad_z", "anomaly_context"]
+                        rename_m = {
+                            "step_idx": "步序号", "start_s": "起始 (s)", "end_s": "结束 (s)", "pair": "交替", "bout": "阶段",
+                            "step_time_s": "步时 (s)", "trial_step_median_s": "中位数 (s)", "mad_z": "MAD 倍数", "anomaly_context": "异常归因",
+                        }
                     with st.expander(f"异常步明细（{len(abn_steps)} 步）", expanded=False):
-                        st.dataframe(
-                            abn_steps[show_cols].rename(
-                                columns={
-                                    "step_idx": "步序号",
-                                    "start_s": "起始 (s)",
-                                    "end_s": "结束 (s)",
-                                    "pair": "交替",
-                                    "bout": "阶段",
-                                    "step_time_s": "步时 (s)",
-                                    "trial_step_median_s": "中位数 (s)",
-                                    "mad_z": "MAD 倍数",
-                                    "anomaly_context": "异常归因",
-                                }
-                            ),
-                            width="stretch",
-                            hide_index=True,
-                            column_config={
-                                "起始 (s)": st.column_config.NumberColumn(format="%.2f"),
-                                "结束 (s)": st.column_config.NumberColumn(format="%.2f"),
-                                "步时 (s)": st.column_config.NumberColumn(format="%.3f"),
-                                "中位数 (s)": st.column_config.NumberColumn(format="%.3f"),
-                            },
-                        )
+                        st.dataframe(abn_steps[show_cols].rename(columns=rename_m), width="stretch", hide_index=True)
 
                 if sel_trial in sample_trials and "processed" in sample_trials[sel_trial]:
                     with st.expander(f"展开 {sel_trial} 原始多通道波形", expanded=False):
                         sig_df = _cached_read_signal(str(sample_trials[sel_trial]["processed"]))
-                        _render_interactive_waveform(sig_df, sample_trials[sel_trial]["processed"].name, sel_trial, df_ref_events, df_events, key_prefix="t2")
+                        _render_interactive_waveform(sig_df, sample_trials[sel_trial]["processed"].name, sel_trial, df_ref_events, df_events, key_prefix="t2", detector_mode="coupled")
 
     _gap(0.6)
     c_t1, c_t2 = st.columns([1.25, 1.0], gap="medium")
     with c_t1:
         with _card("t2_trend"):
-            _card_head(f"受试者 {sel_subject} 跨试次步时", "叉号标记为跨试次异常")
+            _card_head(f"受试者 {sel_subject} 跨试次步时")
             sub_df = df_master[df_master["subject_id"] == sel_subject].sort_values("trial_id")
             target_col = bundle.get("target_col") or "step_time_mean_s"
             if target_col in sub_df.columns:
@@ -1225,17 +1737,20 @@ with tab2:
                 abn_tr = sub_df[sub_df["is_trial_anomaly"]]
                 if not abn_tr.empty:
                     fig_sub.add_trace(go.Scatter(x=abn_tr["trial_id"], y=abn_tr[target_col], mode="markers", name="异常试次", marker=dict(color="#E11D48", size=12, symbol="x")))
-                _style_fig(fig_sub, height=330)
+                _style_fig(fig_sub, height=320)
                 fig_sub.update_xaxes(title_text="Trial ID")
                 fig_sub.update_yaxes(title_text="平均步时 (s)")
                 st.plotly_chart(fig_sub, width="stretch", config=PLOT_CFG, key="t2_sub_chart")
 
     with c_t2:
         with _card("t2_ctx"):
-            abn_all = df_steps[df_steps["is_step_anomaly"]] if not df_steps.empty else pd.DataFrame()
-            _card_head("全量异常步归因", f"当前阈值 MAD = {mad_slider:.1f}×", f"{len(abn_all):,}", "异常步总数")
+            use_pdrkf_ctx = ("PD-RKF" in t2_engine) and ("pdrkf_is_anomaly" in df_steps.columns)
+            col_ab = "pdrkf_is_anomaly" if use_pdrkf_ctx else "is_step_anomaly"
+            col_cx = "pdrkf_context" if use_pdrkf_ctx else "anomaly_context"
+            abn_all = df_steps[df_steps[col_ab]] if not df_steps.empty else pd.DataFrame()
+            _card_head("全量异常步归因", f"阈值 = {mad_slider:.1f}×", f"{len(abn_all):,}", "异常步总数")
             if not abn_all.empty:
-                ctx_counts = abn_all["anomaly_context"].value_counts().reset_index()
+                ctx_counts = abn_all[col_cx].value_counts().reset_index()
                 ctx_counts.columns = ["异常归因", "步数"]
                 fig_ctx = px.bar(
                     ctx_counts.iloc[::-1],
@@ -1246,17 +1761,18 @@ with tab2:
                     text="步数",
                     color_discrete_map={
                         "稳态直行节律突变": "#E11D48",
+                        "稳态持续失稳片段": "#7C3AED",
                         "起止加减速步": "#0284C7",
-                        "伴随丢包区间": "#7C3AED",
+                        "伴随丢包区间": "#9333EA",
                         "转身边界附近": "#D97706",
                         "转身边界 + 伴随丢包": "#BE123C",
                     },
                 )
                 fig_ctx.update_traces(texttemplate="%{text:,}", textposition="outside", cliponaxis=False, textfont=dict(size=12.5, color="#1E293B"))
-                _style_fig(fig_ctx, height=330, show_legend=False)
+                _style_fig(fig_ctx, height=320, show_legend=False)
                 fig_ctx.update_yaxes(title_text="", tickfont=dict(size=12.5, color="#1E293B"))
                 fig_ctx.update_xaxes(showgrid=True, gridcolor="#EEF2F6")
-                fig_ctx.update_layout(margin=dict(l=8, r=48, t=12, b=40))
+                fig_ctx.update_layout(margin=dict(l=8, r=48, t=12, b=38))
                 st.plotly_chart(fig_ctx, width="stretch", config=PLOT_CFG, key="t2_ctx_chart")
 
 
@@ -1265,7 +1781,7 @@ with tab2:
 # ==============================================================================
 with tab3:
     with _card("t3_params"):
-        _card_head("临床队列步态时空参数", "箱线图按健康对照 / 骨科病理 / 神经病理着色")
+        _card_head("临床队列步态时空参数")
         metric_cols = [
             c
             for c in ("cadence_spm", "step_time_mean_s", "step_time_cv_pct", "stride_time_mean_s", "stride_time_cv_pct", "step_si_pct", "stride_si_pct")
@@ -1288,7 +1804,7 @@ with tab3:
             labels={"cohort": "临床队列", sel_metric_col: FEATURE_LABELS.get(sel_metric_col, sel_metric_col)},
         )
         fig_box.update_traces(marker=dict(size=4, opacity=0.6), line=dict(width=1.6))
-        _style_fig(fig_box, height=400)
+        _style_fig(fig_box, height=390)
         st.plotly_chart(fig_box, width="stretch", config=PLOT_CFG, key="t3_box_chart")
 
         agg_cols = [c for c in ("cadence_spm", "step_time_mean_s", "step_time_cv_pct", "stride_time_mean_s", "stride_time_cv_pct", "step_si_pct", "stride_si_pct", "alternation_pct") if c in df_master.columns]
@@ -1310,9 +1826,8 @@ with tab3:
             hs_si = float(df_master[df_master["cohort"] == "HS"]["step_si_pct"].mean()) if "HS" in set(df_master["cohort"]) else np.nan
             _card_head(
                 "左右时间对称性：Step SI vs Stride SI",
-                "Step SI 比较异侧步时（L→R vs R→L），可揭示偏瘫步态；Stride SI 对同侧跨步几乎不敏感",
-                f"{cva_si:.1f}% vs {hs_si:.1f}%",
-                "脑卒中 vs 健康对照 Step SI",
+                stat=f"{cva_si:.1f}% vs {hs_si:.1f}%",
+                stat_label="脑卒中 vs 健康对照 Step SI",
             )
             s_left, s_right = st.columns([1.45, 1.0], gap="medium")
             with s_left:
@@ -1334,7 +1849,7 @@ with tab3:
                     labels={"cohort": "临床队列"},
                 )
                 fig_si.add_hline(y=10.0, line_dash="dash", line_color="#94A3B8")
-                _style_fig(fig_si, height=350)
+                _style_fig(fig_si, height=345)
                 st.plotly_chart(fig_si, width="stretch", config=PLOT_CFG, key="t3_si_chart")
 
             with s_right:
@@ -1379,7 +1894,7 @@ with tab4:
         q4.metric("尾部部分缺失", f"{ev_cnts.get('processed_partial', 0):,}", delta="0 事件落入尾部", delta_color="off")
         q5.metric("全零传感器", f"{ev_cnts.get('sensor_zero', 0):,}", delta="仅 RIL_12 头部 HE", delta_color="off")
 
-        _gap(0.75)
+        _gap(0.65)
         with _card("t4_seg"):
             st_miss, st_pl, st_turn, st_stat = st.tabs(["缺失异常", "丢包", "转身", "静止"])
 
@@ -1419,7 +1934,7 @@ with tab4:
                             color_discrete_sequence=["#1D4ED8", "#0D9488"],
                             labels={"cohort": "队列", "missing_samples": "缺失样本数", "device": "设备"},
                         )
-                        _style_fig(fig_pl, height=360, title="各队列 × 设备丢包缺失样本数")
+                        _style_fig(fig_pl, height=350, title="各队列 × 设备丢包缺失样本数")
                         st.plotly_chart(fig_pl, width="stretch", config=PLOT_CFG, key="t4_pl_chart")
                 with p2:
                     _sub("不同丢包等级下的步态指标")
@@ -1466,7 +1981,7 @@ with tab4:
                         labels={"uturn_duration_s": "转身用时 (s)", "cohort": "队列"},
                     )
                     fig_turn.update_traces(marker=dict(size=4, opacity=0.6), line=dict(width=1.6))
-                    _style_fig(fig_turn, height=370, title="各队列 180° 转身用时")
+                    _style_fig(fig_turn, height=360, title="各队列 180° 转身用时")
                     st.plotly_chart(fig_turn, width="stretch", config=PLOT_CFG, key="t4_turn_box")
                 with t2:
                     fig_ts = px.scatter(
@@ -1480,7 +1995,7 @@ with tab4:
                         labels={"uturn_duration_s": "转身用时 (s)", "step_time_cv_pct": "步时变异 CV (%)"},
                     )
                     fig_ts.update_traces(marker=dict(size=7, line=dict(width=0.6, color="#FFFFFF")))
-                    _style_fig(fig_ts, height=370, title="转身用时 vs 步时变异性")
+                    _style_fig(fig_ts, height=360, title="转身用时 vs 步时变异性")
                     st.plotly_chart(fig_ts, width="stretch", config=PLOT_CFG, key="t4_turn_scatter")
 
             with st_stat:
@@ -1497,7 +2012,7 @@ with tab4:
                         labels={"duration_s": "静止时长 (s)"},
                     )
                     fig_st.add_vline(x=1.0, line_dash="dash", line_color="#94A3B8")
-                    _style_fig(fig_st, height=360, title="静止区间时长分布")
+                    _style_fig(fig_st, height=350, title="静止区间时长分布")
                     fig_st.update_layout(barcornerradius=2, bargap=0.06)
                     st.plotly_chart(fig_st, width="stretch", config=PLOT_CFG, key="t4_stat_hist")
                 with s2:
@@ -1515,7 +2030,7 @@ with tab4:
 # ==============================================================================
 with tab5:
     with _card("t5_model"):
-        _card_head("受试者级分类模型评估", "按受试者划分训练 / 测试集，同一受试者的试次不会同时出现在两侧")
+        _card_head("受试者级分类模型评估")
         ec1, ec2 = st.columns([1.5, 1.0], vertical_alignment="bottom")
         with ec1:
             sel_task_label = st.selectbox("分类任务", list(TASK_MAP.keys()), key="t5_task")
@@ -1608,9 +2123,8 @@ with tab5:
             ic_f1 = float(ic_match["F1-Score"].iloc[0]) if not ic_match.empty else np.nan
         _card_head(
             "步态事件检测一致性",
-            "检测到的 IC / TC 时间戳与数据集参考时间戳在容差窗口内逐一匹配",
-            f"{ic_f1:.3f}" if pd.notna(ic_f1) else None,
-            "IC 着地 F1",
+            stat=f"{ic_f1:.3f}" if pd.notna(ic_f1) else None,
+            stat_label="全库批处理 IC F1",
         )
         tc1, _tc2 = st.columns([1.0, 2.0])
         with tc1:
@@ -1628,16 +2142,12 @@ with tab5:
                 ts_show = ts_df.copy()
                 if "事件类型" in ts_show.columns:
                     ts_show["事件类型"] = ts_show["事件类型"].replace({"initial_contact": "IC 着地", "terminal_contact": "TC 离地"})
-                _gap(0.4)
+                _gap(0.35)
                 st.dataframe(
                     ts_show,
                     width="stretch",
                     hide_index=True,
-                    column_config={
-                        "Precision": _prog(),
-                        "Recall": _prog(),
-                        "F1-Score": _prog(),
-                    },
+                    column_config={"Precision": _prog(), "Recall": _prog(), "F1-Score": _prog()},
                 )
 
             ec_l, ec_r = st.columns(2)
@@ -1669,10 +2179,9 @@ with tab6:
             best_auc = float(ab_df["ROC-AUC (均值)"].iloc[-1])
             d_auc6 = float(ab_df["相对单脚 ΔAUC"].iloc[-1]) if "相对单脚 ΔAUC" in ab_df.columns else np.nan
             _card_head(
-                "多传感器组合收益对比",
-                "5 折 GroupKFold（受试者不重叠）· 从单脚逐步叠加双脚、转身上下文与腰背 IMU",
-                f"{best_auc:.3f}",
-                f"双脚 + 腰背 AUC · 相对单脚 {d_auc6:+.3f}" if pd.notna(d_auc6) else "双脚 + 腰背 AUC",
+                "多传感器组合收益对比（5-Fold GroupKFold）",
+                stat=f"{best_auc:.3f}",
+                stat_label=f"双脚 + 腰背 AUC · {d_auc6:+.3f}" if pd.notna(d_auc6) else "双脚 + 腰背 AUC",
             )
             ab_plot = ab_df.copy()
             ab_plot["配置简称"] = ab_plot["传感器配置"].map(lambda x: ABLATION_SHORT.get(x, x))
@@ -1688,7 +2197,7 @@ with tab6:
                 range_y=[max(0.4, float(ab_melt["得分"].min()) - 0.08), min(1.02, float(ab_melt["得分"].max()) + 0.06)],
             )
             fig_ab.update_traces(textposition="outside", textfont=dict(size=11.5, color="#334155"), cliponaxis=False)
-            _style_fig(fig_ab, height=380)
+            _style_fig(fig_ab, height=370)
             fig_ab.update_xaxes(title_text="", tickangle=0, tickfont=dict(size=13, color="#1E293B"))
             st.plotly_chart(fig_ab, width="stretch", config=PLOT_CFG, key="t6_ab_chart")
             ab_df.insert(1, "配置简称", ab_df.pop("传感器配置").map(lambda x: ABLATION_SHORT.get(x, x)))
@@ -1705,7 +2214,7 @@ with tab6:
                 },
             )
         else:
-            _card_head("多传感器组合收益对比", "当前数据不足以运行组合对比。")
+            _card_head("多传感器组合收益对比")
 
         if not bundle["compare"].empty:
             with st.expander("外部传感器对比表", expanded=False):
@@ -1718,7 +2227,7 @@ with tab6:
             top_corr = corr_df.reindex(corr_df["Spearman ρ"].abs().sort_values(ascending=False).index).iloc[0]
             _card_head(
                 "转身用时、躯干运动幅度与节律关联",
-                f"最强关联：{top_corr['转身/躯干指标']} × {top_corr['步态节律指标']}（N = {int(top_corr['样本量']):,}）",
+                f"最强关联：{top_corr['转身/躯干指标']} × {top_corr['步态节律指标']}",
                 f"ρ = {float(top_corr['Spearman ρ']):+.3f}",
                 "Spearman 相关",
             )
@@ -1741,7 +2250,7 @@ with tab6:
                 labels={x_opt: FEATURE_LABELS.get(x_opt, x_opt), y_opt: FEATURE_LABELS.get(y_opt, y_opt), "cohort": "队列"},
             )
             fig_rel.update_traces(marker=dict(size=7, line=dict(width=0.6, color="#FFFFFF")))
-            _style_fig(fig_rel, height=380)
+            _style_fig(fig_rel, height=370)
             st.plotly_chart(fig_rel, width="stretch", config=PLOT_CFG, key="t6_rel_chart")
             with st.expander("全量相关性检验表（Spearman / Pearson）", expanded=False):
                 st.dataframe(
@@ -1756,7 +2265,7 @@ with tab6:
 
     _gap(0.6)
     with _card("t6_proto"):
-        _card_head("双脚 + 腰背三 IMU 原型分析", "上传自采三 IMU 文件，自动输出步态节律、转身与躯干运动指标及报告")
+        _card_head("双脚 + 腰背三 IMU 原型分析")
         p_c1, p_c2 = st.columns([1.8, 1.0], gap="medium")
         with p_c1:
             proto_files = st.file_uploader("上传三 IMU 测量文件 (CSV / TXT)", type=["csv", "txt"], accept_multiple_files=True, key="proto_up")
@@ -1843,7 +2352,7 @@ with tab6:
 # ==============================================================================
 with tab7:
     with _card("t7_export"):
-        _card_head("试次分析主表", "可按队列筛选后导出；异常步片段含归因标签")
+        _card_head("试次分析主表")
         filter_coh = st.multiselect("队列筛选", sorted(df_master["cohort"].unique().tolist()), default=sorted(df_master["cohort"].unique().tolist()))
         view_master = df_master[df_master["cohort"].isin(filter_coh)]
         st.dataframe(view_master, width="stretch", height=420)
@@ -1853,7 +2362,8 @@ with tab7:
             st.download_button("导出试次分析主表 (CSV)", view_master.to_csv(index=False).encode("utf-8-sig"), "gait_master_analysis.csv", "text/csv", type="primary", width="stretch")
         with d2:
             if not df_steps.empty:
-                abn_export = df_steps[df_steps["is_step_anomaly"]]
+                abn_col_ex = "pdrkf_is_anomaly" if "pdrkf_is_anomaly" in df_steps.columns else "is_step_anomaly"
+                abn_export = df_steps[df_steps[abn_col_ex]]
                 st.download_button(f"导出异常步态片段 ({len(abn_export):,} 条)", abn_export.to_csv(index=False).encode("utf-8-sig"), "gait_step_anomalies.csv", "text/csv", width="stretch")
 
         if not bundle["subject"].empty:
