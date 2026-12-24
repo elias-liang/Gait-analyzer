@@ -443,6 +443,523 @@ def evaluate_event_timestamps(
     }
 
 
+# ================= Multi-Modal Bilateral + Lumbar Coupled Viterbi Event Detector =================
+def _robust_z(x: np.ndarray) -> np.ndarray:
+    """MAD-standardized robust z-score clipped to [-5, 8] to prevent extreme spikes from dominating."""
+    arr = np.nan_to_num(np.asarray(x, dtype=float), nan=0.0)
+    med = float(np.median(arr))
+    mad = float(np.median(np.abs(arr - med))) * 1.4826
+    scale = max(mad, float(np.std(arr)) * 0.25, 1e-6)
+    return np.clip((arr - med) / scale, -5.0, 8.0)
+
+
+def build_packet_loss_mask(insp: dict[str, Any], n_rows: int) -> np.ndarray:
+    """Build boolean sample-level packet-loss / missing mask from inspect_imu_signal output."""
+    mask = np.zeros(n_rows, dtype=bool)
+    segs = insp.get("segments")
+    if segs is not None and not segs.empty:
+        for _, srow in segs.iterrows():
+            stype = str(srow.get("片段类型", ""))
+            if "丢包" in stype or "缺失" in stype:
+                s0 = max(0, int(srow["起始样本"]))
+                s1 = min(n_rows - 1, int(srow["结束样本"]))
+                if s1 >= s0:
+                    mask[s0 : s1 + 1] = True
+    return mask
+
+
+def _extract_foot_channels(df: pd.DataFrame, fc: str, sg: dict[str, dict[str, list[str]]] | None = None) -> dict[str, Any]:
+    """Extract sagittal gyro, 3D gyro norm, and 3D dynamic acceleration norm for one foot."""
+    n = len(df)
+    gcols = list((sg or {}).get(fc, {}).get("Gyr", []))
+    if not gcols:
+        gcols = [c for c in (f"{fc}_Gyr_X", f"{fc}_Gyr_Y", f"{fc}_Gyr_Z") if c in df.columns]
+    if not gcols and fc == "IMU":
+        gcols = list((sg or {}).get("IMU", {}).get("Gyr", []))
+    if not gcols:
+        return {"available": False}
+
+    gmat = df[gcols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+    if np.isfinite(gmat).any() and float(np.nanpercentile(np.abs(gmat), 95)) > 35.0:
+        gmat = np.deg2rad(gmat)
+
+    gy_col = next((c for c in gcols if c.lower().endswith("_y") or c.lower().endswith("gy")), None)
+    if gy_col is None:
+        stds = [float(np.nanstd(gmat[:, i])) for i in range(gmat.shape[1])]
+        gy_idx = int(np.argmax(stds))
+        gy_col = gcols[gy_idx]
+    else:
+        gy_idx = gcols.index(gy_col)
+    gy = gmat[:, gy_idx].copy()
+    gnorm = np.linalg.norm(np.nan_to_num(gmat, nan=0.0), axis=1)
+
+    acols = list((sg or {}).get(fc, {}).get("FreeAcc", []))
+    is_free = bool(acols)
+    if not acols:
+        acols = [c for c in (f"{fc}_FreeAcc_X", f"{fc}_FreeAcc_Y", f"{fc}_FreeAcc_Z") if c in df.columns]
+        is_free = bool(acols)
+    if not acols:
+        acols = list((sg or {}).get(fc, {}).get("Acc", [])) or [c for c in (f"{fc}_Acc_X", f"{fc}_Acc_Y", f"{fc}_Acc_Z") if c in df.columns]
+
+    if acols:
+        amat = df[acols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+        if not is_free:
+            amat = amat - np.nanmedian(amat, axis=0, keepdims=True)
+        anorm = np.linalg.norm(np.nan_to_num(amat, nan=0.0), axis=1)
+    else:
+        anorm = np.zeros(n, dtype=float)
+
+    return {"available": True, "gy": gy, "gnorm": gnorm, "anorm": anorm, "channel": gy_col}
+
+
+def _estimate_stride_period(foot_chs: list[dict[str, Any]], fs: float) -> float:
+    """Estimate dominant stride period T0 (s) by averaging unbiased single-foot autocorrelations."""
+    if not foot_chs:
+        return 1.1
+    combined = sum(ch["gnorm"] for ch in foot_chs)
+    env = _safe_butter_lowpass(combined, fs, 1.5, order=3)
+    thr = max(0.4, 0.18 * float(np.percentile(env, 95)))
+    idx = np.flatnonzero(env > thr)
+    if len(idx) < int(2.5 * fs):
+        return 1.1
+    i0, i1 = int(idx[0]), int(idx[-1]) + 1
+    lo = int(0.60 * fs)
+    hi = min(int(2.2 * fs), (i1 - i0) // 2)
+    if hi <= lo + 5:
+        return 1.1
+
+    ac_sum = np.zeros(hi - lo, dtype=float)
+    n_used = 0
+    for ch in foot_chs:
+        s = _safe_butter_lowpass(ch["gnorm"][i0:i1], fs, 3.5, order=3)
+        s = s - float(np.mean(s))
+        m = len(s)
+        ac = np.correlate(s, s, mode="full")[m - 1 : m - 1 + hi]
+        if ac[0] > 1e-9:
+            ac_sum += ac[lo:hi] / ac[0]
+            n_used += 1
+    if n_used == 0:
+        return 1.1
+    ac_avg = ac_sum / n_used
+    peaks, _ = find_peaks(ac_avg, prominence=0.05)
+    best = peaks[int(np.argmax(ac_avg[peaks]))] if len(peaks) else int(np.argmax(ac_avg))
+    return float((lo + best) / fs)
+
+
+def _compute_multimodal_likelihoods(
+    ch: dict[str, Any],
+    fs: float,
+    t0_s: float,
+    pl_mask: np.ndarray,
+    force_positive_swing: bool = True,
+) -> dict[str, np.ndarray]:
+    """Compute stride-period-adaptive forward-swing envelope and multi-modal IC/TC log-likelihoods."""
+    gy_f = _safe_butter_lowpass(ch["gy"], fs, cutoff_hz=min(12.0, max(6.0, 12.0 / max(t0_s, 0.7))), order=4)
+    if not force_positive_swing:
+        lp2 = _safe_butter_lowpass(ch["gy"], fs, cutoff_hz=2.0, order=3)
+        if abs(float(np.nanpercentile(lp2, 3))) > float(np.nanpercentile(lp2, 97)):
+            gy_f = -gy_f
+
+    gnorm_f = _safe_butter_lowpass(ch["gnorm"], fs, cutoff_hz=8.0, order=3)
+    anorm_f = _safe_butter_lowpass(ch["anorm"], fs, cutoff_hz=12.0, order=3)
+    dgy_f = _safe_butter_lowpass(np.gradient(gy_f, 1.0 / fs), fs, cutoff_hz=12.0, order=3)
+
+    # Local ZUPT kinetic-energy edges (entering stance = IC, leaving stance = TC)
+    win = max(3, int(round(0.08 * fs)))
+    kernel = np.ones(win) / win
+    g_env = np.convolve(gnorm_f, kernel, mode="same")
+    a_env = np.convolve(anorm_f, kernel, mode="same")
+    shift = max(2, int(round(0.06 * fs)))
+    g_pre, g_post = np.pad(g_env, (shift, 0))[:-shift], np.pad(g_env, (0, shift))[shift:]
+    a_pre, a_post = np.pad(a_env, (shift, 0))[:-shift], np.pad(a_env, (0, shift))[shift:]
+    zupt_drop = _robust_z(g_pre - g_post) + 0.70 * _robust_z(a_pre - a_post)
+    zupt_rise = _robust_z(g_post - g_pre) + 0.50 * _robust_z(a_post - a_pre)
+
+    # Forward-swing gated energy: prevents negative pre-swing plantarflexion trough from pulling peak early
+    fwd_energy = np.maximum(gy_f, 0.0) + 0.35 * np.where(gy_f > 0.0, gnorm_f, 0.0)
+    lp_swing = _safe_butter_lowpass(fwd_energy, fs, cutoff_hz=min(3.5, 2.5 / max(t0_s, 0.7)), order=3)
+    lag = max(1, int(round(0.02 * fs)))
+    a_shock_pre = np.pad(anorm_f, (lag, 0))[:-lag]
+
+    ic_score = (
+        0.95 * _robust_z(-dgy_f)
+        + 1.15 * zupt_drop
+        + 0.80 * _robust_z(a_shock_pre)
+        - 0.65 * _robust_z(np.maximum(gy_f, 0.0))
+    )
+    tc_score = (
+        0.75 * _robust_z(dgy_f)
+        + 1.15 * _robust_z(np.maximum(-gy_f, 0.0))
+        + 0.70 * zupt_rise
+        + 0.40 * _robust_z(anorm_f)
+    )
+
+    valid = (~pl_mask).astype(float)
+    return {
+        "gy_f": gy_f,
+        "lp_swing": lp_swing,
+        "ic_score": ic_score * valid,
+        "tc_score": tc_score * valid,
+    }
+
+
+def _viterbi_foot_with_coupling(
+    lik: dict[str, np.ndarray],
+    partner_swings: np.ndarray,
+    lb_shock: np.ndarray | None,
+    t_sec: np.ndarray,
+    fs: float,
+    t0_s: float,
+    active_mask: np.ndarray,
+) -> dict[str, Any]:
+    """Semi-Markov Viterbi decoding of stride swings and (TC, IC) events with contralateral & lumbar coupling."""
+    n = len(t_sec)
+    lp_s = lik["lp_swing"]
+    act_vals = lp_s[active_mask]
+    empty = np.array([], dtype=float)
+    if act_vals.size < int(fs):
+        return {"ic_s": empty, "tc_s": empty, "midswing_s": empty, "midswing_idx": np.array([], dtype=int)}
+
+    p90 = float(np.percentile(act_vals, 90))
+    p15 = float(np.percentile(act_vals, 15))
+    amp = max(p90 - p15, 0.30)
+    min_dist = max(3, int(round(0.32 * t0_s * fs)))
+    cand_peaks, _ = find_peaks(lp_s, height=p15 + 0.12 * amp, prominence=0.06 * amp, distance=min_dist)
+    cand_peaks = cand_peaks[active_mask[cand_peaks]]
+
+    # Contralateral midpoint hints recover severely attenuated or packet-dropped swings
+    if len(partner_swings) >= 2:
+        hints: list[int] = []
+        for k in range(len(partner_swings) - 1):
+            gap = partner_swings[k + 1] - partner_swings[k]
+            if 0.55 * t0_s * fs <= gap <= 1.85 * t0_s * fs:
+                mid = int(round(0.5 * (partner_swings[k] + partner_swings[k + 1])))
+                rad = int(round(0.24 * t0_s * fs))
+                lo, hi = max(0, mid - rad), min(n, mid + rad + 1)
+                if hi > lo and active_mask[mid]:
+                    loc = lo + int(np.argmax(lp_s[lo:hi]))
+                    if not len(cand_peaks) or int(np.min(np.abs(cand_peaks - loc))) > int(0.25 * t0_s * fs):
+                        if lp_s[loc] > p15 + 0.04 * amp:
+                            hints.append(loc)
+        if hints:
+            cand_peaks = np.sort(np.unique(np.concatenate([cand_peaks, np.asarray(hints, dtype=int)])))
+
+    if len(cand_peaks) == 0:
+        return {"ic_s": empty, "tc_s": empty, "midswing_s": empty, "midswing_idx": np.array([], dtype=int)}
+
+    m = len(cand_peaks)
+    emit = 0.75 + np.clip((lp_s[cand_peaks] - p15) / amp, 0.0, 1.5)
+    if len(partner_swings) >= 2:
+        for i, pk in enumerate(cand_peaks):
+            d_near = float(np.min(np.abs(partner_swings - pk))) / (t0_s * fs)
+            if d_near < 0.14:
+                emit[i] -= 0.75
+            elif 0.25 <= d_near <= 0.75:
+                emit[i] += 0.35
+
+    dp = np.full(m, -1e9, dtype=float)
+    parent = np.full(m, -1, dtype=int)
+    for i in range(m):
+        dp[i] = emit[i]
+        for j in range(i):
+            dt_s = float(t_sec[cand_peaks[i]] - t_sec[cand_peaks[j]])
+            if dt_s < 0.55 * t0_s:
+                continue
+            if dt_s <= 1.70 * t0_s:
+                trans = -1.6 * ((dt_s - t0_s) / (0.40 * t0_s)) ** 2
+                if len(partner_swings) >= 2:
+                    n_bet = int(np.sum((partner_swings > cand_peaks[j]) & (partner_swings < cand_peaks[i])))
+                    if n_bet == 1:
+                        trans += 0.50
+                    elif n_bet == 0:
+                        trans -= 0.65
+                cand_score = dp[j] + emit[i] + trans
+            else:
+                act_frac = float(active_mask[cand_peaks[j] : cand_peaks[i]].mean())
+                cand_score = dp[j] + emit[i] - 1.8 * act_frac * (dt_s / t0_s - 1.0)
+            if cand_score > dp[i]:
+                dp[i] = cand_score
+                parent[i] = j
+
+    best_end = int(np.argmax(dp))
+    sel: list[int] = []
+    cur = best_end
+    while cur >= 0:
+        sel.append(int(cand_peaks[cur]))
+        cur = int(parent[cur])
+    sel_peaks = np.asarray(sel[::-1], dtype=int)
+
+    ic_score = lik["ic_score"] + (0.30 * lb_shock if (lb_shock is not None and len(lb_shock) == n) else 0.0)
+    tc_score = lik["tc_score"]
+    ic_lo = max(2, int(round(0.04 * t0_s * fs)))
+    ic_hi = min(int(round(0.40 * t0_s * fs)), int(round(0.50 * fs)))
+    tc_lo = max(2, int(round(0.04 * t0_s * fs)))
+    tc_hi = min(int(round(0.38 * t0_s * fs)), int(round(0.45 * fs)))
+
+    ic_idx: list[int] = []
+    tc_idx: list[int] = []
+    for k, p in enumerate(sel_peaks):
+        nxt = sel_peaks[k + 1] if k + 1 < len(sel_peaks) else n - 1
+        prv = sel_peaks[k - 1] if k > 0 else 0
+
+        r0 = min(n - 1, p + ic_lo)
+        r1 = min(n, p + ic_hi, int(p + 0.65 * (nxt - p)))
+        if r1 > r0 + 2:
+            sub = ic_score[r0:r1]
+            offs = np.arange(len(sub)) + ic_lo
+            prior = -0.25 * ((offs / (t0_s * fs) - 0.17) / 0.12) ** 2
+            ic_idx.append(int(r0 + int(np.argmax(sub + prior))))
+
+        l1 = max(0, p - tc_lo)
+        l0 = max(0, p - tc_hi, int(p - 0.65 * (p - prv)))
+        if l1 > l0 + 2:
+            sub = tc_score[l0:l1]
+            offs = p - np.arange(l0, l1)
+            prior = -0.25 * ((offs / (t0_s * fs) - 0.16) / 0.12) ** 2
+            tc_idx.append(int(l0 + int(np.argmax(sub + prior))))
+
+    ic_arr = np.unique(np.asarray(ic_idx, dtype=int))
+    tc_arr = np.unique(np.asarray(tc_idx, dtype=int))
+    return {
+        "ic_s": t_sec[ic_arr] if ic_arr.size else empty,
+        "tc_s": t_sec[tc_arr] if tc_arr.size else empty,
+        "midswing_s": t_sec[sel_peaks] if sel_peaks.size else empty,
+        "midswing_idx": sel_peaks,
+    }
+
+
+def detect_coupled_gait_events(
+    df: pd.DataFrame,
+    t_sec: np.ndarray,
+    fs: float = 100.0,
+    pl_mask: np.ndarray | None = None,
+    sensor_groups: dict[str, dict[str, list[str]]] | None = None,
+    force_positive_swing: bool = True,
+) -> dict[str, Any]:
+    """Multi-modal, stride-period-adaptive, bilateral + lumbar coupled Semi-Markov Viterbi event detector.
+
+    Gracefully supports bilateral (LF + RF + optional LB) or single-foot IMU tables.
+    """
+    n = len(df)
+    if n < int(1.5 * fs):
+        return {"available": False, "T0_s": np.nan}
+
+    sg = sensor_groups if sensor_groups is not None else _detect_sensor_groups(list(df.columns))
+    mask = np.zeros(n, dtype=bool) if pl_mask is None else np.asarray(pl_mask, dtype=bool)
+
+    foot_chs: dict[str, dict[str, Any]] = {}
+    for fc in ("LF", "RF"):
+        ch = _extract_foot_channels(df, fc, sg)
+        if ch.get("available"):
+            foot_chs[fc] = ch
+    if not foot_chs and "IMU" in sg:
+        ch = _extract_foot_channels(df, "IMU", sg)
+        if ch.get("available"):
+            foot_chs["IMU"] = ch
+    if not foot_chs:
+        return {"available": False, "T0_s": np.nan}
+
+    t0_s = _estimate_stride_period(list(foot_chs.values()), fs)
+
+    # Optional lumbar shock coupling (3rd sensor)
+    lb_shock = None
+    lb_cols = list(sg.get("LB", {}).get("FreeAcc", [])) or [c for c in ("LB_FreeAcc_X", "LB_FreeAcc_Y", "LB_FreeAcc_Z") if c in df.columns]
+    if not lb_cols:
+        lb_cols = list(sg.get("LB", {}).get("Acc", []))
+    if lb_cols:
+        lb_mat = df[lb_cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+        if "FreeAcc" not in lb_cols[0]:
+            lb_mat = lb_mat - np.nanmedian(lb_mat, axis=0, keepdims=True)
+        lb_norm = _safe_butter_lowpass(np.linalg.norm(np.nan_to_num(lb_mat, nan=0.0), axis=1), fs, 12.0, order=3)
+        lb_shock = _robust_z(lb_norm)
+
+    bi_energy = _safe_butter_lowpass(sum(ch["gnorm"] for ch in foot_chs.values()), fs, 1.2, order=3)
+    active_mask = bi_energy > max(0.30, 0.10 * float(np.percentile(bi_energy, 95)))
+
+    liks = {
+        fc: _compute_multimodal_likelihoods(ch, fs, t0_s, mask, force_positive_swing=force_positive_swing)
+        for fc, ch in foot_chs.items()
+    }
+
+    # Pass 1: independent Semi-Markov Viterbi per foot
+    pass1 = {
+        fc: _viterbi_foot_with_coupling(liks[fc], np.array([], dtype=int), lb_shock, t_sec, fs, t0_s, active_mask)
+        for fc in foot_chs
+    }
+
+    # Pass 2: bilateral anti-phase coupling when both LF and RF exist
+    out: dict[str, Any] = {"available": True, "T0_s": round(t0_s, 3)}
+    if "LF" in foot_chs and "RF" in foot_chs:
+        res_l = _viterbi_foot_with_coupling(liks["LF"], pass1["RF"]["midswing_idx"], lb_shock, t_sec, fs, t0_s, active_mask)
+        res_r = _viterbi_foot_with_coupling(liks["RF"], pass1["LF"]["midswing_idx"], lb_shock, t_sec, fs, t0_s, active_mask)
+        res_l["channel"] = foot_chs["LF"]["channel"]
+        res_r["channel"] = foot_chs["RF"]["channel"]
+        out["LF"] = res_l
+        out["RF"] = res_r
+    else:
+        for fc, res in pass1.items():
+            res["channel"] = foot_chs[fc]["channel"]
+            out[fc] = res
+    return out
+
+
+def benchmark_event_detectors_on_samples(
+    sample_trials: dict[str, dict[str, Any]],
+    df_ref_events: pd.DataFrame,
+    tol_s: float = 0.10,
+) -> dict[str, Any]:
+    """Compare baseline single-axis gyro detector vs coupled multi-modal Viterbi across sample trials."""
+    if not sample_trials or df_ref_events is None or df_ref_events.empty:
+        return {"available": False, "detail_df": pd.DataFrame(), "summary": {}}
+
+    rows: list[dict[str, Any]] = []
+    pref_order = ["CVA_1_1", "RIL_12_1", "KOA_17_4", "PD_23_3", "HS_1_1", "HS_28_2"]
+    tids = [t for t in pref_order if t in sample_trials] + sorted(t for t in sample_trials if t not in pref_order)
+
+    for tid in tids:
+        sfiles = sample_trials[tid]
+        if "processed" not in sfiles:
+            continue
+        df = read_tabular_flexible(str(sfiles["processed"]))
+        insp = inspect_imu_signal(df, default_fs=100.0, filename=sfiles["processed"].name)
+        if not insp.get("available"):
+            continue
+        t_sec = insp["t_sec"]
+        fs = insp["fs"]
+        pl_mask = build_packet_loss_mask(insp, len(df))
+        ev_r = df_ref_events[df_ref_events["trial_id"] == tid]
+        if ev_r.empty:
+            continue
+
+        coupled = detect_coupled_gait_events(
+            df, t_sec, fs=fs, pl_mask=pl_mask, sensor_groups=insp["sensor_groups"], force_positive_swing=True
+        )
+        for fc, side, foot_zh in (("LF", "left", "左足 LF"), ("RF", "right", "右足 RF")):
+            if fc not in coupled:
+                continue
+            gy_col = coupled[fc]["channel"]
+            gy = pd.to_numeric(df[gy_col], errors="coerce").to_numpy(dtype=float)
+            base_det = detect_foot_events_gyro(t_sec, gy, fs=fs, force_positive_swing=True)
+
+            for etype, k, ev_zh in (("initial_contact", "ic_s", "IC 着地"), ("terminal_contact", "tc_s", "TC 离地")):
+                rt = ev_r[(ev_r["foot"] == side) & (ev_r["event_type"] == etype)]["timestamp_s"].to_numpy(dtype=float)
+                if not rt.size:
+                    continue
+                rb = evaluate_event_timestamps(base_det[k], rt, tol_s=tol_s)
+                rc = evaluate_event_timestamps(coupled[fc][k], rt, tol_s=tol_s)
+                rows.append(
+                    {
+                        "试次": tid,
+                        "足别": foot_zh,
+                        "事件": ev_zh,
+                        "参考数": rb["n_ref"],
+                        "基线 F1": rb["f1"],
+                        "优化 F1": rc["f1"],
+                        "ΔF1": round(rc["f1"] - rb["f1"], 4),
+                        "基线 MAE (ms)": rb["mae_ms"],
+                        "优化 MAE (ms)": rc["mae_ms"],
+                        "ΔMAE (ms)": round(rc["mae_ms"] - rb["mae_ms"], 1) if np.isfinite(rb["mae_ms"]) and np.isfinite(rc["mae_ms"]) else np.nan,
+                    }
+                )
+
+    detail_df = pd.DataFrame(rows)
+    if detail_df.empty:
+        return {"available": False, "detail_df": detail_df, "summary": {}}
+
+    ic = detail_df[detail_df["事件"] == "IC 着地"]
+    tc = detail_df[detail_df["事件"] == "TC 离地"]
+    summary = {
+        "ic_f1_base": round(float(ic["基线 F1"].mean()), 4),
+        "ic_f1_opt": round(float(ic["优化 F1"].mean()), 4),
+        "tc_f1_base": round(float(tc["基线 F1"].mean()), 4),
+        "tc_f1_opt": round(float(tc["优化 F1"].mean()), 4),
+        "ic_mae_base": round(float(ic["基线 MAE (ms)"].mean()), 1),
+        "ic_mae_opt": round(float(ic["优化 MAE (ms)"].mean()), 1),
+        "tc_mae_base": round(float(tc["基线 MAE (ms)"].mean()), 1),
+        "tc_mae_opt": round(float(tc["优化 MAE (ms)"].mean()), 1),
+    }
+    return {"available": True, "detail_df": detail_df, "summary": summary}
+
+
+def simulate_event_stress_test(
+    df: pd.DataFrame,
+    t_sec: np.ndarray,
+    df_ref_events: pd.DataFrame,
+    trial_id: str,
+    fs: float = 100.0,
+    mode: str = "attenuation",
+    target_foot: str = "RF",
+    seed: int = 42,
+) -> pd.DataFrame:
+    """Controlled stress test comparing baseline vs coupled Viterbi under unilateral attenuation or burst packet loss."""
+    side = "right" if target_foot == "RF" else "left"
+    ev_r = df_ref_events[(df_ref_events["trial_id"] == trial_id) & (df_ref_events["foot"] == side)]
+    ric = ev_r[ev_r["event_type"] == "initial_contact"]["timestamp_s"].to_numpy(dtype=float)
+    rtc = ev_r[ev_r["event_type"] == "terminal_contact"]["timestamp_s"].to_numpy(dtype=float)
+    if not ric.size:
+        return pd.DataFrame()
+
+    rng = np.random.default_rng(seed)
+    n = len(df)
+    target_cols = [c for c in df.columns if c.startswith(f"{target_foot}_")]
+    gy_col = f"{target_foot}_Gyr_Y"
+    if gy_col not in df.columns:
+        return pd.DataFrame()
+
+    levels = [0, 30, 55, 75, 88] if mode == "attenuation" else [0, 5, 10, 15, 20]
+    n_repeats = 1 if mode == "attenuation" else 5
+    rows: list[dict[str, Any]] = []
+
+    for lv in levels:
+        b_ic_list, c_ic_list, b_tc_list, c_tc_list = [], [], [], []
+        reps = 1 if lv == 0 else n_repeats
+        for rep_i in range(reps):
+            df_mod = df.copy()
+            pl_mask = np.zeros(n, dtype=bool)
+            if mode == "attenuation" and lv > 0:
+                scale = 1.0 - lv / 100.0
+                for c in target_cols:
+                    vals = pd.to_numeric(df_mod[c], errors="coerce").to_numpy(dtype=float, copy=True)
+                    # Attenuate dynamic amplitude while preserving realistic IMU sensor noise floor
+                    df_mod[c] = vals * scale + rng.normal(0.0, 0.14 * (1.0 - scale), size=n)
+            elif mode == "packet_loss" and lv > 0:
+                # Inject realistic 180ms burst dropouts on the target foot (18 samples/burst)
+                burst_len = max(6, int(0.18 * fs))
+                n_bursts = max(1, int(round((lv / 100.0) * n / burst_len)))
+                starts = rng.integers(int(0.12 * n), max(int(0.12 * n) + 1, int(0.88 * n) - burst_len), size=n_bursts)
+                for s0 in starts:
+                    pl_mask[s0 : s0 + burst_len] = True
+                for c in target_cols:
+                    vals = pd.to_numeric(df_mod[c], errors="coerce").to_numpy(dtype=float, copy=True)
+                    vals[pl_mask] = np.nan
+                    idx = np.arange(n)
+                    ok = np.isfinite(vals)
+                    if ok.sum() >= 2:
+                        vals = np.interp(idx, idx[ok], vals[ok])
+                    df_mod[c] = vals
+
+            gy_mod = pd.to_numeric(df_mod[gy_col], errors="coerce").to_numpy(dtype=float)
+            base_det = detect_foot_events_gyro(t_sec, gy_mod, fs=fs, force_positive_swing=True)
+            coup_det = detect_coupled_gait_events(df_mod, t_sec, fs=fs, pl_mask=pl_mask, force_positive_swing=True)
+
+            b_ic_list.append(evaluate_event_timestamps(base_det["ic_s"], ric, tol_s=0.10)["f1"])
+            c_ic_list.append(evaluate_event_timestamps(coup_det[target_foot]["ic_s"], ric, tol_s=0.10)["f1"])
+            if rtc.size:
+                b_tc_list.append(evaluate_event_timestamps(base_det["tc_s"], rtc, tol_s=0.10)["f1"])
+                c_tc_list.append(evaluate_event_timestamps(coup_det[target_foot]["tc_s"], rtc, tol_s=0.10)["f1"])
+
+        rows.append(
+            {
+                "扰动强度 (%)": lv,
+                "基线 IC F1": round(float(np.mean(b_ic_list)), 4),
+                "耦合 Viterbi IC F1": round(float(np.mean(c_ic_list)), 4),
+                "基线 TC F1": round(float(np.mean(b_tc_list)), 4) if b_tc_list else np.nan,
+                "耦合 Viterbi TC F1": round(float(np.mean(c_tc_list)), 4) if c_tc_list else np.nan,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def inspect_imu_signal(
     df: pd.DataFrame,
     default_fs: float = 100.0,
@@ -764,9 +1281,21 @@ def analyze_prototype_trial(
     fs = insp["fs"]
     sg = insp["sensor_groups"]
 
-    # Detect gait events on LF and RF (prefer Gyr_Y sagittal axis, fallback to highest-energy gyro axis)
+    # Detect gait events using coupled multi-modal Viterbi (fallback to single-axis gyro if needed)
     foot_events: dict[str, dict[str, np.ndarray]] = {}
+    pl_mask = build_packet_loss_mask(insp, len(df))
+    coupled_ev = detect_coupled_gait_events(
+        df,
+        t_sec,
+        fs=fs,
+        pl_mask=pl_mask,
+        sensor_groups=sg,
+        force_positive_swing=insp["is_official_processed"],
+    )
     for foot in ("LF", "RF"):
+        if coupled_ev.get("available") and foot in coupled_ev:
+            foot_events[foot] = coupled_ev[foot]
+            continue
         gcols = sg.get(foot, {}).get("Gyr", [])
         if not gcols:
             continue
