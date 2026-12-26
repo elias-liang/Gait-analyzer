@@ -370,6 +370,10 @@ FEATURE_LABELS = {
     "lb_uturn_angle_deg": "转身偏航转角 (°)",
     "lb_uturn_acc_rms_m_s2": "转身期躯干加速度 RMS",
     "lb_uturn_gyr_rms_rad_s": "转身期躯干角速度 RMS",
+    "poincare_sd1_ms": "短期节律离散度 (ms)",
+    "poincare_sd2_ms": "长期节律离散度 (ms)",
+    "pdrkf_innov_rms_ms": "动态节律预测残差 (ms)",
+    "pdrkf_dyn_si_std": "动态不对称度波动 (%)",
 }
 
 ABLATION_SHORT = {
@@ -386,8 +390,6 @@ TASK_MAP = {
     "健康对照 (HS) vs 帕金森病 (PD)": "healthy_vs_pd",
     "三分类：健康 vs 骨科 vs 神经科": "three_group",
 }
-
-MODEL_OPTIONS = {"RandomForest": "rf", "LogisticRegression": "logreg"}
 
 SAMPLE_LABELS = {
     "CVA_1_1": "CVA_1_1 · 脑卒中",
@@ -777,16 +779,16 @@ n_step_abn = int(df_steps["pdrkf_is_anomaly"].sum()) if ("pdrkf_is_anomaly" in d
 )
 
 
-def _ablation(task_key: str, model_key: str) -> dict[str, Any]:
-    """Shared cached entry so overview and multi-sensor tab hit the same cache slot."""
+def _run_cls(task_key: str) -> dict[str, Any]:
+    """Shared cached GBDT entry so overview and multi-sensor evaluation hit the exact same cache slot."""
     return _cached_classification(
         df_master,
         task_key,
-        model_key,
+        "gbdt",
         int(seed_input),
         float(split_slider),
         include_ablation=True,
-        include_holdout=False,
+        include_holdout=True,
         data_sig=data_sig,
     )
 
@@ -817,7 +819,7 @@ with tab0:
 
     with ov_l:
         with _card("ov_gain"):
-            ov_ab = _ablation("healthy_vs_pd", "rf")
+            ov_ab = _run_cls("healthy_vs_pd")
             if ov_ab.get("available") and not ov_ab["ablation_df"].empty:
                 ab0 = ov_ab["ablation_df"].copy()
                 ab0["简称"] = ab0["传感器配置"].map(lambda x: ABLATION_SHORT.get(x, x))
@@ -826,7 +828,7 @@ with tab0:
                 d_f1 = float(last.get("相对单脚 ΔF1", np.nan))
                 _card_head(
                     "多传感器组合收益",
-                    f"健康对照 vs 帕金森 · 相对单脚 ΔF1 {d_f1:+.3f}",
+                    f"健康对照 vs 帕金森 · 梯度提升树 · 受试者多试次聚合（ΔF1 {d_f1:+.3f}）",
                     f"{d_auc:+.3f}",
                     "ΔAUC 相对单脚",
                 )
@@ -841,12 +843,12 @@ with tab0:
                         textposition="outside",
                         textfont=dict(size=13, color="#1E293B"),
                         cliponaxis=False,
-                        hovertemplate="%{y} · AUC %{x:.3f}<extra></extra>",
+                        hovertemplate="%{y} · 受试者聚合 AUC %{x:.3f}<extra></extra>",
                     )
                 )
                 _style_fig(fig_g, height=305, show_legend=False)
                 lo = max(0.4, float(ab0["ROC-AUC (均值)"].min()) - 0.12)
-                fig_g.update_xaxes(range=[lo, 1.0], showgrid=True, gridcolor="#EEF2F6", title_text="ROC-AUC")
+                fig_g.update_xaxes(range=[lo, 1.0], showgrid=True, gridcolor="#EEF2F6", title_text="受试者聚合 ROC-AUC")
                 fig_g.update_yaxes(autorange="reversed", showgrid=False, tickfont=dict(size=13, color="#1E293B"))
                 fig_g.update_layout(margin=dict(l=8, r=36, t=10, b=38), bargap=0.36)
                 st.plotly_chart(fig_g, width="stretch", config=PLOT_CFG, key="t0_gain_chart")
@@ -1816,26 +1818,12 @@ with tab4:
 # ==============================================================================
 with tab5:
     with _card("t5_unified"):
-        ec1, ec2 = st.columns([1.5, 1.0], vertical_alignment="bottom")
+        ec1, _ec2 = st.columns([1.3, 1.7])
         with ec1:
             sel_task_label = st.selectbox("识别任务", list(TASK_MAP.keys()), index=2, key="t5_task")
-        with ec2:
-            sel_model_label = st.segmented_control(
-                "分类模型", list(MODEL_OPTIONS.keys()), default="RandomForest", required=True, key="t5_model"
-            ) or "RandomForest"
 
         task_key = TASK_MAP[sel_task_label]
-        model_key = MODEL_OPTIONS[sel_model_label]
-        cls_res = _cached_classification(
-            df_master,
-            task_key,
-            model_key,
-            int(seed_input),
-            float(split_slider),
-            include_ablation=True,
-            include_holdout=True,
-            data_sig=data_sig,
-        )
+        cls_res = _run_cls(task_key)
 
         if cls_res.get("available"):
             ab_df = cls_res.get("ablation_df", pd.DataFrame())
@@ -1843,24 +1831,32 @@ with tab5:
             best_auc = float(ab_df["ROC-AUC (均值)"].iloc[-1]) if not ab_df.empty else np.nan
             d_auc5 = float(ab_df["相对单脚 ΔAUC"].iloc[-1]) if (not ab_df.empty and "相对单脚 ΔAUC" in ab_df.columns) else np.nan
             _card_head(
-                "多传感器组合收益与受试者级识别效果",
-                "按受试者严格隔离划分，对比单脚、双脚与双脚+腰背多部位协同增益",
+                "多传感器组合收益与受试者级识别评估",
+                "梯度提升树（GBDT）融合动态节律特征 · 按受试者严格隔离，多试次概率聚合判别",
                 stat=f"{best_auc:.3f}" if pd.notna(best_auc) else None,
-                stat_label=f"双脚 + 腰背 AUC · {d_auc5:+.3f}" if pd.notna(d_auc5) else "双脚 + 腰背 AUC",
+                stat_label=f"双脚 + 腰背聚合 AUC · {d_auc5:+.3f}" if pd.notna(d_auc5) else "双脚 + 腰背聚合 AUC",
             )
 
             if ho.get("available"):
                 m1, m2, m3, m4 = st.columns(4)
-                m1.metric("ROC-AUC", f"{ho['auc']:.3f}")
-                m2.metric("F1-Score", f"{ho['f1']:.3f}")
-                m3.metric("召回率 Recall", f"{ho['recall']:.3f}")
-                m4.metric("准确率 Accuracy", f"{ho['accuracy']:.3f}")
+                m1.metric("受试者聚合 AUC", f"{ho['auc']:.3f}")
+                m2.metric("单试次 AUC", f"{ho['trial_auc']:.3f}")
+                m3.metric("受试者 F1-Score", f"{ho['f1']:.3f}")
+                m4.metric("受试者准确率", f"{ho['accuracy']:.3f}")
 
             if not ab_df.empty:
                 _gap(0.25)
                 ab_plot = ab_df.copy()
                 ab_plot["配置简称"] = ab_plot["传感器配置"].map(lambda x: ABLATION_SHORT.get(x, x))
-                ab_melt = ab_plot.melt(id_vars="配置简称", value_vars=["ROC-AUC (均值)", "F1-Score", "Accuracy"], var_name="指标", value_name="得分")
+                ab_plot = ab_plot.rename(
+                    columns={"ROC-AUC (均值)": "受试者聚合 AUC", "F1-Score": "受试者 F1", "Accuracy": "受试者准确率"}
+                )
+                ab_melt = ab_plot.melt(
+                    id_vars="配置简称",
+                    value_vars=["受试者聚合 AUC", "受试者 F1", "受试者准确率"],
+                    var_name="指标",
+                    value_name="得分",
+                )
                 fig_ab = px.bar(
                     ab_melt,
                     x="配置简称",
@@ -1869,10 +1865,10 @@ with tab5:
                     barmode="group",
                     text_auto=".3f",
                     color_discrete_sequence=["#0F52BA", "#0D9488", "#A3B3C9"],
-                    range_y=[max(0.4, float(ab_melt["得分"].min()) - 0.08), min(1.04, float(ab_melt["得分"].max()) + 0.06)],
+                    range_y=[max(0.4, float(ab_melt["得分"].min()) - 0.08), min(1.05, float(ab_melt["得分"].max()) + 0.06)],
                 )
                 fig_ab.update_traces(textposition="outside", textfont=dict(size=11.5, color="#334155"), cliponaxis=False)
-                _style_fig(fig_ab, height=345, title="不同传感器配置识别性能对比（从单脚逐步扩展到双脚 + 腰背）")
+                _style_fig(fig_ab, height=345, title="不同传感器配置识别性能对比（梯度提升树 · 受试者多试次聚合）")
                 fig_ab.update_xaxes(title_text="", tickangle=0, tickfont=dict(size=13, color="#1E293B"))
                 st.plotly_chart(fig_ab, width="stretch", config=PLOT_CFG, key="t5_ab_chart")
 
@@ -1891,7 +1887,7 @@ with tab5:
                         labels=dict(x="预测标签", y="真实标签"),
                     )
                     fig_cm.update_traces(xgap=4, ygap=4, textfont=dict(size=15))
-                    _style_fig(fig_cm, height=330, title="测试集混淆矩阵", show_legend=False)
+                    _style_fig(fig_cm, height=330, title=f"测试集受试者混淆矩阵（共 {ho['test_subjects']} 人）", show_legend=False)
                     fig_cm.update_coloraxes(showscale=False)
                     fig_cm.update_xaxes(tickangle=0)
                     fig_cm.update_layout(margin=dict(l=64, r=12, t=46, b=48))
@@ -1904,18 +1900,28 @@ with tab5:
                                 x=ho["roc"]["fpr"],
                                 y=ho["roc"]["tpr"],
                                 mode="lines",
-                                name=f"AUC = {ho['roc']['auc']:.3f}",
+                                name=f"受试者聚合 ({ho['roc']['auc']:.3f})",
                                 line=dict(color="#0F52BA", width=2.6, shape="hv"),
                                 fill="tozeroy",
                                 fillcolor="rgba(15, 82, 186, 0.08)",
                             )
                         )
+                        if ho.get("trial_roc") is not None:
+                            fig_roc.add_trace(
+                                go.Scatter(
+                                    x=ho["trial_roc"]["fpr"],
+                                    y=ho["trial_roc"]["tpr"],
+                                    mode="lines",
+                                    name=f"单试次 ({ho['trial_roc']['auc']:.3f})",
+                                    line=dict(color="#0D9488", width=1.8, dash="dot", shape="hv"),
+                                )
+                            )
                         fig_roc.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name="随机基线", line=dict(dash="dash", color="#CBD5E1")))
-                        _style_fig(fig_roc, height=330, title="ROC 曲线")
+                        _style_fig(fig_roc, height=330, title="ROC 曲线（受试者聚合 vs 单试次）")
                         fig_roc.update_xaxes(title_text="假阳性率 FPR")
                         fig_roc.update_yaxes(title_text="真阳性率 TPR")
                         fig_roc.update_layout(
-                            legend=dict(x=0.97, y=0.05, xanchor="right", yanchor="bottom", bgcolor="rgba(255,255,255,0.85)"),
+                            legend=dict(x=0.97, y=0.05, xanchor="right", yanchor="bottom", bgcolor="rgba(255,255,255,0.88)", font=dict(size=11)),
                             margin=dict(l=56, r=16, t=46, b=48),
                         )
                         st.plotly_chart(fig_roc, width="stretch", config=PLOT_CFG, key="t5_roc_chart")
