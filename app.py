@@ -953,7 +953,7 @@ with tab_alg:
         if ev_bm.get("available"):
             s_ev = ev_bm["summary"]
             _card_head(
-                "方向一：步态事件检测对比（原方法 vs 优化方法）",
+                "步态事件检测算法对比（原方法 vs 优化方法）",
                 "联合双足与腰背信号协同定位，在病理拖步与低幅信号下显著减少漏检与定位偏移",
                 f"{s_ev['ic_f1_opt']:.3f}",
                 f"着地准确度 F1 · 原方法 {s_ev['ic_f1_base']:.3f}",
@@ -1048,11 +1048,11 @@ with tab_alg:
                 )
                 st.plotly_chart(fig_d1_w, width="stretch", config=PLOT_CFG, key="alg_d1_wave")
         else:
-            _card_head("方向一：步态事件检测对比", "当前模式未包含内置参考事件与原始样例。")
+            _card_head("步态事件检测算法对比", "当前模式未包含内置参考事件与原始样例。")
 
     _gap(0.65)
 
-    # ---------- 方向二：节律异常检测对比 ----------
+    # ---------- 节律异常检测算法对比 ----------
     with _card("alg_d2"):
         if not df_steps.empty and "pdrkf_is_anomaly" in df_steps.columns:
             sc_d2 = df_steps[df_steps["bout"] != "转身段"].merge(
@@ -1068,7 +1068,7 @@ with tab_alg:
             ratio_vs_hs = new_cva_r / max(new_hs_r, 0.1) if (pd.notna(new_cva_r) and pd.notna(new_hs_r)) else np.nan
 
             _card_head(
-                "方向二：节律异常检测对比（原方法 vs 优化方法）",
+                "节律异常检测算法对比（原方法 vs 优化方法）",
                 "区分左右脚各自步时节奏，不再被偏瘫不对称掩盖异常，同时降低健康对照误报",
                 f"{new_cva_r:.1f}% vs {old_cva_r:.1f}%" if pd.notna(new_cva_r) else None,
                 "重度脑卒中检出率",
@@ -1149,7 +1149,7 @@ with tab_alg:
                 )
                 st.plotly_chart(fig_trk, width="stretch", config=PLOT_CFG, key="alg_d2_track")
         else:
-            _card_head("方向二：节律异常检测对比", "当前数据缺少逐周期步态序列。")
+            _card_head("节律异常检测算法对比", "当前数据缺少逐周期步态序列。")
 
 
 # ==============================================================================
