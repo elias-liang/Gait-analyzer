@@ -17,7 +17,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from scipy import stats
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
@@ -28,9 +28,10 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
-from sklearn.model_selection import GroupKFold
+from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.utils.class_weight import compute_sample_weight
 
 from signal_processor import evaluate_event_timestamps, read_tabular_flexible
 
@@ -1037,12 +1038,16 @@ def apply_anomaly_and_split(
 def run_subject_split_classification(
     df_master: pd.DataFrame,
     task: str = "healthy_vs_pathological",
-    model_type: str = "rf",
+    model_type: str = "gbdt",
     n_splits: int = 5,
     include_ablation: bool = True,
     include_holdout: bool = True,
 ) -> dict[str, Any]:
-    """Run strictly subject-grouped holdout + GroupKFold classification & sensor ablation.
+    """Run strictly subject-grouped holdout + StratifiedGroupKFold classification & sensor ablation.
+
+    Defaults to GradientBoostingClassifier (GBDT), incorporates dynamic rhythm features from the
+    phase-decoupled anomaly engine, and computes subject-level multi-trial probability aggregation
+    alongside single-trial metrics.
 
     Tasks:
     - 'healthy_vs_pathological': HS (0) vs ortho+neuro (1)
@@ -1079,7 +1084,7 @@ def run_subject_split_classification(
     if len(df) < 20 or len(np.unique(y)) < 2 or df["subject_id"].nunique() < 5:
         return {"available": False, "message": "当前任务有效受试者或类别样本不足，无法执行受试者级评估。"}
 
-    # Define strictly nested sensor-combination feature sets
+    # Define strictly nested sensor-combination feature sets (integrating dynamic rhythm features)
     lf_cols = [
         c
         for c in ("left_stride_time_mean_s", "left_stride_time_cv_pct", "left_cadence_approx_spm", "left_n_initial_contacts")
@@ -1092,7 +1097,18 @@ def run_subject_split_classification(
     ]
     both_extra = [
         c
-        for c in ("cadence_spm", "step_time_mean_s", "step_time_cv_pct", "stride_si_pct", "step_si_pct", "alternation_pct")
+        for c in (
+            "cadence_spm",
+            "step_time_mean_s",
+            "step_time_cv_pct",
+            "stride_si_pct",
+            "step_si_pct",
+            "alternation_pct",
+            "poincare_sd1_ms",
+            "poincare_sd2_ms",
+            "pdrkf_innov_rms_ms",
+            "pdrkf_dyn_si_std",
+        )
         if c in df.columns
     ]
     both_cols = list(dict.fromkeys(lf_cols + rf_cols + both_extra))
@@ -1116,59 +1132,103 @@ def run_subject_split_classification(
     if not sensor_configs:
         return {"available": False, "message": "未找到可用于建模的步态特征列。"}
 
-    def _make_clf():
+    def _fit_clf(X_tr: np.ndarray, y_tr: np.ndarray):
         if model_type == "logreg":
-            return make_pipeline(StandardScaler(), LogisticRegression(max_iter=800, class_weight="balanced", random_state=42))
-        return RandomForestClassifier(
+            clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=800, class_weight="balanced", random_state=42))
+            clf.fit(X_tr, y_tr)
+            return clf
+        if model_type == "rf":
+            clf = RandomForestClassifier(
+                n_estimators=80,
+                max_depth=6,
+                min_samples_leaf=3,
+                class_weight="balanced",
+                random_state=42,
+                n_jobs=-1,
+            )
+            clf.fit(X_tr, y_tr)
+            return clf
+        clf = GradientBoostingClassifier(
             n_estimators=80,
-            max_depth=6,
-            min_samples_leaf=3,
-            class_weight="balanced",
+            max_depth=3,
+            learning_rate=0.08,
+            subsample=0.85,
+            min_samples_leaf=8,
             random_state=42,
-            n_jobs=-1,
         )
+        sw = compute_sample_weight("balanced", y_tr)
+        clf.fit(X_tr, y_tr, sample_weight=sw)
+        return clf
+
+    def _aggregate_subject_preds(sub_ids: np.ndarray, y_true: np.ndarray, prob: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Average multi-trial predicted probabilities per subject_id for subject-level diagnosis."""
+        if is_binary:
+            sdf = pd.DataFrame({"sub": sub_ids, "y": y_true, "p": prob}).groupby("sub", sort=False).mean()
+            sy = np.rint(sdf["y"].to_numpy(dtype=float)).astype(int)
+            sp = sdf["p"].to_numpy(dtype=float)
+            spred = (sp >= 0.5).astype(int)
+            return sy, sp, spred
+        n_cls = prob.shape[1]
+        p_cols = [f"p{i}" for i in range(n_cls)]
+        pdf = pd.DataFrame(prob, columns=p_cols)
+        pdf["sub"] = sub_ids
+        pdf["y"] = y_true
+        sdf = pdf.groupby("sub", sort=False).mean()
+        sy = np.rint(sdf["y"].to_numpy(dtype=float)).astype(int)
+        sp = sdf[p_cols].to_numpy(dtype=float)
+        spred = np.argmax(sp, axis=1)
+        return sy, sp, spred
 
     groups = df["subject_id"].to_numpy()
     k = min(n_splits, int(df["subject_id"].nunique()))
-    gkf = GroupKFold(n_splits=k)
+    sgkf = StratifiedGroupKFold(n_splits=k)
 
-    # 1. Nested 5-Fold GroupKFold Sensor Ablation
+    # 1. Nested 5-Fold StratifiedGroupKFold Sensor Ablation (with subject multi-trial aggregation)
     ablation_rows: list[dict[str, Any]] = []
     best_cfg_name, best_cols = sensor_configs[-1]
     if include_ablation:
+        avg_mode = "binary" if is_binary else "macro"
         for cfg_name, cols in sensor_configs:
             X_df = df[cols].apply(pd.to_numeric, errors="coerce")
-            X = X_df.fillna(X_df.median()).fillna(0.0).to_numpy(dtype=float)
 
-            accs, f1s, precs, recs, aucs = [], [], [], [], []
-            for tr, te in gkf.split(X, y, groups):
+            t_aucs, s_aucs, s_f1s, s_precs, s_recs, s_accs = [], [], [], [], [], []
+            for tr, te in sgkf.split(X_df, y, groups):
                 if len(np.unique(y[tr])) < 2 or len(np.unique(y[te])) < 2:
                     continue
-                clf = _make_clf()
-                clf.fit(X[tr], y[tr])
-                pred = clf.predict(X[te])
-                accs.append(accuracy_score(y[te], pred))
-                avg_mode = "binary" if is_binary else "macro"
-                f1s.append(f1_score(y[te], pred, average=avg_mode, zero_division=0))
-                precs.append(precision_score(y[te], pred, average=avg_mode, zero_division=0))
-                recs.append(recall_score(y[te], pred, average=avg_mode, zero_division=0))
+                meds = X_df.iloc[tr].median()
+                X_tr = X_df.iloc[tr].fillna(meds).fillna(0.0).to_numpy(dtype=float)
+                X_te = X_df.iloc[te].fillna(meds).fillna(0.0).to_numpy(dtype=float)
+                clf = _fit_clf(X_tr, y[tr])
+
                 if is_binary:
-                    prob = clf.predict_proba(X[te])[:, 1]
-                    aucs.append(roc_auc_score(y[te], prob))
+                    prob = clf.predict_proba(X_te)[:, 1]
+                    t_aucs.append(roc_auc_score(y[te], prob))
+                    sy, sp, spred = _aggregate_subject_preds(groups[te], y[te], prob)
+                    if len(np.unique(sy)) >= 2:
+                        s_aucs.append(roc_auc_score(sy, sp))
                 else:
-                    prob = clf.predict_proba(X[te])
-                    aucs.append(roc_auc_score(y[te], prob, multi_class="ovr", average="macro"))
+                    prob = clf.predict_proba(X_te)
+                    t_aucs.append(roc_auc_score(y[te], prob, multi_class="ovr", average="macro"))
+                    sy, sp, spred = _aggregate_subject_preds(groups[te], y[te], prob)
+                    if len(np.unique(sy)) >= prob.shape[1]:
+                        s_aucs.append(roc_auc_score(sy, sp, multi_class="ovr", average="macro"))
+
+                s_accs.append(accuracy_score(sy, spred))
+                s_f1s.append(f1_score(sy, spred, average=avg_mode, zero_division=0))
+                s_precs.append(precision_score(sy, spred, average=avg_mode, zero_division=0))
+                s_recs.append(recall_score(sy, spred, average=avg_mode, zero_division=0))
 
             ablation_rows.append(
                 {
                     "传感器配置": cfg_name,
                     "特征数": len(cols),
-                    "ROC-AUC (均值)": round(float(np.mean(aucs)), 4) if aucs else np.nan,
-                    "ROC-AUC (标准差)": round(float(np.std(aucs)), 4) if aucs else np.nan,
-                    "F1-Score": round(float(np.mean(f1s)), 4) if f1s else np.nan,
-                    "Precision": round(float(np.mean(precs)), 4) if precs else np.nan,
-                    "Recall": round(float(np.mean(recs)), 4) if recs else np.nan,
-                    "Accuracy": round(float(np.mean(accs)), 4) if accs else np.nan,
+                    "ROC-AUC (均值)": round(float(np.mean(s_aucs)), 4) if s_aucs else np.nan,
+                    "单试次 AUC": round(float(np.mean(t_aucs)), 4) if t_aucs else np.nan,
+                    "ROC-AUC (标准差)": round(float(np.std(s_aucs)), 4) if s_aucs else np.nan,
+                    "F1-Score": round(float(np.mean(s_f1s)), 4) if s_f1s else np.nan,
+                    "Precision": round(float(np.mean(s_precs)), 4) if s_precs else np.nan,
+                    "Recall": round(float(np.mean(s_recs)), 4) if s_recs else np.nan,
+                    "Accuracy": round(float(np.mean(s_accs)), 4) if s_accs else np.nan,
                 }
             )
 
@@ -1180,7 +1240,7 @@ def run_subject_split_classification(
         ablation_df["相对单脚 ΔAUC"] = (ablation_df["ROC-AUC (均值)"] - base_auc).round(4)
         ablation_df["相对单脚 ΔF1"] = (ablation_df["F1-Score"] - base_f1).round(4)
 
-    # 2. Holdout Subject-Split Evaluation using the sidebar train/test split on full feature set
+    # 2. Holdout Subject-Split Evaluation using strictly held-out test subjects
     holdout: dict[str, Any] = {"available": False}
     tr_mask = (df["split"] == "train").to_numpy()
     te_mask = (df["split"] == "test").to_numpy()
@@ -1190,89 +1250,64 @@ def run_subject_split_classification(
         X_tr = X_full_df.iloc[tr_mask].fillna(meds).fillna(0.0).to_numpy(dtype=float)
         X_te = X_full_df.iloc[te_mask].fillna(meds).fillna(0.0).to_numpy(dtype=float)
 
-        clf = _make_clf()
-        clf.fit(X_tr, y[tr_mask])
-        y_pred = clf.predict(X_te)
+        clf = _fit_clf(X_tr, y[tr_mask])
+        y_pred_trial = clf.predict(X_te)
         y_te = y[te_mask]
         avg_mode = "binary" if is_binary else "macro"
 
         roc_data = None
+        trial_roc_data = None
         if is_binary:
-            y_prob = clf.predict_proba(X_te)[:, 1]
-            auc_val = float(roc_auc_score(y_te, y_prob))
-            fpr, tpr, _ = roc_curve(y_te, y_prob)
-            roc_data = {"fpr": fpr, "tpr": tpr, "auc": auc_val}
+            y_prob_trial = clf.predict_proba(X_te)[:, 1]
+            trial_auc = float(roc_auc_score(y_te, y_prob_trial))
+            fpr_t, tpr_t, _ = roc_curve(y_te, y_prob_trial)
+            trial_roc_data = {"fpr": fpr_t, "tpr": tpr_t, "auc": trial_auc}
+
+            sy_te, sp_te, spred_te = _aggregate_subject_preds(groups[te_mask], y_te, y_prob_trial)
+            auc_val = float(roc_auc_score(sy_te, sp_te)) if len(np.unique(sy_te)) >= 2 else trial_auc
+            fpr_s, tpr_s, _ = roc_curve(sy_te, sp_te)
+            roc_data = {"fpr": fpr_s, "tpr": tpr_s, "auc": auc_val}
         else:
-            y_prob = clf.predict_proba(X_te)
-            auc_val = float(roc_auc_score(y_te, y_prob, multi_class="ovr", average="macro"))
+            y_prob_trial = clf.predict_proba(X_te)
+            trial_auc = float(roc_auc_score(y_te, y_prob_trial, multi_class="ovr", average="macro"))
+            sy_te, sp_te, spred_te = _aggregate_subject_preds(groups[te_mask], y_te, y_prob_trial)
+            auc_val = (
+                float(roc_auc_score(sy_te, sp_te, multi_class="ovr", average="macro"))
+                if len(np.unique(sy_te)) >= y_prob_trial.shape[1]
+                else trial_auc
+            )
 
-        cm = confusion_matrix(y_te, y_pred)
+        cm = confusion_matrix(sy_te, spred_te)
 
-        # Feature importances / coefficients
-        if model_type == "rf":
+        # Native feature importances for GBDT / RF; abs coefficients for LogReg
+        if hasattr(clf, "feature_importances_"):
             imp_vals = clf.feature_importances_
         else:
             coefs = clf.named_steps["logisticregression"].coef_
             imp_vals = np.mean(np.abs(coefs), axis=0)
         feat_imp = pd.DataFrame({"特征": best_cols, "重要性": np.round(imp_vals, 4)}).sort_values("重要性", ascending=False)
 
-        # Quality-stratified performance on held-out test trials
-        te_df = df.iloc[te_mask].copy()
-        te_df["y_true"] = y_te
-        te_df["y_pred"] = y_pred
-        te_df["correct"] = (y_te == y_pred)
-
-        subgroup_rows = []
-        if "packet_loss_level" in te_df.columns:
-            for lvl, grp in te_df.groupby("packet_loss_level", sort=False):
-                subgroup_rows.append(
-                    {
-                        "分析维度": "丢包等级",
-                        "子群体": str(lvl),
-                        "测试试次数": len(grp),
-                        "准确率": round(float(grp["correct"].mean()), 4),
-                    }
-                )
-        if "cohort" in te_df.columns:
-            for coh, grp in te_df.groupby("cohort", sort=False):
-                subgroup_rows.append(
-                    {
-                        "分析维度": "临床队列",
-                        "子群体": COHORT_LABELS.get(str(coh), str(coh)),
-                        "测试试次数": len(grp),
-                        "准确率": round(float(grp["correct"].mean()), 4),
-                    }
-                )
-        if "n_stationary_intervals" in te_df.columns:
-            has_st = pd.to_numeric(te_df["n_stationary_intervals"], errors="coerce").fillna(0) > 0
-            for label, sub in [("含静止段", te_df[has_st]), ("无静止段", te_df[~has_st])]:
-                if len(sub) > 0:
-                    subgroup_rows.append(
-                        {
-                            "分析维度": "静止片段",
-                            "子群体": label,
-                            "测试试次数": len(sub),
-                            "准确率": round(float(sub["correct"].mean()), 4),
-                        }
-                    )
-
         holdout = {
             "available": True,
             "config_used": best_cfg_name,
             "train_subjects": int(df.iloc[tr_mask]["subject_id"].nunique()),
-            "test_subjects": int(df.iloc[te_mask]["subject_id"].nunique()),
+            "test_subjects": int(len(sy_te)),
             "train_trials": int(tr_mask.sum()),
             "test_trials": int(te_mask.sum()),
-            "accuracy": round(float(accuracy_score(y_te, y_pred)), 4),
-            "precision": round(float(precision_score(y_te, y_pred, average=avg_mode, zero_division=0)), 4),
-            "recall": round(float(recall_score(y_te, y_pred, average=avg_mode, zero_division=0)), 4),
-            "f1": round(float(f1_score(y_te, y_pred, average=avg_mode, zero_division=0)), 4),
+            "accuracy": round(float(accuracy_score(sy_te, spred_te)), 4),
+            "precision": round(float(precision_score(sy_te, spred_te, average=avg_mode, zero_division=0)), 4),
+            "recall": round(float(recall_score(sy_te, spred_te, average=avg_mode, zero_division=0)), 4),
+            "f1": round(float(f1_score(sy_te, spred_te, average=avg_mode, zero_division=0)), 4),
             "auc": round(auc_val, 4),
+            "trial_auc": round(trial_auc, 4),
+            "trial_f1": round(float(f1_score(y_te, y_pred_trial, average=avg_mode, zero_division=0)), 4),
+            "trial_accuracy": round(float(accuracy_score(y_te, y_pred_trial)), 4),
             "cm": cm,
             "class_names": class_names,
             "roc": roc_data,
+            "trial_roc": trial_roc_data,
             "feature_importance": feat_imp,
-            "subgroup_df": pd.DataFrame(subgroup_rows),
+            "subgroup_df": pd.DataFrame(),
         }
 
     return {
