@@ -257,6 +257,52 @@ div[data-testid="stWidgetLabel"] p { font-size: 0.82rem; color: #475569; font-we
 .vz-dash { display: inline-block; width: 13px; height: 0; border-top: 2px dashed; }
 .vz-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2.5px; border: 1px solid rgba(15, 23, 42, 0.08); }
 .vz-diamond { display: inline-block; width: 7.5px; height: 7.5px; transform: rotate(45deg); margin: 0 2px; }
+
+/* ---------- 折叠式简明数学原理面板 ---------- */
+.mp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 0.85rem;
+    margin-top: 0.15rem;
+}
+.mp-col {
+    border-radius: 12px;
+    padding: 0.82rem 1.0rem;
+    font-size: 0.82rem;
+    color: #334155;
+    line-height: 1.62;
+}
+.mp-old { background: #F8FAFC; border: 1px solid #E2E8F0; border-top: 3px solid #94A3B8; }
+.mp-new { background: #F6FAFF; border: 1px solid #CFE0FA; border-top: 3px solid #0F52BA; }
+.mp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem; }
+.mp-title { font-size: 0.9rem; font-weight: 650; color: #0B1324; }
+.mp-tag { font-size: 0.7rem; font-weight: 600; padding: 0.12rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.mp-tag-old { background: #E2E8F0; color: #475569; }
+.mp-tag-new { background: #DBEAFE; color: #1D4ED8; }
+.mp-eq {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0.46rem 0.72rem;
+    margin: 0.25rem 0 0.48rem 0;
+    font-family: "STIX Two Math", "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 0.9rem;
+    color: #0B1324;
+    text-align: center;
+    line-height: 1.68;
+}
+.mp-new .mp-eq { border-color: #D6E4FA; }
+.mp-eq sub, .mp-eq sup { font-size: 0.72em; line-height: 0; }
+.mp-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.14rem; line-height: 1.22; }
+.mp-num { padding: 0 0.22rem 0.06rem 0.22rem; border-bottom: 1.1px solid #1E293B; }
+.mp-den { padding: 0.08rem 0.22rem 0 0.22rem; }
+.mp-vec { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; padding: 0.02rem 0.2rem; margin: 0 0.1rem; border-left: 1.4px solid #0B1324; border-right: 1.4px solid #0B1324; border-radius: 3px; line-height: 1.18; font-size: 0.86em; }
+.mp-col ul { margin: 0.2rem 0 0 1.05rem; padding: 0; }
+.mp-col li { margin-bottom: 0.22rem; }
+.mp-col strong { color: #0B1324; }
+@media (max-width: 960px) {
+    .mp-grid { grid-template-columns: 1fr; }
+}
 </style>
 """,
     unsafe_allow_html=True,
@@ -953,7 +999,7 @@ with tab_alg:
         if ev_bm.get("available"):
             s_ev = ev_bm["summary"]
             _card_head(
-                "方向一：步态事件检测对比（原方法 vs 优化方法）",
+                "步态事件检测算法对比（原方法 vs 优化方法）",
                 "联合双足与腰背信号协同定位，在病理拖步与低幅信号下显著减少漏检与定位偏移",
                 f"{s_ev['ic_f1_opt']:.3f}",
                 f"着地准确度 F1 · 原方法 {s_ev['ic_f1_base']:.3f}",
@@ -1047,12 +1093,38 @@ with tab_alg:
                     margin=dict(l=48, r=16, t=44, b=88),
                 )
                 st.plotly_chart(fig_d1_w, width="stretch", config=PLOT_CFG, key="alg_d1_wave")
+
+            with st.expander("查看算法数学原理说明", expanded=False):
+                st.markdown(
+                    '<div class="mp-grid">'
+                    '<div class="mp-col mp-old">'
+                    '<div class="mp-head"><span class="mp-title">原方法 · 单足单轴寻峰</span><span class="mp-tag mp-tag-old">基线</span></div>'
+                    '<div class="mp-eq">'
+                    '<i>t̂</i><sub>TC / IC</sub> = arg min<sub>固定窗 ±[0.03, 0.45] s</sub> <i>ω<sub>y</sub></i>(<i>t</i>)'
+                    '</div>'
+                    '<ul>'
+                    '<li><strong>依赖单一负谷</strong>：仅盯单足一条角速度曲线，脑卒中拖步患足波谷变平时极易漏检或偏移。</li>'
+                    '<li><strong>固定窗且单足孤立</strong>：无法随步速自适应，左右足互不参考，丢包处易误触发假谷值。</li>'
+                    '</ul></div>'
+                    '<div class="mp-col mp-new">'
+                    '<div class="mp-head"><span class="mp-title">优化方法 · 多模态双足+腰背耦合 Viterbi</span><span class="mp-tag mp-tag-new">优化</span></div>'
+                    '<div class="mp-eq">'
+                    '<div><i>ℓ</i><sub>IC</sub>(<i>t</i>) = (1 − <i>m<sub>t</sub></i>)&thinsp;[0.95&thinsp;<i>z</i>(−<i>ω̇<sub>y</sub></i>) + 1.15&thinsp;<i>z</i><sub>ZUPT↓</sub> + 0.80&thinsp;<i>z</i>(‖<b>a</b><sub>free</sub>‖) + 0.30&thinsp;<i>z</i>(‖<b>a</b><sub>LB</sub>‖)]</div>'
+                    '<div><i>V</i>(<i>i</i>) = <i>e<sub>i</sub></i> + max<sub><i>j</i>&lt;<i>i</i></sub>&thinsp;[<i>V</i>(<i>j</i>) − 1.6&thinsp;(<span class="mp-frac"><span class="mp-num">Δ<i>t<sub>ij</sub></i> − <i>T</i><sub>0</sub></span><span class="mp-den">0.40&thinsp;<i>T</i><sub>0</sub></span></span>)<sup>2</sup> + <i>ψ</i><sub>左右交替</sub>(<i>i</i>, <i>j</i>)]</div>'
+                    '</div>'
+                    '<ul>'
+                    '<li><strong>多物理量联合锚定</strong>：融合角加速度刹停、动能跌落与足部/腰背着地冲击，低幅拖步也能精准定位（MAE 降 48%）。</li>'
+                    '<li><strong>自适应周期 + 双足协同</strong>：自相关估计专属周期 <i>T</i><sub>0</sub>，Viterbi 强制左右交替并补回弱幅患足，丢包掩码 <i>m<sub>t</sub></i>=1 自动清零防误检。</li>'
+                    '</ul></div>'
+                    '</div>',
+                    unsafe_allow_html=True,
+                )
         else:
-            _card_head("方向一：步态事件检测对比", "当前模式未包含内置参考事件与原始样例。")
+            _card_head("步态事件检测算法对比", "当前模式未包含内置参考事件与原始样例。")
 
     _gap(0.65)
 
-    # ---------- 方向二：节律异常检测对比 ----------
+    # ---------- 节律异常检测算法对比 ----------
     with _card("alg_d2"):
         if not df_steps.empty and "pdrkf_is_anomaly" in df_steps.columns:
             sc_d2 = df_steps[df_steps["bout"] != "转身段"].merge(
@@ -1068,7 +1140,7 @@ with tab_alg:
             ratio_vs_hs = new_cva_r / max(new_hs_r, 0.1) if (pd.notna(new_cva_r) and pd.notna(new_hs_r)) else np.nan
 
             _card_head(
-                "方向二：节律异常检测对比（原方法 vs 优化方法）",
+                "节律异常检测算法对比（原方法 vs 优化方法）",
                 "区分左右脚各自步时节奏，不再被偏瘫不对称掩盖异常，同时降低健康对照误报",
                 f"{new_cva_r:.1f}% vs {old_cva_r:.1f}%" if pd.notna(new_cva_r) else None,
                 "重度脑卒中检出率",
@@ -1148,8 +1220,35 @@ with tab_alg:
                     margin=dict(l=48, r=16, t=44, b=84),
                 )
                 st.plotly_chart(fig_trk, width="stretch", config=PLOT_CFG, key="alg_d2_track")
+
+            with st.expander("查看算法数学原理说明", expanded=False):
+                st.markdown(
+                    '<div class="mp-grid">'
+                    '<div class="mp-col mp-old">'
+                    '<div class="mp-head"><span class="mp-title">原方法 · 试次单峰 MAD 阈值</span><span class="mp-tag mp-tag-old">基线</span></div>'
+                    '<div class="mp-eq">'
+                    '<div><i>Z<sub>k</sub></i> = <span class="mp-frac"><span class="mp-num">|<i>t<sub>k</sub></i> − med(<b>t</b>)|</span><span class="mp-den">1.4826 · MAD(<b>t</b>)</span></span> &gt; <i>τ</i></div>'
+                    '<div>偏瘫双峰：MAD(<b>t</b>) ≈ <span class="mp-frac"><span class="mp-num">|<i>T</i><sub>L→R</sub> − <i>T</i><sub>R→L</sub>|</span><span class="mp-den">2</span></span> ≫ <i>σ</i><sub>noise</sub></div>'
+                    '</div>'
+                    '<ul>'
+                    '<li><strong>双峰方差掩蔽</strong>：左右步混池算波动，偏瘫“长短脚”撑宽报警红线，反而掩盖真实卡顿（重度脑卒中检出率反低于健康组）。</li>'
+                    '<li><strong>静态逐点、忽视丢包</strong>：易误报缓慢疲劳减速，漏检连续多步轻微失稳，且易把丢包计时抖动误判为异常。</li>'
+                    '</ul></div>'
+                    '<div class="mp-col mp-new">'
+                    '<div class="mp-head"><span class="mp-title">优化方法 · 相位解耦鲁棒卡尔曼 + 持续片段检测</span><span class="mp-tag mp-tag-new">优化</span></div>'
+                    '<div class="mp-eq">'
+                    '<div><b>x</b><sub><i>k</i></sub> = <span class="mp-vec"><span><i>μ<sub>k</sub></i></span><span><i>δ<sub>k</sub></i></span></span>,&nbsp;&nbsp;<i>t<sub>k</sub></i> = <i>μ<sub>k</sub></i> + <i>s<sub>k</sub></i>&thinsp;<i>δ<sub>k</sub></i> + <i>ε<sub>k</sub></i>,&nbsp;&nbsp;Step SI(<i>k</i>) = <span class="mp-frac"><span class="mp-num">2|<i>δ<sub>k</sub></i>|</span><span class="mp-den"><i>μ<sub>k</sub></i></span></span> × 100%</div>'
+                    '<div><i>R<sub>k</sub></i> = <i>σ</i><sub>0</sub><sup>2</sup>(1 + <i>γ</i>&thinsp;<i>p<sub>k</sub></i>),&nbsp;&nbsp;<i>w</i>(<i>z<sub>k</sub></i>) = (<i>c</i> / |<i>z<sub>k</sub></i>|)<sup>2</sup>&nbsp;(强离群降权) + 双边累积片段检测</div>'
+                    '</div>'
+                    '<ul>'
+                    '<li><strong>拆分步速与偏瘫偏置</strong>：独立追踪平均步时 <i>μ<sub>k</sub></i> 与左右半差 <i>δ<sub>k</sub></i>（<i>s<sub>k</sub></i> = ±1），破解偏瘫掩蔽（5.0% → 10.5%），并输出动态 Step SI 曲线。</li>'
+                    '<li><strong>丢包容错 + 双层捕捉</strong>：丢包处 <i>p<sub>k</sub></i>=1 自动放宽方差，离群脉冲降权防拖偏基线，双边累积捕捉连续多步失稳，健康误报压低近四成。</li>'
+                    '</ul></div>'
+                    '</div>',
+                    unsafe_allow_html=True,
+                )
         else:
-            _card_head("方向二：节律异常检测对比", "当前数据缺少逐周期步态序列。")
+            _card_head("节律异常检测算法对比", "当前数据缺少逐周期步态序列。")
 
 
 # ==============================================================================
