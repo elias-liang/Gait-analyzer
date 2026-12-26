@@ -992,10 +992,14 @@ def apply_anomaly_and_split(
             df_master["pdrkf_n_anomalies"] = df_master["pdrkf_n_anomalies"].fillna(0).astype(int)
             df_master["pdrkf_n_point_abn"] = df_master["pdrkf_n_point_abn"].fillna(0).astype(int)
             df_master["pdrkf_n_seg_abn"] = df_master["pdrkf_n_seg_abn"].fillna(0).astype(int)
+            df_master["pdrkf_has_anomaly"] = df_master["pdrkf_n_anomalies"] > 0
+        else:
+            df_master["pdrkf_has_anomaly"] = df_master["has_step_anomaly"]
     else:
         df_master["n_step_anomalies"] = 0
         df_master["has_step_anomaly"] = False
         df_master["pdrkf_n_anomalies"] = 0
+        df_master["pdrkf_has_anomaly"] = False
 
     # --- 2. Within-subject TRIAL-LEVEL MAD anomaly detection (deduplicated: 1 row = 1 trial) ---
     if target_col and target_col in df_master.columns:
@@ -1257,6 +1261,7 @@ def run_subject_split_classification(
 
         roc_data = None
         trial_roc_data = None
+        ovr_roc_data = None
         if is_binary:
             y_prob_trial = clf.predict_proba(X_te)[:, 1]
             trial_auc = float(roc_auc_score(y_te, y_prob_trial))
@@ -1276,6 +1281,16 @@ def run_subject_split_classification(
                 if len(np.unique(sy_te)) >= y_prob_trial.shape[1]
                 else trial_auc
             )
+            if len(np.unique(sy_te)) >= y_prob_trial.shape[1]:
+                ovr_roc_data = []
+                for c_idx, c_name in enumerate(class_names):
+                    y_bin = (sy_te == c_idx).astype(int)
+                    if len(np.unique(y_bin)) >= 2:
+                        fpr_c, tpr_c, _ = roc_curve(y_bin, sp_te[:, c_idx])
+                        auc_c = float(roc_auc_score(y_bin, sp_te[:, c_idx]))
+                        ovr_roc_data.append(
+                            {"label": str(c_name).split(" (")[0], "fpr": fpr_c, "tpr": tpr_c, "auc": auc_c}
+                        )
 
         cm = confusion_matrix(sy_te, spred_te)
 
@@ -1306,6 +1321,7 @@ def run_subject_split_classification(
             "class_names": class_names,
             "roc": roc_data,
             "trial_roc": trial_roc_data,
+            "ovr_roc": ovr_roc_data,
             "feature_importance": feat_imp,
             "subgroup_df": pd.DataFrame(),
         }

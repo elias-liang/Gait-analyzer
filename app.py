@@ -710,7 +710,7 @@ split_slider = float(st.session_state.get("cfg_split", 0.20))
 seed_input = int(st.session_state.get("cfg_seed", 42))
 data_mode = str(st.session_state.get("cfg_mode", "内置数据集"))
 
-file_trial = file_events = file_compare = file_raw_upload = None
+file_trial = file_events = file_raw_upload = None
 
 # 顶部占位先渲染 Hero（拿到动态数字后再填），参数配置折叠条整合在中间板块
 hero_slot = st.empty()
@@ -730,19 +730,13 @@ with st.expander("参数配置与外部数据", expanded=False):
             "数据源", ["内置数据集", "导入外部 CSV"], default=data_mode, required=True, key="cfg_mode"
         ) or "内置数据集"
         if data_mode == "导入外部 CSV":
-            u1, u2, u3 = st.columns(3)
+            u1, u2 = st.columns(2)
             with u1:
                 file_trial = st.file_uploader("Trial 指标表 (CSV)", type=["csv", "txt"], key="up_trial")
             with u2:
                 file_events = st.file_uploader("步态事件表 (可选)", type=["csv", "txt"], key="up_ev")
-            with u3:
-                file_compare = st.file_uploader("传感器对比表 (可选)", type=["csv", "txt"], key="up_cmp_ext")
         else:
-            u1, u2 = st.columns(2)
-            with u1:
-                file_raw_upload = st.file_uploader("自定义多通道 IMU (TXT/CSV)", type=["txt", "csv"], key="up_raw")
-            with u2:
-                file_compare = st.file_uploader("传感器对比表 (CSV)", type=["csv"], key="up_cmp")
+            file_raw_upload = st.file_uploader("自定义多通道 IMU (TXT/CSV)", type=["txt", "csv"], key="up_raw")
 
 # ================= 5. 加载与预处理 =================
 if data_mode == "导入外部 CSV":
@@ -751,9 +745,9 @@ if data_mode == "导入外部 CSV":
             _render_hero()
         st.info("请展开上方「参数配置与外部数据」上传 Trial 指标表，或切换回内置数据集。")
         st.stop()
-    bundle = load_base_bundle(file_trial=file_trial, file_events=file_events, file_compare=file_compare)
+    bundle = load_base_bundle(file_trial=file_trial, file_events=file_events)
 else:
-    bundle = load_base_bundle(file_compare=file_compare) if file_compare is not None else _cached_default_bundle()
+    bundle = _cached_default_bundle()
 
 if bundle.get("status") != "success":
     with hero_slot:
@@ -1115,7 +1109,7 @@ with tab_alg:
                     '<div><i>V</i>(<i>i</i>) = <i>e<sub>i</sub></i> + max<sub><i>j</i>&lt;<i>i</i></sub>&thinsp;[<i>V</i>(<i>j</i>) − 1.6&thinsp;(<span class="mp-frac"><span class="mp-num">Δ<i>t<sub>ij</sub></i> − <i>T</i><sub>0</sub></span><span class="mp-den">0.40&thinsp;<i>T</i><sub>0</sub></span></span>)<sup>2</sup> + <i>ψ</i><sub>左右交替</sub>(<i>i</i>, <i>j</i>)]</div>'
                     '</div>'
                     '<ul>'
-                    '<li><strong>多物理量联合锚定</strong>：融合角加速度刹停、动能跌落与足部/腰背着地冲击，低幅拖步也能精准定位（MAE 降 48%）。</li>'
+                    f'<li><strong>多物理量联合锚定</strong>：融合角加速度刹停、动能跌落与足部/腰背着地冲击，低幅拖步也能精准定位（MAE 降 {(1 - s_ev["ic_mae_opt"] / max(s_ev["ic_mae_base"], 1e-6)) * 100:.0f}%）。</li>'
                     '<li><strong>自适应周期 + 双足协同</strong>：自相关估计专属周期 <i>T</i><sub>0</sub>，Viterbi 强制左右交替并补回弱幅患足，丢包掩码 <i>m<sub>t</sub></i>=1 自动清零防误检。</li>'
                     '</ul></div>'
                     '</div>',
@@ -1224,6 +1218,8 @@ with tab_alg:
                 st.plotly_chart(fig_trk, width="stretch", config=PLOT_CFG, key="alg_d2_track")
 
             with st.expander("查看算法数学原理说明", expanded=False):
+                cva_note = f"（{old_cva_r:.1f}% → {new_cva_r:.1f}%）" if (pd.notna(old_cva_r) and pd.notna(new_cva_r)) else ""
+                hs_note = f"健康误报降 {(1 - new_hs_r / max(old_hs_r, 0.1)) * 100:.0f}%" if (pd.notna(old_hs_r) and pd.notna(new_hs_r)) else "显著压低健康误报"
                 st.markdown(
                     '<div class="mp-grid">'
                     '<div class="mp-col mp-old">'
@@ -1243,8 +1239,8 @@ with tab_alg:
                     '<div><i>R<sub>k</sub></i> = <i>σ</i><sub>0</sub><sup>2</sup>(1 + <i>γ</i>&thinsp;<i>p<sub>k</sub></i>),&nbsp;&nbsp;<i>w</i>(<i>z<sub>k</sub></i>) = (<i>c</i> / |<i>z<sub>k</sub></i>|)<sup>2</sup>&nbsp;(强离群降权) + 双边累积片段检测</div>'
                     '</div>'
                     '<ul>'
-                    '<li><strong>拆分步速与偏瘫偏置</strong>：独立追踪平均步时 <i>μ<sub>k</sub></i> 与左右半差 <i>δ<sub>k</sub></i>（<i>s<sub>k</sub></i> = ±1），破解偏瘫掩蔽（5.0% → 10.5%），并输出动态 Step SI 曲线。</li>'
-                    '<li><strong>丢包容错 + 双层捕捉</strong>：丢包处 <i>p<sub>k</sub></i>=1 自动放宽方差，离群脉冲降权防拖偏基线，双边累积捕捉连续多步失稳，健康误报压低近四成。</li>'
+                    f'<li><strong>拆分步速与偏瘫偏置</strong>：独立追踪平均步时 <i>μ<sub>k</sub></i> 与左右半差 <i>δ<sub>k</sub></i>（<i>s<sub>k</sub></i> = ±1），破解偏瘫掩蔽{cva_note}，并输出动态 Step SI 曲线。</li>'
+                    f'<li><strong>丢包容错 + 双层捕捉</strong>：丢包处 <i>p<sub>k</sub></i>=1 自动放宽方差，离群脉冲降权防拖偏基线，双边累积捕捉连续多步失稳，{hs_note}。</li>'
                     '</ul></div>'
                     '</div>',
                     unsafe_allow_html=True,
@@ -1284,7 +1280,13 @@ with tab1:
             ) or tids[0]
             sfiles = sample_trials[sel_s]
             layers = [k for k in ("processed", "raw_LF", "raw_RF", "raw_LB", "raw_HE", "csv") if k in sfiles]
-            layer_labels = {"processed": "标准化对齐", "raw_LF": "左足原始"}
+            layer_labels = {
+                "processed": "标准化对齐",
+                "raw_LF": "左足原始",
+                "raw_RF": "右足原始",
+                "raw_LB": "腰背原始",
+                "raw_HE": "头部原始",
+            }
             sel_layer = st.segmented_control(
                 "信号层级",
                 layers,
@@ -1738,6 +1740,7 @@ with tab4:
                             y="missing_samples",
                             color="device",
                             barmode="group",
+                            category_orders={"cohort": cohort_order},
                             color_discrete_sequence=["#1D4ED8", "#0D9488"],
                             labels={"cohort": "队列", "missing_samples": "缺失样本数", "device": "设备"},
                         )
@@ -1745,14 +1748,22 @@ with tab4:
                         st.plotly_chart(fig_pl, width="stretch", config=PLOT_CFG, key="t4_pl_chart")
                 with p2:
                     _sub("不同丢包等级下的步态指标")
+                    abn_flag_col = "pdrkf_has_anomaly" if "pdrkf_has_anomaly" in df_master.columns else "has_step_anomaly"
+                    pl_order = ["无丢包 (0)", "轻度 (1–50)", "中度 (51–300)", "重度 (>300)"]
                     pl_impact = (
                         df_master.groupby("packet_loss_level", observed=False)
                         .agg(
                             试次数=("trial_id", "count"),
                             步时CV均值=("step_time_cv_pct", "mean"),
                             Step_SI均值=("step_si_pct", "mean"),
-                            异常步试次比=("has_step_anomaly", lambda s: s.mean() * 100.0),
+                            异常步试次比=(abn_flag_col, lambda s: s.mean() * 100.0),
                         )
+                    )
+                    pl_idx = [lvl for lvl in pl_order if lvl in pl_impact.index] + [
+                        lvl for lvl in pl_impact.index if lvl not in pl_order
+                    ]
+                    pl_impact = (
+                        pl_impact.reindex(pl_idx)
                         .round(2)
                         .reset_index()
                         .rename(columns={"packet_loss_level": "丢包等级", "步时CV均值": "步时 CV (%)", "Step_SI均值": "Step SI (%)", "异常步试次比": "含异常步试次 (%)"})
@@ -1834,15 +1845,15 @@ with tab5:
                 "多传感器组合收益与受试者级识别评估",
                 "梯度提升树（GBDT）融合动态节律特征 · 按受试者严格隔离，多试次概率聚合判别",
                 stat=f"{best_auc:.3f}" if pd.notna(best_auc) else None,
-                stat_label=f"双脚 + 腰背聚合 AUC · {d_auc5:+.3f}" if pd.notna(d_auc5) else "双脚 + 腰背聚合 AUC",
+                stat_label=f"5 折交叉验证聚合 AUC · {d_auc5:+.3f}" if pd.notna(d_auc5) else "5 折交叉验证聚合 AUC",
             )
 
             if ho.get("available"):
                 m1, m2, m3, m4 = st.columns(4)
-                m1.metric("受试者聚合 AUC", f"{ho['auc']:.3f}")
-                m2.metric("单试次 AUC", f"{ho['trial_auc']:.3f}")
-                m3.metric("受试者 F1-Score", f"{ho['f1']:.3f}")
-                m4.metric("受试者准确率", f"{ho['accuracy']:.3f}")
+                m1.metric("留出测试聚合 AUC", f"{ho['auc']:.3f}")
+                m2.metric("留出测试单试次 AUC", f"{ho['trial_auc']:.3f}")
+                m3.metric("留出测试 F1", f"{ho['f1']:.3f}")
+                m4.metric("留出测试准确率", f"{ho['accuracy']:.3f}")
 
             if not ab_df.empty:
                 _gap(0.25)
@@ -1868,7 +1879,7 @@ with tab5:
                     range_y=[max(0.4, float(ab_melt["得分"].min()) - 0.08), min(1.05, float(ab_melt["得分"].max()) + 0.06)],
                 )
                 fig_ab.update_traces(textposition="outside", textfont=dict(size=11.5, color="#334155"), cliponaxis=False)
-                _style_fig(fig_ab, height=345, title="不同传感器配置识别性能对比（梯度提升树 · 受试者多试次聚合）")
+                _style_fig(fig_ab, height=345, title="不同传感器配置识别性能对比（梯度提升树 · 5 折受试者聚合）")
                 fig_ab.update_xaxes(title_text="", tickangle=0, tickfont=dict(size=13, color="#1E293B"))
                 st.plotly_chart(fig_ab, width="stretch", config=PLOT_CFG, key="t5_ab_chart")
 
@@ -1925,6 +1936,28 @@ with tab5:
                             margin=dict(l=56, r=16, t=46, b=48),
                         )
                         st.plotly_chart(fig_roc, width="stretch", config=PLOT_CFG, key="t5_roc_chart")
+                    elif ho.get("ovr_roc"):
+                        fig_roc = go.Figure()
+                        ovr_colors = ["#0D9488", "#2563EB", "#E11D48"]
+                        for idx_c, item in enumerate(ho["ovr_roc"]):
+                            fig_roc.add_trace(
+                                go.Scatter(
+                                    x=item["fpr"],
+                                    y=item["tpr"],
+                                    mode="lines",
+                                    name=f"{item['label']} ({item['auc']:.3f})",
+                                    line=dict(color=ovr_colors[idx_c % len(ovr_colors)], width=2.3, shape="hv"),
+                                )
+                            )
+                        fig_roc.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name="随机基线", line=dict(dash="dash", color="#CBD5E1")))
+                        _style_fig(fig_roc, height=330, title="ROC 曲线（三分类 OvR 受试者聚合）")
+                        fig_roc.update_xaxes(title_text="假阳性率 FPR")
+                        fig_roc.update_yaxes(title_text="真阳性率 TPR")
+                        fig_roc.update_layout(
+                            legend=dict(x=0.97, y=0.05, xanchor="right", yanchor="bottom", bgcolor="rgba(255,255,255,0.88)", font=dict(size=11)),
+                            margin=dict(l=56, r=16, t=46, b=48),
+                        )
+                        st.plotly_chart(fig_roc, width="stretch", config=PLOT_CFG, key="t5_roc_chart")
                     else:
                         imp_disp = ho["feature_importance"].head(10).copy()
                         imp_disp["特征"] = imp_disp["特征"].map(lambda c: FEATURE_LABELS.get(c, c))
@@ -1961,6 +1994,8 @@ with tab5:
                 if res["status"] == "success":
                     proto_results.append((pf.name, pdf, res))
                     summary_rows.append(res["summary"])
+                else:
+                    st.warning(f"{pf.name} 解析失败：{res.get('message', '格式不符合三 IMU 模板要求')}")
 
             if summary_rows:
                 sum_df = pd.DataFrame(summary_rows)

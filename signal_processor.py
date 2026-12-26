@@ -38,6 +38,8 @@ def read_tabular_flexible(source: Any) -> pd.DataFrame:
     else:
         filename = str(getattr(source, "name", "uploaded.csv"))
         raw_bytes = source.getvalue() if hasattr(source, "getvalue") else source.read()
+        if isinstance(raw_bytes, str):
+            raw_bytes = raw_bytes.encode("utf-8")
 
     if not raw_bytes:
         return pd.DataFrame()
